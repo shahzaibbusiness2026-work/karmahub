@@ -38,9 +38,25 @@ interface AccountCardProps {
   isListView?: boolean;
 }
 
+const PLATFORM_LABELS: Record<string, string> = {
+  reddit: "Reddit",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  tiktok: "TikTok",
+  x: "X",
+  youtube: "YouTube",
+  discord: "Discord",
+  gamepass: "Game Pass",
+  playstation: "PlayStation Plus",
+};
+
 export default function AccountCard({ account, isListView = false }: AccountCardProps) {
   const { addToCart } = useCart();
   const [isLiked, setIsLiked] = useState(false);
+  const platformLabel = PLATFORM_LABELS[account.platform ?? "reddit"] ?? "Reddit";
+  const isFollowersAccount = ["instagram", "facebook", "tiktok", "x"].includes(
+    account.platform ?? "reddit"
+  );
 
   const isPremium = account.badgeType === "premium";
   const isVerified = account.badgeType === "verified";
@@ -87,13 +103,19 @@ export default function AccountCard({ account, isListView = false }: AccountCard
               )}
             </div>
             <h3 className="text-sm font-extrabold text-gray-900 leading-snug truncate">{account.title}</h3>
-            <p className="text-xs text-gray-500 truncate mt-0.5">{account.subreddit ?? "u/AskReddit"}</p>
+            <p className="text-xs text-gray-500 truncate mt-0.5">
+              {platformLabel} • {account.subreddit ?? "u/AskReddit"}
+            </p>
           </div>
 
           {/* Stats row */}
           <div className="flex items-center gap-4 text-xs text-gray-500 shrink-0 flex-wrap">
             <span className="font-semibold text-gray-700">{ageDisplayStr}</span>
-            <span>{karmaDisplayStr} karma</span>
+            <span>
+              {isFollowersAccount
+                ? `${account.followersDisplay ?? karmaDisplayStr} followers`
+                : `${karmaDisplayStr} karma`}
+            </span>
             <span>{postsDisplayStr} posts</span>
           </div>
 
@@ -206,11 +228,40 @@ export default function AccountCard({ account, isListView = false }: AccountCard
       {/* Card body */}
       <div className="p-5 pt-3.5 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-3.5">
+          {/* Platform badge + delivery / sold (G2G / Z2U style) */}
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-gray-900 text-white">
+              {platformLabel}
+            </span>
+            {account.deliveryTime && (
+              <span className="px-2.5 py-1 rounded-full bg-green-50 border border-green-200 text-green-700">
+                Delivery: {account.deliveryTime}
+              </span>
+            )}
+            {account.soldCount != null && account.soldCount > 0 && (
+              <span className="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#FF4500]">
+                {account.soldCount.toLocaleString()} sold
+              </span>
+            )}
+            {account.sellerName && (
+              <span className="text-gray-500 font-medium">
+                by {account.sellerName}
+                {account.sellerRating != null && ` · ★ ${account.sellerRating.toFixed(1)}`}
+              </span>
+            )}
+          </div>
+
           {/* 4-stat pill grid */}
           <div className="bg-gray-50/90 border border-gray-200/80 rounded-xl py-2 px-1 grid grid-cols-4 divide-x divide-gray-200/80 text-center">
             {[
               { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
-              { icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />, label: "Karma", value: karmaDisplayStr },
+              {
+                icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />,
+                label: isFollowersAccount ? "Followers" : "Karma",
+                value: isFollowersAccount
+                  ? account.followersDisplay ?? karmaDisplayStr
+                  : karmaDisplayStr,
+              },
               { icon: <InsertDriveFileOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Posts", value: postsDisplayStr },
               { icon: <ChatBubbleOutlineRoundedIcon className="!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
             ].map(({ icon, label, value }) => (
