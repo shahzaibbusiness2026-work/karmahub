@@ -3,7 +3,22 @@
 import React from "react";
 import Image from "next/image";
 
-type BannerTheme = "volcano" | "cosmic" | "bull_growth" | "mountains" | "synthwave" | "candlestick";
+type BannerTheme =
+  | "volcano"
+  | "cosmic"
+  | "bull_growth"
+  | "mountains"
+  | "synthwave"
+  | "candlestick"
+  | "reddit"
+  | "instagram"
+  | "facebook"
+  | "tiktok"
+  | "x"
+  | "youtube"
+  | "discord"
+  | "gamepass"
+  | "playstation";
 
 interface CardBannerProps {
   theme?: BannerTheme | string;
@@ -36,6 +51,43 @@ const THEME_BANNER_MAP: Record<string, { src: string; alt: string }> = {
   candlestick: {
     src: "/banners/candlestick.jpg",
     alt: "Starter Discussion Profile — candlestick chart banner",
+  },
+  // Original, copyright-free platform banners (generated for AccoMarket, Dec 2026)
+  reddit: {
+    src: "/banners/reddit.jpg",
+    alt: "Reddit account — orange community discussion banner",
+  },
+  instagram: {
+    src: "/banners/instagram.jpg",
+    alt: "Instagram account — photo creator banner",
+  },
+  facebook: {
+    src: "/banners/facebook.jpg",
+    alt: "Facebook account — community and friends banner",
+  },
+  tiktok: {
+    src: "/banners/tiktok.jpg",
+    alt: "TikTok account — neon music and video banner",
+  },
+  x: {
+    src: "/banners/x.jpg",
+    alt: "X account — trending posts banner",
+  },
+  youtube: {
+    src: "/banners/youtube.jpg",
+    alt: "YouTube Premium — video subscription banner",
+  },
+  discord: {
+    src: "/banners/discord.jpg",
+    alt: "Discord Nitro — gaming chat banner",
+  },
+  gamepass: {
+    src: "/banners/gamepass.jpg",
+    alt: "Xbox Game Pass — gaming library banner",
+  },
+  playstation: {
+    src: "/banners/playstation.jpg",
+    alt: "PlayStation Plus — gaming membership banner",
   },
 };
 
