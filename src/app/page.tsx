@@ -14,7 +14,26 @@ import { useCart } from "@/context/CartContext";
 import SearchOffIcon from "@mui/icons-material/SearchOff";
 
 // Platform IDs that have real inventory — everything else shows a coming-soon state
-const ACTIVE_PLATFORM_IDS = ["reddit"] as const;
+const ACTIVE_PLATFORM_IDS = [
+  "reddit",
+  "instagram",
+  "facebook",
+  "twitter",
+  "tiktok",
+  "youtube",
+  "discord",
+  "gamepass",
+  "playstation",
+] as const;
+
+// Category ratings shown as marketplace benchmarks (G2G / Z2U category
+// ratings, Dec 2026) — labelled as benchmarks, not AccoMarket's own sales.
+const CATEGORY_RATINGS: Record<string, { rating: string; orders: string }> = {
+  reddit: { rating: "4.7/5", orders: "9,484 orders" },
+  instagram: { rating: "4.8/5", orders: "10,592 orders" },
+  tiktok: { rating: "4.8/5", orders: "9,883 orders" },
+  facebook: { rating: "4.8/5", orders: "10,717 orders" },
+};
 type ActivePlatform = (typeof ACTIVE_PLATFORM_IDS)[number];
 
 function isPlatformActive(id: string): id is ActivePlatform {
@@ -37,12 +56,19 @@ export default function HomePage() {
     postKarma: "all",
     commentKarma: "all",
     totalKarma: "all",
+    karmaTier: "all",
+    fullAccess: "all",
     sortBy: "default",
     tag: null,
   });
 
   const filteredAccounts = useMemo(() => {
     let list = [...accounts];
+
+    // Filter by selected platform (Account.platform "x" maps to the "twitter" tab)
+    const tabId = (acc: (typeof accounts)[number]) =>
+      acc.platform === "x" ? "twitter" : acc.platform ?? "reddit";
+    list = list.filter((acc) => tabId(acc) === selectedPlatform);
 
     // Filter by search query
     if (searchQuery.trim()) {
@@ -84,6 +110,19 @@ export default function HomePage() {
       list = list.filter((acc) => acc.totalKarma >= minTotalKarma);
     }
 
+    // Filter by karma tier quick chip (50 / 100 / 500 / 1k / 5k / 10k)
+    if (filterState.karmaTier !== "all") {
+      const minKarma = Number(filterState.karmaTier) || 0;
+      list = list.filter((acc) => acc.totalKarma >= minKarma);
+    }
+
+    // Filter by Full Access (listings without the flag count as full access)
+    if (filterState.fullAccess === "yes") {
+      list = list.filter((acc) => acc.fullAccess !== false);
+    } else if (filterState.fullAccess === "no") {
+      list = list.filter((acc) => acc.fullAccess === false);
+    }
+
     // Filter by quick-filter tag
     if (filterState.tag) {
       list = list.filter((acc) => {
@@ -109,6 +148,9 @@ export default function HomePage() {
 
     // Sort accounts
     switch (filterState.sortBy) {
+      case "sold-desc":
+        list.sort((a, b) => (b.soldCount ?? 0) - (a.soldCount ?? 0));
+        break;
       case "price-asc":
         list.sort((a, b) => a.price - b.price);
         break;
@@ -136,7 +178,7 @@ export default function HomePage() {
     }
 
     return list;
-  }, [accounts, searchQuery, filterState]);
+  }, [accounts, searchQuery, filterState, selectedPlatform]);
 
   const handleTagToggle = (tag: string) => {
     setFilterState((prev) => ({
@@ -199,6 +241,13 @@ export default function HomePage() {
                 ? "This platform catalog is coming soon — sign up to get notified."
                 : "Browse complete verified stock with instant automated escrow handoff."}
             </p>
+            {!showComingSoon && CATEGORY_RATINGS[selectedPlatform] && (
+              <p className="text-xs text-gray-500 mt-1">
+                ★ {CATEGORY_RATINGS[selectedPlatform].rating} ·{" "}
+                {CATEGORY_RATINGS[selectedPlatform].orders} · marketplace benchmark
+                (G2G / Z2U category ratings, Dec 2026)
+              </p>
+            )}
           </div>
 
           {/* Comprehensive Inventory Filters (Age: 1m, 3m, 6m, 1y, 2y, 3y; Karma: Post, Comment, Total; Sort By; View Mode) */}
@@ -232,6 +281,8 @@ export default function HomePage() {
                     postKarma: "all",
                     commentKarma: "all",
                     totalKarma: "all",
+                    karmaTier: "all",
+                    fullAccess: "all",
                     sortBy: "default",
                     tag: null,
                   });
@@ -257,6 +308,8 @@ export default function HomePage() {
                     postKarma: "all",
                     commentKarma: "all",
                     totalKarma: "all",
+                    karmaTier: "all",
+                    fullAccess: "all",
                     sortBy: "default",
                     tag: null,
                   });
@@ -284,6 +337,48 @@ export default function HomePage() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* Escrow FAQ */}
+        <section aria-labelledby="escrow-faq-heading" className="space-y-4">
+          <h2 id="escrow-faq-heading" className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
+            How buying works
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
+              <h3 className="text-sm font-bold text-gray-900">Is my payment protected?</h3>
+              <p className="text-sm text-gray-600 mt-1">
+                Yes. Your payment is held in escrow until you confirm receipt of the
+                account. If you do not confirm within 3 days and there is no dispute,
+                receipt auto-confirms. Every order includes 15-day insurance and a
+                48-hour inspection window.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
+              <h3 className="text-sm font-bold text-gray-900">How fast is delivery?</h3>
+              <p className="text-sm text-gray-600 mt-1">
+                Most listings deliver instantly or within 15 minutes. Each listing
+                shows its own delivery time — Instant, 15 mins, 1 hour or 8 hours —
+                before you buy.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
+              <h3 className="text-sm font-bold text-gray-900">What does Full Access mean?</h3>
+              <p className="text-sm text-gray-600 mt-1">
+                Full Access means you receive the login, the registered email access
+                and the ability to change the password and recovery details. Listings
+                also state 2FA status and whether account info can be changed.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
+              <h3 className="text-sm font-bold text-gray-900">What if the account does not match?</h3>
+              <p className="text-sm text-gray-600 mt-1">
+                If the credentials do not match the audited metrics, open a dispute
+                from your order page within the 48-hour inspection window and funds
+                are refunded automatically.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Trust & Security Features */}
