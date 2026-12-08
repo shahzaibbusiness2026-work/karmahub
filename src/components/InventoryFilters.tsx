@@ -25,13 +25,19 @@ export type SortOptionValue =
   | "post-karma-desc"
   | "comment-karma-desc"
   | "age-desc"
-  | "age-asc";
+  | "age-asc"
+  | "sold-desc";
+
+export type KarmaTierValue = "all" | "50" | "100" | "500" | "1000" | "5000" | "10000";
+export type FullAccessValue = "all" | "yes" | "no";
 
 export interface FilterState {
   age: AgeFilterValue;
   postKarma: PostKarmaFilterValue;
   commentKarma: CommentKarmaFilterValue;
   totalKarma: TotalKarmaFilterValue;
+  karmaTier: KarmaTierValue;
+  fullAccess: FullAccessValue;
   sortBy: SortOptionValue;
   tag: string | null;
 }
@@ -84,6 +90,16 @@ export const TOTAL_KARMA_OPTIONS: { id: TotalKarmaFilterValue; label: string; mi
   { id: "50000", label: "50,000+ Total Karma", minKarma: 50000 },
 ];
 
+export const KARMA_TIERS: { id: KarmaTierValue; label: string; minKarma: number }[] = [
+  { id: "all", label: "All Karma", minKarma: 0 },
+  { id: "50", label: "50+", minKarma: 50 },
+  { id: "100", label: "100+", minKarma: 100 },
+  { id: "500", label: "500+", minKarma: 500 },
+  { id: "1000", label: "1,000+", minKarma: 1000 },
+  { id: "5000", label: "5,000+", minKarma: 5000 },
+  { id: "10000", label: "10,000+", minKarma: 10000 },
+];
+
 export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
   { id: "default", label: "Sort by: Featured" },
   { id: "price-asc", label: "Price: Low to High" },
@@ -93,6 +109,7 @@ export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
   { id: "comment-karma-desc", label: "Comment Karma: Highest First" },
   { id: "age-desc", label: "Account Age: Oldest First" },
   { id: "age-asc", label: "Account Age: Newest First" },
+  { id: "sold-desc", label: "Most Sold First" },
 ];
 
 export default function InventoryFilters({
@@ -123,6 +140,8 @@ export default function InventoryFilters({
     (filters.postKarma !== "all" ? 1 : 0) +
     (filters.commentKarma !== "all" ? 1 : 0) +
     (filters.totalKarma !== "all" ? 1 : 0) +
+    (filters.karmaTier !== "all" ? 1 : 0) +
+    (filters.fullAccess !== "all" ? 1 : 0) +
     (filters.tag ? 1 : 0);
 
   const handleAgeSelect = (age: AgeFilterValue) => {
@@ -145,12 +164,22 @@ export default function InventoryFilters({
     onFilterChange({ ...filters, sortBy });
   };
 
+  const handleKarmaTierSelect = (karmaTier: KarmaTierValue) => {
+    onFilterChange({ ...filters, karmaTier });
+  };
+
+  const handleFullAccessSelect = (fullAccess: FullAccessValue) => {
+    onFilterChange({ ...filters, fullAccess });
+  };
+
   const handleResetAll = () => {
     onFilterChange({
       age: "all",
       postKarma: "all",
       commentKarma: "all",
       totalKarma: "all",
+      karmaTier: "all",
+      fullAccess: "all",
       sortBy: "default",
       tag: null,
     });
@@ -281,6 +310,51 @@ export default function InventoryFilters({
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Karma Tier quick chips (G2G style: 50 / 100 / 500 / 1k / 5k / 10k) */}
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-0.5">
+          <span className="flex items-center gap-1.5 text-gray-700">
+            <StarBorderRoundedIcon className="!text-[14px] text-amber-500" />
+            <span>Karma Tier:</span>
+          </span>
+          <span className="text-[11px] text-gray-400">Quick pick — matches G2G tiers</span>
+        </div>
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
+          {KARMA_TIERS.map((opt) => {
+            const isSelected = filters.karmaTier === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleKarmaTierSelect(opt.id)}
+                aria-pressed={isSelected}
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+                  isSelected
+                    ? "bg-[#FF4500] text-white border-[#FF4500] shadow-xs"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-[#FF4500] hover:text-[#FF4500]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() =>
+              handleFullAccessSelect(filters.fullAccess === "yes" ? "all" : "yes")
+            }
+            aria-pressed={filters.fullAccess === "yes"}
+            className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+              filters.fullAccess === "yes"
+                ? "bg-green-600 text-white border-green-600 shadow-xs"
+                : "bg-white text-gray-700 border-gray-200 hover:border-green-600 hover:text-green-700"
+            }`}
+          >
+            ✓ Full Access only
+          </button>
         </div>
       </div>
 
