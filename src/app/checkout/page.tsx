@@ -10,6 +10,7 @@ import LockIcon from "@mui/icons-material/Lock";
 import ShieldIcon from "@mui/icons-material/Shield";
 import CheckIcon from "@mui/icons-material/Check";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import CurrencyBitcoinIcon from "@mui/icons-material/CurrencyBitcoin";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
@@ -74,7 +75,7 @@ function CheckoutContent() {
 
   const subtotal = checkoutItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
-  const [paymentMode, setPaymentMode] = useState<"card" | "crypto">("card");
+  const [paymentMode, setPaymentMode] = useState<"card" | "crypto" | "paypal">("card");
   const [email, setEmail] = useState("lead-buyer@accomarket.com");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -96,6 +97,12 @@ function CheckoutContent() {
       quantity: checkoutItems[0].quantity,
       subtotal,
       email,
+      paymentMethod:
+        paymentMode === "card"
+          ? "Credit Card"
+          : paymentMode === "crypto"
+            ? "Crypto (USDT / USDC / BTC)"
+            : "PayPal",
     };
 
     saveOrder(orderData);
@@ -182,8 +189,22 @@ function CheckoutContent() {
               <span className="text-xs text-gray-400">Zero Processing Surcharge</span>
             </div>
 
+            {/* Escrow explainer — G2G / Z2U style buyer protection */}
+            <div className="p-4 bg-green-50 rounded-xl border border-green-200 text-xs space-y-1">
+              <span className="font-bold text-green-700 flex items-center gap-1.5">
+                <ShieldIcon className="!text-[16px]" /> Escrow Protection — how it works
+              </span>
+              <p className="text-gray-600">
+                Your payment is held in escrow until you confirm receipt of the account.
+                If you do not confirm within 3 days and there is no dispute, receipt
+                auto-confirms. Every order includes 15-day insurance and a 48-hour
+                inspection window — if the credentials do not match the audited
+                metrics, funds are refunded automatically.
+              </p>
+            </div>
+
             {/* Switcher Buttons */}
-            <div className="grid grid-cols-2 p-1 bg-gray-100 rounded-xl gap-1" role="tablist">
+            <div className="grid grid-cols-3 p-1 bg-gray-100 rounded-xl gap-1" role="tablist">
               <button
                 type="button"
                 role="tab"
@@ -211,6 +232,20 @@ function CheckoutContent() {
               >
                 <CurrencyBitcoinIcon className={`!text-[18px] ${paymentMode === "crypto" ? "text-[#FF4500]" : ""}`} />
                 Crypto (USDT / USDC / BTC)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={paymentMode === "paypal"}
+                onClick={() => setPaymentMode("paypal")}
+                className={`py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  paymentMode === "paypal"
+                    ? "text-gray-900 bg-white shadow-xs"
+                    : "text-gray-500 hover:text-gray-900"
+                }`}
+              >
+                <AccountBalanceWalletIcon className={`!text-[18px] ${paymentMode === "paypal" ? "text-[#FF4500]" : ""}`} />
+                PayPal
               </button>
             </div>
 
@@ -302,6 +337,34 @@ function CheckoutContent() {
                   <div className="p-3 bg-gray-100 rounded-xl font-mono text-xs text-gray-800 break-all select-all flex items-center justify-between">
                     <span>0x889F6B093cE7A7A0C7311B938210984187ac1</span>
                   </div>
+                </div>
+              </div>
+            )}
+
+            {/* PayPal Form — placeholder UI: real PayPal processing needs
+                NEXT_PUBLIC_PAYPAL_CLIENT_ID in Vercel. See PAYMENT_SETUP.md. */}
+            {paymentMode === "paypal" && (
+              <div className="space-y-4">
+                <div className="p-4 bg-blue-50 rounded-xl border border-blue-200 text-xs space-y-1">
+                  <span className="font-bold text-blue-700 block">Pay with PayPal</span>
+                  <p className="text-gray-600">
+                    You will be redirected to PayPal to approve the payment, then
+                    returned here to unlock your delivery vault. Demo checkout: no
+                    real payment is processed until PayPal keys are added — see
+                    PAYMENT_SETUP.md.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="paypal-email" className="text-xs font-bold text-gray-700">
+                    PayPal Email
+                  </label>
+                  <input
+                    id="paypal-email"
+                    type="email"
+                    defaultValue={email}
+                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                    placeholder="you@paypal.com"
+                  />
                 </div>
               </div>
             )}
