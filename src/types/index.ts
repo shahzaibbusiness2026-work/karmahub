@@ -18,8 +18,22 @@ export interface BadgeItem {
   color: string;
 }
 
+export type PlatformId =
+  | "reddit"
+  | "facebook"
+  | "instagram"
+  | "tiktok"
+  | "x"
+  | "youtube"
+  | "discord"
+  | "gamepass"
+  | "playstation"
+  | "steam"
+  | "other";
+
 export interface Account {
   id: string;
+  platform?: PlatformId;
   title: string;
   subtitle: string;
   registrationDate: string;
@@ -42,9 +56,19 @@ export interface Account {
   shadowbanAudit: string;
   tags: string[];
   subreddit?: string;
-  bannerTheme?: "volcano" | "cosmic" | "bull_growth" | "mountains" | "synthwave" | "candlestick";
+  bannerTheme?: "volcano" | "cosmic" | "bull_growth" | "mountains" | "synthwave" | "candlestick" | "reddit" | "instagram" | "facebook" | "tiktok" | "x" | "youtube" | "discord" | "gamepass" | "playstation";
   description?: string;
   activityStatus?: string;
+  // Platform + marketplace fields (G2G / Z2U style listing spec)
+  followers?: number;
+  followersDisplay?: string;
+  country?: string;
+  fullAccess?: boolean;
+  twoFA?: boolean;
+  deliveryTime?: string;
+  soldCount?: number;
+  sellerName?: string;
+  sellerRating?: number;
   communities: CommunityItem[];
   badges: BadgeItem[];
   trajectory: TrajectoryPoint[];
