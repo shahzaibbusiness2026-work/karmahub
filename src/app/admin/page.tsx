@@ -154,6 +154,7 @@ export default function AdminDashboardPage() {
 
     const created: Account = {
       id: newAccForm.id || `RDT-${Math.floor(1000 + Math.random() * 9000)}`,
+      platform: (newAccForm.platform as Account["platform"]) || "reddit",
       title: newAccForm.title.trim(),
       subtitle: newAccForm.subtitle || "Organic Discussions • Clean Standing",
       registrationDate: newAccForm.registrationDate || "12 Jan 2024",
