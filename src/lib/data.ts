@@ -439,7 +439,7 @@ export const KARMA_ACCOUNTS: Account[] = [
     vaultUsername: "u/Gaming_sage6",
     vaultEmail: "vault-transfer-m06@accomarket.net",
     vaultToken: "tk_live_6061_9903_s66d"
-  }
+  },
   {
     id: "RDT-K050",
     platform: "reddit",
