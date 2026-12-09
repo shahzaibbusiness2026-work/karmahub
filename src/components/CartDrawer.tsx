@@ -47,13 +47,13 @@ export default function CartDrawer() {
       {/* Drawer panel — full-width on mobile, capped at md on larger screens */}
       <div className="h-full w-full sm:max-w-sm md:max-w-md bg-white shadow-2xl flex flex-col overflow-y-auto animate-in slide-in-from-right duration-250">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-100 shrink-0">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-beige shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FF4500]">
+            <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-500">
               <ShoppingBagOutlinedIcon className="!text-[22px]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-gray-900">Your Basket</h2>
+              <h2 className="text-base font-bold text-navy">Your Basket</h2>
               <p className="text-xs text-gray-500">Secure Escrow Clearance</p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function CartDrawer() {
 
         {/* Cart Items — scrollable middle section */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-6">
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-beige">
             {cart.length === 0 ? (
               <div className="py-16 text-center text-gray-500">
                 <ShoppingBagOutlinedIcon className="!text-[48px] text-gray-300 mb-3" aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function CartDrawer() {
                 <p className="text-xs mt-1 text-gray-500">Browse verified Reddit accounts to begin.</p>
                 <button
                   onClick={closeCart}
-                  className="mt-5 min-h-[44px] px-5 py-2.5 bg-[#FF4500] hover:bg-[#E03D00] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                  className="mt-5 min-h-[44px] px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
                 >
                   Browse Accounts
                 </button>
@@ -86,11 +86,11 @@ export default function CartDrawer() {
               cart.map((item) => (
                 <div key={item.id} className="py-4 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FF4500] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-500 shrink-0">
                       <AccountCircleOutlinedIcon className="!text-[22px]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-semibold text-gray-900 text-sm truncate max-w-[140px] sm:max-w-[180px]">
+                      <div className="font-semibold text-navy text-sm truncate max-w-[140px] sm:max-w-[180px]">
                         {item.title}
                       </div>
                       <div className="text-xs text-gray-500">
@@ -99,7 +99,7 @@ export default function CartDrawer() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-bold text-gray-900 text-sm">
+                    <span className="font-bold text-navy text-sm">
                       ${(item.price * item.quantity).toFixed(2)}
                     </span>
                     <button
@@ -118,7 +118,7 @@ export default function CartDrawer() {
 
         {/* Footer — sticky at bottom */}
         {cart.length > 0 && (
-          <div className="shrink-0 p-4 sm:p-6 border-t border-gray-100 space-y-3 bg-white">
+          <div className="shrink-0 p-4 sm:p-6 border-t border-beige space-y-3 bg-white">
             <div className="flex items-center justify-between text-xs text-gray-500">
               <span>Automated Escrow Protection</span>
               <span className="text-green-600 font-semibold flex items-center gap-1">
@@ -127,8 +127,8 @@ export default function CartDrawer() {
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-base font-bold text-gray-900">Total</span>
-              <span className="text-xl font-extrabold text-[#FF4500]">
+              <span className="text-base font-bold text-navy">Total</span>
+              <span className="text-xl font-extrabold text-brand-500">
                 ${cartTotal.toFixed(2)}
               </span>
             </div>
@@ -136,14 +136,14 @@ export default function CartDrawer() {
             <div className="flex gap-2 pt-1">
               <button
                 onClick={clearCart}
-                className="min-h-[44px] px-4 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm font-semibold transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 rounded-xl border border-gray-200 text-gray-600 hover:bg-ivory text-sm font-semibold transition-colors cursor-pointer"
               >
                 Clear
               </button>
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="flex-1 min-h-[44px] rounded-xl bg-[#FF4500] hover:bg-[#E03D00] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition-all"
+                className="flex-1 min-h-[44px] rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition-all"
               >
                 <span>Checkout</span>
                 <ArrowForwardIcon className="!text-[18px]" />

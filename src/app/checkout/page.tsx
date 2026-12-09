@@ -130,27 +130,27 @@ function CheckoutContent() {
     <main className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 w-full flex-1 space-y-6 sm:space-y-8">
       {/* 3-Step Escrow Stepper */}
       {/* Progress Stepper — horizontal scroll on xs so it never wraps awkwardly */}
-      <div className="bg-white rounded-2xl px-4 py-3 sm:p-5 border border-gray-100 shadow-xs max-w-2xl mx-auto overflow-x-auto">
+      <div className="bg-white rounded-2xl px-4 py-3 sm:p-5 border border-beige shadow-xs max-w-2xl mx-auto overflow-x-auto">
         <div className="flex items-center justify-between min-w-[280px] gap-2">
           <div className="flex items-center gap-1.5 text-green-600 shrink-0">
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-green-100 flex items-center justify-center font-bold text-xs">
               <CheckIcon className="!text-[14px] sm:!text-[16px]" />
             </div>
-            <span className="text-[11px] sm:text-sm font-semibold whitespace-nowrap">1. Select</span>
+            <span className="text-[11px] sm:text-sm font-semibold whitespace-nowrap">1. Cart</span>
           </div>
           <div className="flex-1 h-0.5 bg-green-200 min-w-[20px]" />
-          <div className="flex items-center gap-1.5 text-[#FF4500] shrink-0">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-orange-100 flex items-center justify-center font-bold text-xs">
+          <div className="flex items-center gap-1.5 text-brand-500 shrink-0">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-100 flex items-center justify-center font-bold text-xs">
               2
             </div>
-            <span className="text-[11px] sm:text-sm font-bold whitespace-nowrap">2. Payment</span>
+            <span className="text-[11px] sm:text-sm font-bold whitespace-nowrap">2. Checkout</span>
           </div>
           <div className="flex-1 h-0.5 bg-gray-200 min-w-[20px]" />
           <div className="flex items-center gap-1.5 text-gray-400 shrink-0">
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-100 flex items-center justify-center font-bold text-xs">
               3
             </div>
-            <span className="text-[11px] sm:text-sm font-medium whitespace-nowrap">3. Vault</span>
+            <span className="text-[11px] sm:text-sm font-medium whitespace-nowrap">3. Payment</span>
           </div>
         </div>
       </div>
@@ -160,10 +160,10 @@ function CheckoutContent() {
         {/* Left Column: Delivery Email & Payment Form */}
         <div className="lg:col-span-7 space-y-6">
           {/* Delivery Email Input */}
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-                <MailOutlineIcon className="text-[#FF4500] !text-[20px]" />
+              <h2 className="text-base font-bold text-navy flex items-center gap-2">
+                <MailOutlineIcon className="text-brand-500 !text-[20px]" />
                 Delivery Email Address
               </h2>
               <span className="text-xs font-semibold text-green-700 bg-green-50 px-2.5 py-0.5 rounded-full border border-green-200">
@@ -182,7 +182,7 @@ function CheckoutContent() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-4 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-medium"
+                className="w-full pl-4 pr-4 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-medium"
                 placeholder="you@company.com"
                 required
               />
@@ -190,10 +190,10 @@ function CheckoutContent() {
           </div>
 
           {/* Payment Method Selector */}
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-5">
+          <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-                <CreditCardIcon className="text-[#FF4500] !text-[20px]" />
+              <h2 className="text-base font-bold text-navy flex items-center gap-2">
+                <CreditCardIcon className="text-brand-500 !text-[20px]" />
                 Select Payment Method
               </h2>
               <span className="text-xs text-gray-400">Zero Processing Surcharge</span>
@@ -213,50 +213,42 @@ function CheckoutContent() {
               </p>
             </div>
 
-            {/* Switcher Buttons */}
-            <div className="grid grid-cols-3 p-1 bg-gray-100 rounded-xl gap-1" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={paymentMode === "card"}
-                onClick={() => setPaymentMode("card")}
-                className={`py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  paymentMode === "card"
-                    ? "text-gray-900 bg-white shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                <CreditCardIcon className={`!text-[18px] ${paymentMode === "card" ? "text-[#FF4500]" : ""}`} />
-                Credit / Debit Card
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={paymentMode === "crypto"}
-                onClick={() => setPaymentMode("crypto")}
-                className={`py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  paymentMode === "crypto"
-                    ? "text-gray-900 bg-white shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                <CurrencyBitcoinIcon className={`!text-[18px] ${paymentMode === "crypto" ? "text-[#FF4500]" : ""}`} />
-                Crypto (USDT / USDC / BTC)
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={paymentMode === "paypal"}
-                onClick={() => setPaymentMode("paypal")}
-                className={`py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  paymentMode === "paypal"
-                    ? "text-gray-900 bg-white shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                <AccountBalanceWalletIcon className={`!text-[18px] ${paymentMode === "paypal" ? "text-[#FF4500]" : ""}`} />
-                PayPal
-              </button>
+            {/* Payment method radios — same three modes, same state */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Payment method">
+              {(
+                [
+                  { id: "card", label: "Credit / Debit Card", hint: "VISA \u2022 Mastercard", icon: CreditCardIcon },
+                  { id: "crypto", label: "Crypto", hint: "USDT / USDC / BTC", icon: CurrencyBitcoinIcon },
+                  { id: "paypal", label: "PayPal", hint: "PayPal balance", icon: AccountBalanceWalletIcon },
+                ] as const
+              ).map((opt) => {
+                const Icon = opt.icon;
+                const selected = paymentMode === opt.id;
+                return (
+                  <label
+                    key={opt.id}
+                    className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 cursor-pointer transition-colors ${
+                      selected
+                        ? "border-brand-500 bg-brand-50 text-navy"
+                        : "border-beige bg-white text-gray-500 hover:border-brand-200 hover:text-navy"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="payment-mode"
+                      value={opt.id}
+                      checked={selected}
+                      onChange={() => setPaymentMode(opt.id)}
+                      className="accent-brand-500 shrink-0"
+                    />
+                    <Icon className={`!text-[18px] shrink-0 ${selected ? "text-brand-500" : ""}`} />
+                    <span className="min-w-0">
+                      <span className="block text-xs font-bold leading-tight">{opt.label}</span>
+                      <span className="block text-[11px] text-gray-400 leading-tight">{opt.hint}</span>
+                    </span>
+                  </label>
+                );
+              })}
             </div>
 
             {/* Card Form */}
@@ -271,7 +263,7 @@ function CheckoutContent() {
                     type="text"
                     defaultValue="Alex Mercer"
                     required
-                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -284,7 +276,7 @@ function CheckoutContent() {
                       type="text"
                       defaultValue="4242 •••• •••• 4242"
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                      className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                     />
                     <LockIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 !text-[18px]" />
                   </div>
@@ -299,7 +291,7 @@ function CheckoutContent() {
                       type="text"
                       defaultValue="12/28"
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                      className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -312,7 +304,7 @@ function CheckoutContent() {
                       defaultValue="888"
                       maxLength={4}
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                      className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                     />
                   </div>
                 </div>
@@ -322,8 +314,8 @@ function CheckoutContent() {
             {/* Crypto Form */}
             {paymentMode === "crypto" && (
               <div className="space-y-4">
-                <div className="p-4 bg-orange-50 rounded-xl border border-orange-200 text-xs space-y-1">
-                  <span className="font-bold text-[#FF4500] block">Automated Multi-Chain Escrow</span>
+                <div className="p-4 bg-brand-50 rounded-xl border border-brand-200 text-xs space-y-1">
+                  <span className="font-bold text-brand-500 block">Automated Multi-Chain Escrow</span>
                   <p className="text-gray-600">
                     Send exact amount. The smart contract validates transaction confirmation within 60 seconds.
                   </p>
@@ -334,7 +326,7 @@ function CheckoutContent() {
                   </label>
                   <select
                     id="crypto-network"
-                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500"
                   >
                     <option>USDT (Tether - TRC20 / ERC20)</option>
                     <option>USDC (USD Coin - Polygon / Arbitrum)</option>
@@ -344,7 +336,7 @@ function CheckoutContent() {
                 </div>
                 <div className="space-y-1.5">
                   <span className="text-xs font-bold text-gray-700 block">Deposit Escrow Address</span>
-                  <div className="p-3 bg-gray-100 rounded-xl font-mono text-xs text-gray-800 break-all select-all flex items-center justify-between">
+                  <div className="p-3 bg-beige rounded-xl font-mono text-xs text-gray-800 break-all select-all flex items-center justify-between">
                     <span>0x889F6B093cE7A7A0C7311B938210984187ac1</span>
                   </div>
                 </div>
@@ -372,7 +364,7 @@ function CheckoutContent() {
                     id="paypal-email"
                     type="email"
                     defaultValue={email}
-                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-ivory border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                     placeholder="you@paypal.com"
                   />
                 </div>
@@ -380,13 +372,13 @@ function CheckoutContent() {
             )}
 
             {/* Terms */}
-            <div className="pt-3 border-t border-gray-100">
+            <div className="pt-3 border-t border-beige">
               <label className="flex items-start gap-2.5 cursor-pointer text-xs text-gray-600">
                 <input
                   type="checkbox"
                   defaultChecked
                   required
-                  className="mt-0.5 rounded text-[#FF4500] focus:ring-[#FF4500]"
+                  className="mt-0.5 rounded text-brand-500 focus:ring-brand-500"
                 />
                 <span>
                   I agree to the AccoMarket Escrow Terms, 48-hour inspection quarantine, and automated delivery guidelines.
@@ -398,8 +390,8 @@ function CheckoutContent() {
 
         {/* Right Column: Order Summary (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-lg space-y-4 sm:space-y-5 lg:sticky lg:top-24">
-            <h3 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center justify-between">
+          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-beige shadow-lg space-y-4 sm:space-y-5 lg:sticky lg:top-24">
+            <h3 className="text-base font-bold text-navy border-b border-beige pb-3 flex items-center justify-between">
               <span>Order Summary</span>
               <span className="text-xs font-normal text-gray-400">
                 {checkoutItems.length} {checkoutItems.length === 1 ? "Asset" : "Assets"}
@@ -409,19 +401,19 @@ function CheckoutContent() {
             {/* Items List */}
             <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
               {checkoutItems.map((item) => (
-                <div key={item.id} className="flex items-center gap-3 p-3.5 bg-gray-50 rounded-xl">
-                  <div className="w-11 h-11 rounded-xl bg-orange-100 text-[#FF4500] flex items-center justify-center font-bold shrink-0">
+                <div key={item.id} className="flex items-center gap-3 p-3.5 bg-ivory rounded-xl">
+                  <div className="w-11 h-11 rounded-xl bg-brand-100 text-brand-500 flex items-center justify-center font-bold shrink-0">
                     <SmartToyIcon className="!text-[24px]" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-bold text-gray-900 truncate">{item.title}</h4>
+                    <h4 className="text-sm font-bold text-navy truncate">{item.title}</h4>
                     <p className="text-xs text-gray-500">
                       {item.ageDisplay}
                       {item.metricDisplay ? ` • ${item.metricDisplay}` : ""}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-black text-gray-950">
+                    <span className="text-sm font-black text-navy">
                       ${(item.price * item.quantity).toFixed(2)}
                     </span>
                     <span className="text-[10px] text-gray-400 block">Qty: {item.quantity}</span>
@@ -434,19 +426,19 @@ function CheckoutContent() {
             <div className="space-y-2.5 text-xs pt-1">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span className="font-semibold text-gray-900">${subtotal.toFixed(2)}</span>
+                <span className="font-semibold text-navy">${subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-gray-600">
-                <span>Escrow Protection Fee</span>
+                <span>Processing Fee</span>
                 <span className="font-semibold text-green-600">FREE ($0.00)</span>
               </div>
               <div className="flex justify-between text-gray-600">
                 <span>Automated Verification & PGP Key</span>
                 <span className="font-semibold text-green-600">Included</span>
               </div>
-              <div className="pt-3 border-t border-gray-100 flex justify-between items-baseline text-base">
-                <span className="font-bold text-gray-900">Total Due</span>
-                <span className="text-2xl font-black text-[#FF4500]">
+              <div className="pt-3 border-t border-beige flex justify-between items-baseline text-base">
+                <span className="font-bold text-navy">Total Due</span>
+                <span className="text-2xl font-black text-brand-500">
                   ${subtotal.toFixed(2)}
                 </span>
               </div>
@@ -456,14 +448,19 @@ function CheckoutContent() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 bg-[#FF4500] hover:bg-[#E03D00] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-xs transition-all hover:scale-[1.01] cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-xs transition-all hover:scale-[1.01] cursor-pointer disabled:opacity-50"
             >
               <ShieldIcon className="!text-[20px]" />
-              <span>{isSubmitting ? "Locking Escrow & Dispatching..." : "Confirm & Unlock Vault"}</span>
+              <span>{isSubmitting ? "Processing payment..." : `Pay $${subtotal.toFixed(2)}`}</span>
             </button>
 
+            <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-gray-500">
+              <LockIcon className="!text-[14px] text-gray-400" />
+              Secure and encrypted payment
+            </p>
+
             {/* Trust note */}
-            <div className="p-3 bg-gray-50 rounded-xl space-y-1.5 text-[11px] text-gray-500">
+            <div className="p-3 bg-ivory rounded-xl space-y-1.5 text-[11px] text-gray-500">
               <div className="flex items-center gap-1.5 text-gray-700 font-medium">
                 <VerifiedUserIcon className="text-green-600 !text-[15px]" />
                 <span>100% Satisfaction Escrow Safe</span>
@@ -481,14 +478,14 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBFD]">
+    <div className="min-h-screen flex flex-col bg-ivory">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-beige">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none rounded-xl">
+          <Link href="/" className="flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none rounded-xl">
             <div className="text-xl sm:text-2xl font-black tracking-tight flex items-center">
-              <span className="text-gray-950">Acco</span>
-              <span className="text-[#FF4500]">Market</span>
+              <span className="text-navy">Acco</span>
+              <span className="text-brand-500">Market</span>
             </div>
           </Link>
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-green-700 bg-green-50 px-2.5 sm:px-3 py-1.5 rounded-full border border-green-200">
@@ -504,7 +501,7 @@ export default function CheckoutPage() {
         <CheckoutContent />
       </Suspense>
 
-      <footer className="bg-gray-50 border-t border-gray-200/80 py-8 text-center text-xs text-gray-400 mt-16">
+      <footer className="bg-ivory border-t border-gray-200/80 py-8 text-center text-xs text-gray-400 mt-16">
         © 2026 AccoMarket. Verified Reddit Accounts & Institutional Escrow Clearing.
       </footer>
     </div>

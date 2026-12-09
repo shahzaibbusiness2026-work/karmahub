@@ -5,6 +5,7 @@ import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import ProofModal from "@/components/ProofModal";
 import Toast from "@/components/Toast";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -53,12 +54,13 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="font-sans bg-ivory text-navy antialiased min-h-screen flex flex-col">
+      <body className="font-sans bg-ivory text-navy antialiased min-h-screen flex flex-col pb-[68px] md:pb-0">
         <CartProvider>
           {children}
           <CartDrawer />
           <ProofModal />
           <Toast />
+          <MobileBottomNav />
         </CartProvider>
       </body>
     </html>

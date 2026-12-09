@@ -83,12 +83,12 @@ export default function AdminDashboardPage() {
     vaultEmail: "vault-transfer-sterile@accomarket.net",
     vaultToken: `tk_live_${Math.floor(1000 + Math.random() * 9000)}`,
     communities: [
-      { name: "r/technology", karma: 8400, percent: "33.6%", color: "bg-[#FF4500]" },
+      { name: "r/technology", karma: 8400, percent: "33.6%", color: "bg-brand-500" },
       { name: "r/AskReddit", karma: 7200, percent: "28.8%", color: "bg-[#FF6B35]" },
       { name: "r/science", karma: 4800, percent: "19.2%", color: "bg-[#FFA07A]" },
     ],
     badges: [
-      { title: "Three-Year Club", date: "Granted May 2026", icon: "workspace_premium", color: "text-[#FF4500]" },
+      { title: "Three-Year Club", date: "Granted May 2026", icon: "workspace_premium", color: "text-brand-500" },
       { title: "Verified Email", date: "Validated 2023", icon: "verified_user", color: "text-green-600" },
     ],
     trajectory: [
@@ -186,12 +186,12 @@ export default function AdminDashboardPage() {
           ? newAccForm.tags
           : ["1+ Year", "10K+ Karma", "Verified Email", "Active"],
       communities: newAccForm.communities || [
-        { name: "r/technology", karma: 6200, percent: "41.3%", color: "bg-[#FF4500]" },
+        { name: "r/technology", karma: 6200, percent: "41.3%", color: "bg-brand-500" },
         { name: "r/AskReddit", karma: 5100, percent: "34.0%", color: "bg-[#FF6B35]" },
         { name: "r/science", karma: 3700, percent: "24.7%", color: "bg-[#FFA07A]" },
       ],
       badges: newAccForm.badges || [
-        { title: "Two-Year Club", date: "Granted Aug 2026", icon: "workspace_premium", color: "text-[#FF4500]" },
+        { title: "Two-Year Club", date: "Granted Aug 2026", icon: "workspace_premium", color: "text-brand-500" },
         { title: "Verified Email", date: "Validated 2024", icon: "verified_user", color: "text-green-600" },
       ],
       trajectory: newAccForm.trajectory || [
@@ -296,18 +296,18 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-ivory flex flex-col">
       {/* Admin Top Header */}
-      <header className="bg-gray-950 text-white border-b border-gray-800 sticky top-0 z-40">
+      <header className="bg-navy text-white border-b border-white/10 sticky top-0 z-40">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="text-xl sm:text-2xl font-black tracking-tight flex items-center">
                 <span className="text-white">Acco</span>
-                <span className="text-[#FF4500]">Market</span>
+                <span className="text-brand-500">Market</span>
               </div>
             </Link>
-            <span className="px-2.5 py-0.5 rounded-md bg-[#FF4500]/20 text-[#FF4500] border border-[#FF4500]/30 text-xs font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-md bg-brand-500/20 text-brand-500 border border-brand-500/30 text-xs font-bold uppercase tracking-wider">
               Admin Portal
             </span>
           </div>
@@ -320,7 +320,7 @@ export default function AdminDashboardPage() {
 
             <button
               onClick={handleExportDatabase}
-              className="px-3.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Export database JSON"
             >
               <DownloadIcon className="!text-[16px]" />
@@ -341,7 +341,7 @@ export default function AdminDashboardPage() {
                 setAddModalTab("general");
                 setIsAddModalOpen(true);
               }}
-              className="px-4 py-1.5 rounded-lg bg-[#FF4500] hover:bg-[#E03D00] text-xs font-bold text-white shadow-xs transition-all flex items-center gap-1 cursor-pointer active:scale-95"
+              className="px-4 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-xs font-bold text-white shadow-xs transition-all flex items-center gap-1 cursor-pointer active:scale-95"
             >
               <AddIcon className="!text-[18px]" />
               <span>New Listing</span>
@@ -354,13 +354,13 @@ export default function AdminDashboardPage() {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 w-full space-y-5 sm:space-y-8 flex-1">
           {/* KPI Metric Cards — 1 col on xs, 2 on sm, 4 on lg */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-[#FF4500] shrink-0">
+          <div className="bg-white rounded-2xl p-5 border border-beige shadow-xs flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
               <AttachMoneyIcon className="!text-[28px]" />
             </div>
             <div>
               <span className="text-xs font-medium text-gray-400 block">Total Gross Volume</span>
-              <span className="text-2xl font-black text-gray-900">
+              <span className="text-2xl font-black text-navy">
                 ${metrics.totalVolume.toLocaleString(undefined, { minimumFractionDigits: 2 })}
               </span>
               <span className="text-[11px] text-green-600 font-semibold block mt-0.5">
@@ -369,13 +369,13 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-beige shadow-xs flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
               <ShieldIcon className="!text-[28px]" />
             </div>
             <div>
               <span className="text-xs font-medium text-gray-400 block">Active in Escrow</span>
-              <span className="text-2xl font-black text-gray-900">
+              <span className="text-2xl font-black text-navy">
                 ${metrics.activeEscrow.toLocaleString(undefined, { minimumFractionDigits: 2 })}
               </span>
               <span className="text-[11px] text-emerald-600 font-semibold block mt-0.5">
@@ -384,26 +384,26 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-beige shadow-xs flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
               <InventoryIcon className="!text-[28px]" />
             </div>
             <div>
               <span className="text-xs font-medium text-gray-400 block">Active Listings</span>
-              <span className="text-2xl font-black text-gray-900">{metrics.totalListings} Profiles</span>
+              <span className="text-2xl font-black text-navy">{metrics.totalListings} Profiles</span>
               <span className="text-[11px] text-gray-500 font-medium block mt-0.5">
                 {metrics.totalStock} total available units
               </span>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-beige shadow-xs flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
               <FactCheckIcon className="!text-[28px]" />
             </div>
             <div>
               <span className="text-xs font-medium text-gray-400 block">Escrow Clearance</span>
-              <span className="text-2xl font-black text-gray-900">99.8%</span>
+              <span className="text-2xl font-black text-navy">99.8%</span>
               <span className="text-[11px] text-purple-600 font-semibold block mt-0.5">
                 0 Strikes / 0 Chargebacks
               </span>
@@ -411,7 +411,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
               {/* Tab Navigation — horizontally scrollable on mobile */}
-        <div className="border-b border-gray-200 overflow-x-auto">
+        <div className="border-b border-beige overflow-x-auto">
           <nav className="flex gap-1 sm:gap-2 text-sm font-bold min-w-max pb-px" aria-label="Admin sections">
             {([
               { id: "listings", label: `Listings (${accounts.length})` },
@@ -424,8 +424,8 @@ export default function AdminDashboardPage() {
                 onClick={() => setActiveTab(id)}
                 className={`pb-3 px-1 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === id
-                    ? "border-[#FF4500] text-[#FF4500]"
-                    : "border-transparent text-gray-500 hover:text-gray-900"
+                    ? "border-brand-500 text-brand-500"
+                    : "border-transparent text-gray-500 hover:text-navy"
                 }`}
               >
                 {label}
@@ -438,7 +438,7 @@ export default function AdminDashboardPage() {
         {activeTab === "listings" && (
           <div className="space-y-4">
             {/* Search & Action Bar */}
-            <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl p-4 border border-beige shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="relative w-full sm:w-80">
                 <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 !text-[20px]" />
                 <input
@@ -446,7 +446,7 @@ export default function AdminDashboardPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by title, SKU, subreddit..."
-                  className="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500] focus:bg-white"
+                  className="w-full pl-10 pr-4 py-2 text-sm bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white"
                 />
               </div>
 
@@ -454,7 +454,7 @@ export default function AdminDashboardPage() {
                 <select
                   value={filterTier}
                   onChange={(e) => setFilterTier(e.target.value)}
-                  className="text-xs font-semibold px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                  className="text-xs font-semibold px-3 py-2 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500"
                 >
                   <option value="all">All Tiers & Badges</option>
                   <option value="premium">Premium Only</option>
@@ -468,7 +468,7 @@ export default function AdminDashboardPage() {
                     setAddModalTab("general");
                     setIsAddModalOpen(true);
                   }}
-                  className="px-4 py-2 bg-[#FF4500] hover:bg-[#E03D00] text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
+                  className="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
                 >
                   <AddIcon className="!text-[18px]" />
                   <span>Create Listing</span>
@@ -477,10 +477,10 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Listings Table with Full Activity Metrics */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-2xl border border-beige shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-gray-50 border-b border-gray-100 text-gray-400 uppercase font-bold text-[10px] tracking-wider">
+                  <thead className="bg-ivory border-b border-beige text-gray-400 uppercase font-bold text-[10px] tracking-wider">
                     <tr>
                       <th className="py-3.5 px-4">Account / Subreddit</th>
                       <th className="py-3.5 px-4">Age</th>
@@ -495,14 +495,14 @@ export default function AdminDashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {filteredListings.map((acc) => (
-                      <tr key={acc.id} className="hover:bg-gray-50/70 transition-colors">
+                      <tr key={acc.id} className="hover:bg-ivory/70 transition-colors">
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#FF4500] flex items-center justify-center font-bold shrink-0 shadow-2xs">
+                            <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-500 flex items-center justify-center font-bold shrink-0 shadow-2xs">
                               <SmartToyIcon className="!text-[19px]" />
                             </div>
                             <div>
-                              <span className="font-bold text-gray-900 block">{acc.title}</span>
+                              <span className="font-bold text-navy block">{acc.title}</span>
                               <span className="font-mono text-[11px] text-gray-400">
                                 {acc.subreddit || acc.id} • {acc.sku}
                               </span>
@@ -510,7 +510,7 @@ export default function AdminDashboardPage() {
                           </div>
                         </td>
                         <td className="py-4 px-4 font-medium text-gray-700">{acc.ageDisplay}</td>
-                        <td className="py-4 px-4 font-extrabold text-gray-900">
+                        <td className="py-4 px-4 font-extrabold text-navy">
                           {(acc.platform ?? "reddit") === "reddit"
                             ? acc.totalKarmaDisplay || acc.totalKarma.toLocaleString()
                             : acc.followersDisplay
@@ -530,7 +530,7 @@ export default function AdminDashboardPage() {
                             {acc.bannerTheme || "volcano"}
                           </span>
                         </td>
-                        <td className="py-4 px-4 font-black text-gray-950 text-sm">
+                        <td className="py-4 px-4 font-black text-navy text-sm">
                           ${acc.price.toFixed(2)}
                         </td>
                         <td className="py-4 px-4">
@@ -572,7 +572,7 @@ export default function AdminDashboardPage() {
                                 setEditingAccount({ ...acc });
                                 setEditModalTab("general");
                               }}
-                              className="p-1.5 text-gray-400 hover:text-[#FF4500] hover:bg-orange-50 rounded-lg transition-colors cursor-pointer"
+                              className="p-1.5 text-gray-400 hover:text-brand-500 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                               title="Edit listing details"
                             >
                               <EditOutlinedIcon className="!text-[16px]" />
@@ -602,10 +602,10 @@ export default function AdminDashboardPage() {
         {/* TAB 2: ESCROW & ORDERS */}
         {activeTab === "orders" && (
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
-              <div className="p-4 border-b border-gray-100 flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-beige shadow-xs overflow-hidden">
+              <div className="p-4 border-b border-beige flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-gray-900">Escrow Transaction Ledger</h3>
+                  <h3 className="text-base font-bold text-navy">Escrow Transaction Ledger</h3>
                   <p className="text-xs text-gray-500">
                     Live record of customer acquisitions, cold quarantine locks, and seller payouts.
                   </p>
@@ -617,7 +617,7 @@ export default function AdminDashboardPage() {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-gray-50 border-b border-gray-100 text-gray-400 uppercase font-bold text-[10px] tracking-wider">
+                  <thead className="bg-ivory border-b border-beige text-gray-400 uppercase font-bold text-[10px] tracking-wider">
                     <tr>
                       <th className="py-3.5 px-4">Order ID & Date</th>
                       <th className="py-3.5 px-4">Purchased Listing</th>
@@ -630,20 +630,20 @@ export default function AdminDashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {orders.map((o) => (
-                      <tr key={o.orderId} className="hover:bg-gray-50/70 transition-colors">
+                      <tr key={o.orderId} className="hover:bg-ivory/70 transition-colors">
                         <td className="py-4 px-4 font-mono">
-                          <span className="font-bold text-gray-900 block">{o.orderId}</span>
+                          <span className="font-bold text-navy block">{o.orderId}</span>
                           <span className="text-[11px] text-gray-400">
                             {new Date(o.timestamp).toLocaleDateString()}
                           </span>
                         </td>
                         <td className="py-4 px-4">
-                          <div className="font-bold text-gray-900">{o.account?.title || "Reddit Profile"}</div>
+                          <div className="font-bold text-navy">{o.account?.title || "Reddit Profile"}</div>
                           <div className="text-[11px] text-gray-400">{o.account?.sku}</div>
                         </td>
                         <td className="py-4 px-4 text-gray-700">{o.email}</td>
                         <td className="py-4 px-4 font-medium text-gray-600">{o.paymentMethod || "Crypto (USDT)"}</td>
-                        <td className="py-4 px-4 font-black text-gray-950 text-sm">
+                        <td className="py-4 px-4 font-black text-navy text-sm">
                           ${o.subtotal.toFixed(2)}
                         </td>
                         <td className="py-4 px-4">
@@ -705,10 +705,10 @@ export default function AdminDashboardPage() {
 
         {/* TAB 3: AUDIT LOGS */}
         {activeTab === "logs" && (
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-beige pb-3">
               <div>
-                <h3 className="text-base font-bold text-gray-900">Security & Ledger Audit Logs</h3>
+                <h3 className="text-base font-bold text-navy">Security & Ledger Audit Logs</h3>
                 <p className="text-xs text-gray-500">
                   Cryptographic transaction timestamps, admin modifications, and automatic quarantine audits.
                 </p>
@@ -722,14 +722,14 @@ export default function AdminDashboardPage() {
               {logs.map((log) => (
                 <div
                   key={log.id}
-                  className="p-3 bg-gray-50/80 rounded-xl border border-gray-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
+                  className="p-3 bg-ivory/80 rounded-xl border border-beige/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-[#FF4500]"></span>
+                    <span className="w-2 h-2 rounded-full bg-brand-500"></span>
                     <span className="font-bold text-gray-800">{log.message}</span>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="px-2 py-0.5 bg-white border border-gray-200 rounded-md text-[10px] font-bold text-gray-600">
+                    <span className="px-2 py-0.5 bg-white border border-beige rounded-md text-[10px] font-bold text-gray-600">
                       {log.badge}
                     </span>
                     <span className="text-gray-400 text-[11px]">{log.timestamp}</span>
@@ -743,15 +743,15 @@ export default function AdminDashboardPage() {
         {/* TAB 4: PLATFORM SETTINGS */}
         {activeTab === "settings" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
-              <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
-                <LockIcon className="text-[#FF4500] !text-[20px]" />
+            <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs space-y-4">
+              <h3 className="text-base font-bold text-navy flex items-center gap-2">
+                <LockIcon className="text-brand-500 !text-[20px]" />
                 Escrow Hold Periods & Auto-Release
               </h3>
               <div className="space-y-3 text-xs">
                 <div>
                   <label className="font-bold text-gray-700 block mb-1">Standard Quarantine Window</label>
-                  <select className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none">
+                  <select className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none">
                     <option>48 Hours (Recommended Default)</option>
                     <option>24 Hours (Fast Release)</option>
                     <option>72 Hours (High Security VIP)</option>
@@ -763,15 +763,15 @@ export default function AdminDashboardPage() {
                     <input
                       type="text"
                       defaultValue="3.5%"
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
-              <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
+            <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs space-y-4">
+              <h3 className="text-base font-bold text-navy flex items-center gap-2">
                 <VerifiedUserIcon className="text-green-600 !text-[20px]" />
                 Sterile Transfer Node
               </h3>
@@ -781,7 +781,7 @@ export default function AdminDashboardPage() {
                   <input
                     type="text"
                     defaultValue="sterile-transfer@accomarket.net"
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                    className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                   />
                 </div>
                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800">
@@ -801,11 +801,11 @@ export default function AdminDashboardPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-5 my-8 max-h-[92vh] flex flex-col justify-between">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4 shrink-0">
+            <div className="flex items-center justify-between border-b border-beige pb-4 shrink-0">
               <div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
+                <h3 className="text-lg sm:text-xl font-extrabold text-navy flex items-center gap-2">
                   <span>Create New Account Listing</span>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-orange-50 text-[#FF4500] font-mono border border-orange-200">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-brand-50 text-brand-500 font-mono border border-brand-200">
                     {newAccForm.id}
                   </span>
                 </h3>
@@ -823,13 +823,13 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Inner Tabs for Organizing All Options */}
-            <div className="flex items-center gap-2 border-b border-gray-100 pb-3 overflow-x-auto shrink-0 text-xs font-bold">
+            <div className="flex items-center gap-2 border-b border-beige pb-3 overflow-x-auto shrink-0 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setAddModalTab("general")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   addModalTab === "general"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -842,7 +842,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setAddModalTab("activity")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   addModalTab === "activity"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -855,7 +855,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setAddModalTab("pricing")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   addModalTab === "pricing"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -868,7 +868,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setAddModalTab("vault")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   addModalTab === "vault"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -881,7 +881,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setAddModalTab("communities")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   addModalTab === "communities"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -906,7 +906,7 @@ export default function AdminDashboardPage() {
                         value={newAccForm.title || ""}
                         onChange={(e) => setNewAccForm({ ...newAccForm, title: e.target.value })}
                         required
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
@@ -919,7 +919,7 @@ export default function AdminDashboardPage() {
                         placeholder="e.g. u/AskReddit or u/Technology"
                         value={newAccForm.subreddit || ""}
                         onChange={(e) => setNewAccForm({ ...newAccForm, subreddit: e.target.value })}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
                   </div>
@@ -931,7 +931,7 @@ export default function AdminDashboardPage() {
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {[
-                        { id: "volcano", label: "Volcano Magma", desc: "Fire peak & embers", color: "border-orange-500 bg-orange-50/50" },
+                        { id: "volcano", label: "Volcano Magma", desc: "Fire peak & embers", color: "border-brand-500 bg-brand-50/50" },
                         { id: "cosmic", label: "Cosmic Cyber", desc: "Blue space & neon cubes", color: "border-indigo-500 bg-indigo-50/50" },
                         { id: "bull_growth", label: "Bull Growth", desc: "Orange stock arrow", color: "border-amber-500 bg-amber-50/50" },
                         { id: "mountains", label: "Alpine Mountains", desc: "Snowy peaks & pines", color: "border-teal-500 bg-teal-50/50" },
@@ -944,11 +944,11 @@ export default function AdminDashboardPage() {
                           onClick={() => setNewAccForm({ ...newAccForm, bannerTheme: t.id as any })}
                           className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                             newAccForm.bannerTheme === t.id
-                              ? `${t.color} ring-2 ring-[#FF4500]`
-                              : "border-gray-200 bg-gray-50 hover:bg-white"
+                              ? `${t.color} ring-2 ring-brand-500`
+                              : "border-beige bg-ivory hover:bg-white"
                           }`}
                         >
-                          <div className="font-bold text-gray-900">{t.label}</div>
+                          <div className="font-bold text-navy">{t.label}</div>
                           <div className="text-[10px] text-gray-500">{t.desc}</div>
                         </button>
                       ))}
@@ -972,7 +972,7 @@ export default function AdminDashboardPage() {
                                 : "Verified",
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500"
                       >
                         <option value="premium">👑 Premium (Gold Crown Pill)</option>
                         <option value="verified">✓ Verified (Green Pill)</option>
@@ -985,7 +985,7 @@ export default function AdminDashboardPage() {
                       <select
                         value={newAccForm.tier || "High Trust Authority"}
                         onChange={(e) => setNewAccForm({ ...newAccForm, tier: e.target.value })}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500"
                       >
                         <option value="High Trust Authority">High Trust Authority</option>
                         <option value="VIP Power Profile">VIP Power Profile</option>
@@ -1004,7 +1004,7 @@ export default function AdminDashboardPage() {
                       value={newAccForm.description || ""}
                       onChange={(e) => setNewAccForm({ ...newAccForm, description: e.target.value })}
                       placeholder="Well-established account with high karma and clean history. Perfect for marketing, promotion or business use."
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] leading-relaxed"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 leading-relaxed"
                     />
                   </div>
                 </div>
@@ -1013,7 +1013,7 @@ export default function AdminDashboardPage() {
               {/* TAB 2: ACTIVITY & ENGAGEMENT METRICS (USER'S KEY REQUEST) */}
               {addModalTab === "activity" && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-orange-50/70 border border-orange-200/70 rounded-xl text-[#FF4500] text-xs">
+                  <div className="p-3 bg-brand-50/70 border border-brand-200/70 rounded-xl text-brand-500 text-xs">
                     <span className="font-bold block mb-0.5">⚡ Engagement & Activity Metrics</span>
                     <span>
                       These values populate the 4-column metric box and audit badge displayed directly on the card and detail page.
@@ -1028,7 +1028,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={newAccForm.activityStatus || "High Activity (Daily Comments & Discussions)"}
                       onChange={(e) => setNewAccForm({ ...newAccForm, activityStatus: e.target.value })}
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500] font-medium"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500 font-medium"
                     >
                       <option value="High Activity (Daily Comments & Discussions)">
                         High Activity (Daily Comments & Discussions)
@@ -1068,7 +1068,7 @@ export default function AdminDashboardPage() {
                             totalKarmaDisplay: val.toLocaleString(),
                           });
                         }}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-bold"
                       />
                     </div>
 
@@ -1089,7 +1089,7 @@ export default function AdminDashboardPage() {
                             totalKarmaDisplay: (pK + cK).toLocaleString(),
                           });
                         }}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
@@ -1110,7 +1110,7 @@ export default function AdminDashboardPage() {
                             totalKarmaDisplay: (pK + cK).toLocaleString(),
                           });
                         }}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
                   </div>
@@ -1127,7 +1127,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setNewAccForm({ ...newAccForm, postsCount: Number(e.target.value) })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
@@ -1141,7 +1141,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setNewAccForm({ ...newAccForm, commentsCount: Number(e.target.value) })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
                   </div>
@@ -1154,7 +1154,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={newAccForm.shadowbanAudit || "100% Clean (0 Strikes)"}
                       onChange={(e) => setNewAccForm({ ...newAccForm, shadowbanAudit: e.target.value })}
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500"
                     >
                       <option value="100% Clean (0 Strikes)">100% Clean (0 Strikes / Never Shadowbanned)</option>
                       <option value="Passed OAuth Shadowban Check">Passed Automated OAuth Check (Verified Clean)</option>
@@ -1177,7 +1177,7 @@ export default function AdminDashboardPage() {
                             onClick={() => toggleNewTag(t)}
                             className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                               active
-                                ? "bg-[#FF4500] text-white shadow-2xs"
+                                ? "bg-brand-500 text-white shadow-2xs"
                                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                             }`}
                           >
@@ -1204,7 +1204,7 @@ export default function AdminDashboardPage() {
                         value={newAccForm.price || 149}
                         onChange={(e) => setNewAccForm({ ...newAccForm, price: Number(e.target.value) })}
                         required
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] text-base font-black text-gray-900"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 text-base font-black text-navy"
                       />
                     </div>
 
@@ -1216,7 +1216,7 @@ export default function AdminDashboardPage() {
                         type="number"
                         value={newAccForm.stock !== undefined ? newAccForm.stock : 1}
                         onChange={(e) => setNewAccForm({ ...newAccForm, stock: Number(e.target.value) })}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-bold"
                       />
                     </div>
                   </div>
@@ -1235,7 +1235,7 @@ export default function AdminDashboardPage() {
                             ageDisplay: `${e.target.value} years`,
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-bold"
                       />
                     </div>
 
@@ -1247,7 +1247,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setNewAccForm({ ...newAccForm, registrationDate: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
@@ -1257,7 +1257,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={newAccForm.sku || ""}
                         onChange={(e) => setNewAccForm({ ...newAccForm, sku: e.target.value })}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                       />
                     </div>
                   </div>
@@ -1286,7 +1286,7 @@ export default function AdminDashboardPage() {
                           setNewAccForm({ ...newAccForm, vaultUsername: e.target.value })
                         }
                         placeholder="u/AskReddit_veteran"
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                       />
                     </div>
 
@@ -1301,7 +1301,7 @@ export default function AdminDashboardPage() {
                           setNewAccForm({ ...newAccForm, vaultPasskey: e.target.value })
                         }
                         placeholder="K9#mX$79pQ_Vault!"
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500] font-mono"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500 font-mono"
                       />
                     </div>
                   </div>
@@ -1318,7 +1318,7 @@ export default function AdminDashboardPage() {
                           setNewAccForm({ ...newAccForm, vaultEmail: e.target.value })
                         }
                         placeholder="vault-transfer-8921@accomarket.net"
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
 
@@ -1331,7 +1331,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setNewAccForm({ ...newAccForm, emailStatus: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500"
                       >
                         <option value="Transferable (Clean Sterile OG Mail)">
                           Transferable (Clean Sterile OG Mail)
@@ -1357,7 +1357,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setNewAccForm({ ...newAccForm, vaultToken: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-mono text-gray-600"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-mono text-gray-600"
                       />
                     </div>
 
@@ -1369,7 +1369,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={newAccForm.hash || ""}
                         onChange={(e) => setNewAccForm({ ...newAccForm, hash: e.target.value })}
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-mono text-gray-600"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-mono text-gray-600"
                       />
                     </div>
                   </div>
@@ -1388,13 +1388,13 @@ export default function AdminDashboardPage() {
                       name: idx === 0 ? "r/technology" : idx === 1 ? "r/AskReddit" : "r/science",
                       karma: idx === 0 ? 8400 : idx === 1 ? 7200 : 4800,
                       percent: idx === 0 ? "33.6%" : idx === 1 ? "28.8%" : "19.2%",
-                      color: idx === 0 ? "bg-[#FF4500]" : idx === 1 ? "bg-[#FF6B35]" : "bg-[#FFA07A]",
+                      color: idx === 0 ? "bg-brand-500" : idx === 1 ? "bg-[#FF6B35]" : "bg-[#FFA07A]",
                     };
 
                     return (
                       <div
                         key={idx}
-                        className="p-3 bg-gray-50 rounded-xl border border-gray-200 grid grid-cols-3 gap-3"
+                        className="p-3 bg-ivory rounded-xl border border-beige grid grid-cols-3 gap-3"
                       >
                         <div>
                           <label className="font-bold text-gray-700 block mb-1">
@@ -1408,7 +1408,7 @@ export default function AdminDashboardPage() {
                               updated[idx] = { ...current, name: e.target.value };
                               setNewAccForm({ ...newAccForm, communities: updated });
                             }}
-                            className="w-full p-2 bg-white border border-gray-200 rounded-lg"
+                            className="w-full p-2 bg-white border border-beige rounded-lg"
                           />
                         </div>
 
@@ -1422,7 +1422,7 @@ export default function AdminDashboardPage() {
                               updated[idx] = { ...current, karma: Number(e.target.value) };
                               setNewAccForm({ ...newAccForm, communities: updated });
                             }}
-                            className="w-full p-2 bg-white border border-gray-200 rounded-lg"
+                            className="w-full p-2 bg-white border border-beige rounded-lg"
                           />
                         </div>
 
@@ -1436,7 +1436,7 @@ export default function AdminDashboardPage() {
                               updated[idx] = { ...current, percent: e.target.value };
                               setNewAccForm({ ...newAccForm, communities: updated });
                             }}
-                            className="w-full p-2 bg-white border border-gray-200 rounded-lg"
+                            className="w-full p-2 bg-white border border-beige rounded-lg"
                           />
                         </div>
                       </div>
@@ -1447,7 +1447,7 @@ export default function AdminDashboardPage() {
             </form>
 
             {/* Modal Actions Footer */}
-            <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0">
+            <div className="pt-4 border-t border-beige flex items-center justify-between gap-3 shrink-0">
               <span className="text-xs text-gray-400">
                 All 5 categories saved together on publish
               </span>
@@ -1455,14 +1455,14 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-beige text-gray-600 hover:bg-ivory font-bold transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   form="addListingForm"
-                  className="px-6 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#E03D00] text-white font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold transition-all shadow-xs cursor-pointer active:scale-95"
                 >
                   Publish Listing to Storefront
                 </button>
@@ -1478,11 +1478,11 @@ export default function AdminDashboardPage() {
       {editingAccount && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-5 my-8 max-h-[92vh] flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4 shrink-0">
+            <div className="flex items-center justify-between border-b border-beige pb-4 shrink-0">
               <div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
+                <h3 className="text-lg sm:text-xl font-extrabold text-navy flex items-center gap-2">
                   <span>Edit Listing Details</span>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-orange-50 text-[#FF4500] font-mono border border-orange-200">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-brand-50 text-brand-500 font-mono border border-brand-200">
                     {editingAccount.id}
                   </span>
                 </h3>
@@ -1500,13 +1500,13 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Inner Tabs for Edit Modal */}
-            <div className="flex items-center gap-2 border-b border-gray-100 pb-3 overflow-x-auto shrink-0 text-xs font-bold">
+            <div className="flex items-center gap-2 border-b border-beige pb-3 overflow-x-auto shrink-0 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setEditModalTab("general")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   editModalTab === "general"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -1519,7 +1519,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setEditModalTab("activity")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   editModalTab === "activity"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -1532,7 +1532,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setEditModalTab("pricing")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   editModalTab === "pricing"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -1545,7 +1545,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setEditModalTab("vault")}
                 className={`px-3 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   editModalTab === "vault"
-                    ? "bg-[#FF4500] text-white shadow-2xs"
+                    ? "bg-brand-500 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -1566,7 +1566,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setEditingAccount({ ...editingAccount, title: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                         required
                       />
                     </div>
@@ -1579,7 +1579,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setEditingAccount({ ...editingAccount, subreddit: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#FF4500]"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl focus:bg-white focus:outline-none focus:border-brand-500"
                       />
                     </div>
                   </div>
@@ -1604,8 +1604,8 @@ export default function AdminDashboardPage() {
                           onClick={() => setEditingAccount({ ...editingAccount, bannerTheme: t.id as any })}
                           className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                             editingAccount.bannerTheme === t.id
-                              ? "border-[#FF4500] bg-orange-50/60 font-bold text-[#FF4500]"
-                              : "border-gray-200 bg-gray-50"
+                              ? "border-brand-500 bg-brand-50/60 font-bold text-brand-500"
+                              : "border-beige bg-ivory"
                           }`}
                         >
                           {t.label}
@@ -1631,7 +1631,7 @@ export default function AdminDashboardPage() {
                                 : "Verified",
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       >
                         <option value="premium">👑 Premium</option>
                         <option value="verified">✓ Verified</option>
@@ -1647,7 +1647,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setEditingAccount({ ...editingAccount, tier: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       />
                     </div>
                   </div>
@@ -1660,7 +1660,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, description: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                     />
                   </div>
                 </div>
@@ -1675,7 +1675,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, activityStatus: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                     >
                       <option value="High Activity (Daily Comments & Discussions)">
                         High Activity (Daily Comments & Discussions)
@@ -1711,7 +1711,7 @@ export default function AdminDashboardPage() {
                             totalKarmaDisplay: Number(e.target.value).toLocaleString(),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-bold"
                       />
                     </div>
 
@@ -1726,7 +1726,7 @@ export default function AdminDashboardPage() {
                             postKarma: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       />
                     </div>
 
@@ -1741,7 +1741,7 @@ export default function AdminDashboardPage() {
                             commentKarma: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       />
                     </div>
                   </div>
@@ -1758,7 +1758,7 @@ export default function AdminDashboardPage() {
                             postsCount: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       />
                     </div>
 
@@ -1773,7 +1773,7 @@ export default function AdminDashboardPage() {
                             commentsCount: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                       />
                     </div>
                   </div>
@@ -1786,7 +1786,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, shadowbanAudit: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                     />
                   </div>
                 </div>
@@ -1806,7 +1806,7 @@ export default function AdminDashboardPage() {
                             price: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-bold"
                         required
                       />
                     </div>
@@ -1822,7 +1822,7 @@ export default function AdminDashboardPage() {
                             stock: Number(e.target.value),
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-bold"
                         required
                       />
                     </div>
@@ -1842,7 +1842,7 @@ export default function AdminDashboardPage() {
                             ageDisplay: `${e.target.value} years`,
                           })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-bold"
                       />
                     </div>
 
@@ -1854,7 +1854,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setEditingAccount({ ...editingAccount, sku: e.target.value })
                         }
-                        className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-mono"
+                        className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-mono"
                       />
                     </div>
                   </div>
@@ -1871,7 +1871,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, vaultUsername: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-mono"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-mono"
                     />
                   </div>
 
@@ -1883,7 +1883,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, vaultPasskey: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl font-mono"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl font-mono"
                     />
                   </div>
 
@@ -1895,25 +1895,25 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setEditingAccount({ ...editingAccount, vaultEmail: e.target.value })
                       }
-                      className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl"
+                      className="w-full p-2.5 bg-ivory border border-beige rounded-xl"
                     />
                   </div>
                 </div>
               )}
             </form>
 
-            <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3 shrink-0">
+            <div className="pt-4 border-t border-beige flex items-center justify-end gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setEditingAccount(null)}
-                className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-beige text-gray-600 hover:bg-ivory font-bold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 form="editListingForm"
-                className="px-6 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#E03D00] text-white font-bold cursor-pointer shadow-xs active:scale-95"
+                className="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold cursor-pointer shadow-xs active:scale-95"
               >
                 Save Changes
               </button>

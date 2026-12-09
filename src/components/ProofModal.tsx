@@ -43,10 +43,10 @@ export default function ProofModal() {
     >
       <div className="bg-white max-w-xl w-full rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div className="flex items-center justify-between border-b border-beige pb-3">
           <div className="flex items-center gap-2 text-green-600">
             <VerifiedIcon className="!text-[24px]" aria-hidden="true" />
-            <h2 id="proof-modal-title" className="text-lg font-bold text-gray-900">
+            <h2 id="proof-modal-title" className="text-lg font-bold text-navy">
               Account Audit Certificate
             </h2>
           </div>
@@ -61,22 +61,22 @@ export default function ProofModal() {
         </div>
 
         {/* Audit Details */}
-        <dl className="bg-gray-50 p-4 rounded-xl space-y-2 text-sm">
+        <dl className="bg-ivory p-4 rounded-xl space-y-2 text-sm">
           <div className="flex items-center justify-between gap-4">
             <dt className="text-gray-500 shrink-0">Account Identifier:</dt>
-            <dd className="text-[#FF4500] font-semibold text-right">
+            <dd className="text-brand-500 font-semibold text-right">
               {proofAccount.id} — {proofAccount.title}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4">
             <dt className="text-gray-500 shrink-0">Escrow Verification Hash:</dt>
-            <dd className="text-gray-800 font-mono text-xs select-all text-right">
+            <dd className="text-navy font-mono text-xs select-all text-right">
               {proofAccount.hash ?? "#0x889F...7AC1"}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4">
             <dt className="text-gray-500 shrink-0">Audit Node Timestamp:</dt>
-            <dd className="text-gray-800 font-mono text-xs text-right">{auditTimestamp}</dd>
+            <dd className="text-navy font-mono text-xs text-right">{auditTimestamp}</dd>
           </div>
           <div className="flex items-center justify-between gap-4">
             <dt className="text-gray-500 shrink-0">Shadowban Status:</dt>
@@ -102,7 +102,7 @@ export default function ProofModal() {
           <button
             type="button"
             onClick={closeProofModal}
-            className="px-4 py-2 bg-[#FF4500] text-white rounded-xl text-sm font-semibold hover:bg-[#E03D00] transition-colors cursor-pointer"
+            className="px-4 py-2 bg-brand-500 text-white rounded-xl text-sm font-semibold hover:bg-brand-600 transition-colors cursor-pointer"
           >
             Close Certificate
           </button>
