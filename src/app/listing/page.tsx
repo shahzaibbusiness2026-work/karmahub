@@ -71,7 +71,10 @@ function ListingDetailContent() {
 
   // Gallery: the account's own banner plus the platform banner (when different).
   const galleryThemes = useMemo(() => {
-    const themes = [account.bannerTheme ?? "volcano"];
+    // string[] (not the inferred BannerTheme[]): any PlatformId — including
+    // "steam" / "other" — must be addable as a gallery theme, otherwise
+    // themes.push(platformId) fails the build with a type error.
+    const themes: string[] = [account.bannerTheme ?? "volcano"];
     if (platformId && !themes.includes(platformId)) themes.push(platformId);
     return themes;
   }, [account.bannerTheme, platformId]);
