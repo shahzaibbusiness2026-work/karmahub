@@ -56,7 +56,7 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 id="featured-listings-heading" className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
+          <h2 id="featured-listings-heading" className="text-2xl sm:text-3xl font-bold text-navy tracking-tight">
             Featured Accounts
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -65,7 +65,7 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
         </div>
         <Link
           href="#all-accounts"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#FF4500] hover:text-[#E03D00] shrink-0 transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-bold text-brand-500 hover:text-brand-600 shrink-0 transition-colors"
         >
           View all inventory
           <ArrowForwardIcon className="!text-[14px]" />
@@ -73,10 +73,10 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
       </div>
 
       {/* Listing Toolbar */}
-      <div className="bg-white border border-gray-200/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3.5 shadow-2xs">
+      <div className="bg-white border border-beige rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3.5 shadow-2xs">
         {/* Left: Count */}
-        <div className="flex items-center gap-2 text-sm font-bold text-gray-800 select-none">
-          <GridViewRoundedIcon className="!text-[20px] text-[#FF4500]" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-sm font-bold text-navy select-none">
+          <GridViewRoundedIcon className="!text-[20px] text-brand-500" aria-hidden="true" />
           <span>Showing {sortedAccounts.length} featured accounts</span>
         </div>
 
@@ -91,7 +91,7 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
                 id="featured-sort-dropdown"
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value as SortOption)}
-                className="appearance-none bg-gray-50 hover:bg-gray-100/80 border border-gray-200 text-xs font-bold text-gray-800 min-h-[44px] h-11 pl-3.5 pr-9 rounded-xl cursor-pointer focus:outline-none focus:border-[#FF4500] focus-visible:ring-2 focus-visible:ring-[#FF4500] transition-colors"
+                className="appearance-none bg-ivory hover:bg-beige/60 border border-beige text-xs font-bold text-navy min-h-[44px] h-11 pl-3.5 pr-9 rounded-xl cursor-pointer focus:outline-none focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -110,7 +110,7 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
           <div
             role="group"
             aria-label="View layout options"
-            className="flex items-center bg-gray-100 p-1 rounded-xl gap-1"
+            className="flex items-center bg-beige/70 p-1 rounded-xl gap-1"
           >
             <button
               type="button"
@@ -118,9 +118,9 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
               aria-label="Grid layout view"
               aria-pressed={viewMode === "grid"}
               title="Grid View"
-              className={`min-h-[44px] min-w-[44px] w-11 h-11 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none ${
+              className={`min-h-[44px] min-w-[44px] w-11 h-11 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                 viewMode === "grid"
-                  ? "bg-[#FF4500] text-white shadow-xs"
+                  ? "bg-brand-500 text-white shadow-xs"
                   : "text-gray-500 hover:text-gray-900 bg-transparent"
               }`}
             >
@@ -132,9 +132,9 @@ export default function FeaturedAccounts({ accounts }: FeaturedAccountsProps) {
               aria-label="List layout view"
               aria-pressed={viewMode === "list"}
               title="List View"
-              className={`min-h-[44px] min-w-[44px] w-11 h-11 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none ${
+              className={`min-h-[44px] min-w-[44px] w-11 h-11 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                 viewMode === "list"
-                  ? "bg-[#FF4500] text-white shadow-xs"
+                  ? "bg-brand-500 text-white shadow-xs"
                   : "text-gray-500 hover:text-gray-900 bg-transparent"
               }`}
             >

@@ -18,25 +18,25 @@ interface Protection {
 const PROTECTIONS: Protection[] = [
   {
     Icon: ShieldOutlinedIcon,
-    iconColor: "text-[#FF4500]",
-    iconBg: "bg-orange-50",
-    iconBorder: "border-orange-100",
+    iconColor: "text-brand-600",
+    iconBg: "bg-brand-50",
+    iconBorder: "border-brand-100",
     title: "Automated Escrow Clearing",
     description: "Funds held securely until credentials & 2FA are transferred.",
   },
   {
     Icon: VerifiedUserOutlinedIcon,
-    iconColor: "text-emerald-600",
-    iconBg: "bg-emerald-50",
-    iconBorder: "border-emerald-100",
+    iconColor: "text-brand-600",
+    iconBg: "bg-brand-50",
+    iconBorder: "border-brand-100",
     title: "Audited History & Clean Email",
     description: "0 shadowbans, genuine karma history, and original email handover.",
   },
   {
     Icon: HistoryToggleOffOutlinedIcon,
-    iconColor: "text-blue-600",
-    iconBg: "bg-blue-50",
-    iconBorder: "border-blue-100",
+    iconColor: "text-brand-600",
+    iconBg: "bg-brand-50",
+    iconBorder: "border-brand-100",
     title: "48-Hour Inspection Window",
     description: "Full verification time with instant dispute resolution support.",
   },
@@ -44,8 +44,8 @@ const PROTECTIONS: Protection[] = [
 
 export default function MarketplaceProtections() {
   return (
-    <section aria-label="Marketplace Buyer Protections" className="bg-gray-50/90 border border-gray-200/80 rounded-2xl p-3.5 sm:p-4 shadow-xs">
-      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-200/80 list-none m-0 p-0">
+    <section aria-label="Marketplace Buyer Protections" className="bg-beige/70 border border-[#E9DED0] rounded-2xl p-3.5 sm:p-4 shadow-xs">
+      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E9DED0] list-none m-0 p-0">
         {PROTECTIONS.map(({ Icon, iconColor, iconBg, iconBorder, title, description }, index) => (
           <li
             key={title}
@@ -55,7 +55,7 @@ export default function MarketplaceProtections() {
               <Icon className="!text-[20px]" aria-hidden="true" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-[13px] font-bold text-gray-900 leading-tight">{title}</h4>
+              <h4 className="text-xs sm:text-[13px] font-bold text-navy leading-tight">{title}</h4>
               <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5 leading-normal">{description}</p>
             </div>
           </li>

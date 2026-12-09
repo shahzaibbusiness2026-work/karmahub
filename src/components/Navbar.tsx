@@ -17,7 +17,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: "/#featured-listings", label: "Browse" },
+  { href: "/#featured-listings", label: "Marketplace" },
   { href: "/#categories", label: "Categories" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#all-accounts", label: "All Inventory" },
@@ -73,41 +73,41 @@ export default function Navbar({ onSearch }: NavbarProps) {
   }, [isMobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)] select-none">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-beige shadow-[0_1px_3px_rgba(15,30,46,0.05)] select-none">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3 lg:gap-6">
 
         {/* Logo & Desktop Navigation */}
         <div className="flex items-center gap-6 lg:gap-8 min-w-0 shrink-0">
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 group focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none rounded-xl"
+            className="flex items-center gap-2.5 shrink-0 group focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none rounded-xl"
             aria-label="AccoMarket — go to homepage"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#FF4500] flex items-center justify-center text-white shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shrink-0 shadow-xs">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="white" aria-hidden="true">
                 <circle cx="12" cy="13.5" r="7.2" />
                 <circle cx="5.2" cy="12" r="2.2" />
                 <circle cx="18.8" cy="12" r="2.2" />
                 <path d="M12 6.3V3.6M12 3.6L14.6 4.6" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
                 <circle cx="14.6" cy="4.6" r="1.2" fill="white" />
-                <circle cx="9.6" cy="13" r="1.3" fill="#FF4500" />
-                <circle cx="14.4" cy="13" r="1.3" fill="#FF4500" />
-                <path d="M9.8 16.2C10.5 17.2 13.5 17.2 14.2 16.2" stroke="#FF4500" strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx="9.6" cy="13" r="1.3" fill="#D83A2F" />
+                <circle cx="14.4" cy="13" r="1.3" fill="#D83A2F" />
+                <path d="M9.8 16.2C10.5 17.2 13.5 17.2 14.2 16.2" stroke="#D83A2F" strokeWidth="1.2" strokeLinecap="round" />
               </svg>
             </div>
             <div className="text-xl sm:text-[22px] font-black tracking-tight leading-none">
-              <span className="text-gray-950">Acco</span>
-              <span className="text-[#FF4500]">Market</span>
+              <span className="text-navy">Acco</span>
+              <span className="text-brand-500">Market</span>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-gray-600 whitespace-nowrap" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-navy/70 whitespace-nowrap" aria-label="Primary navigation">
             {NAV_LINKS.map(({ href, label }, i) => (
               <Link
                 key={href}
                 href={href}
-                className={`py-1 transition-colors focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none rounded-md hover:text-[#FF4500] ${
-                  i === 0 ? "text-gray-950" : ""
+                className={`py-1 transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none rounded-md hover:text-brand-500 ${
+                  i === 0 ? "text-navy" : ""
                 }`}
               >
                 {label}
@@ -134,7 +134,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
               onChange={handleSearchChange}
               placeholder="Search accounts..."
               autoComplete="off"
-              className="h-10 pl-9 pr-3 w-[180px] lg:w-[220px] text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500] focus:bg-white transition-colors text-gray-900 focus-visible:ring-2 focus-visible:ring-[#FF4500]"
+              className="h-10 pl-9 pr-3 w-[180px] lg:w-[220px] text-xs sm:text-sm bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white transition-colors text-gray-900 focus-visible:ring-2 focus-visible:ring-brand-500"
             />
           </div>
 
@@ -144,11 +144,11 @@ export default function Navbar({ onSearch }: NavbarProps) {
             onClick={openCart}
             aria-label={`Shopping cart — ${cartCount} item${cartCount !== 1 ? "s" : ""}`}
             title="View Shopping Basket"
-            className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-xl text-gray-700 hover:text-gray-950 hover:bg-gray-100 border border-transparent hover:border-gray-200 transition-colors flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none"
+            className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-xl text-gray-700 hover:text-navy hover:bg-ivory border border-transparent hover:border-beige transition-colors flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
           >
             <ShoppingBagOutlinedIcon className="!text-[22px]" />
             {cartCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#FF4500] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-xs" aria-hidden="true">
+              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-brand-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-xs" aria-hidden="true">
                 {cartCount}
               </span>
             )}
@@ -163,9 +163,9 @@ export default function Navbar({ onSearch }: NavbarProps) {
               aria-haspopup="menu"
               aria-label="Admin and profile menu"
               title="Admin & Account Menu"
-              className="h-10 sm:h-11 px-2.5 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 flex items-center gap-2 cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none"
+              className="h-10 sm:h-11 px-2.5 rounded-xl border border-beige hover:border-brand-200 hover:bg-brand-50/50 flex items-center gap-2 cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
             >
-              <div className="w-7 h-7 rounded-lg bg-gray-900 text-white flex items-center justify-center text-xs font-bold shadow-2xs">
+              <div className="w-7 h-7 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold shadow-2xs">
                 AD
               </div>
               <span className="hidden xl:inline text-xs font-bold text-gray-800 whitespace-nowrap">Admin</span>
@@ -181,13 +181,13 @@ export default function Navbar({ onSearch }: NavbarProps) {
             {isProfileMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-gray-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-100 divide-y divide-gray-100"
+                className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-gray-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-100 divide-y divide-beige"
               >
                 {/* User info */}
                 <div className="px-4 py-3">
                   <div className="text-xs font-bold text-gray-900">Administrator</div>
                   <div className="text-[11px] text-gray-500 truncate mt-0.5">admin@accomarket.net</div>
-                  <span className="inline-block mt-2 text-[10px] font-extrabold tracking-wide uppercase px-2 py-0.5 rounded-md bg-orange-50 text-[#FF4500] border border-orange-200">
+                  <span className="inline-block mt-2 text-[10px] font-extrabold tracking-wide uppercase px-2 py-0.5 rounded-md bg-brand-50 text-brand-500 border border-brand-200">
                     SuperAdmin Role
                   </span>
                 </div>
@@ -198,16 +198,16 @@ export default function Navbar({ onSearch }: NavbarProps) {
                     href="/admin"
                     onClick={() => setIsProfileMenuOpen(false)}
                     role="menuitem"
-                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-orange-50/70 hover:text-[#FF4500] transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-brand-50/70 hover:text-brand-500 transition-colors"
                   >
-                    <AdminPanelSettingsOutlinedIcon className="!text-[18px] text-[#FF4500]" aria-hidden="true" />
+                    <AdminPanelSettingsOutlinedIcon className="!text-[18px] text-brand-500" aria-hidden="true" />
                     <span>Admin Command Center</span>
                   </Link>
                   <Link
                     href="/vault"
                     onClick={() => setIsProfileMenuOpen(false)}
                     role="menuitem"
-                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-gray-50 hover:text-gray-950 transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-ivory hover:text-navy transition-colors"
                   >
                     <LockOutlinedIcon className="!text-[18px] text-gray-500" aria-hidden="true" />
                     <span>Decrypted Escrow Vault</span>
@@ -216,7 +216,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
                     href="/checkout"
                     onClick={() => setIsProfileMenuOpen(false)}
                     role="menuitem"
-                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-gray-50 hover:text-gray-950 transition-colors"
+                    className="flex items-center gap-2.5 px-4 py-2 hover:bg-ivory hover:text-navy transition-colors"
                   >
                     <ReceiptLongOutlinedIcon className="!text-[18px] text-gray-500" aria-hidden="true" />
                     <span>Checkout & Orders</span>
@@ -232,7 +232,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
                       showToast("Logged in as Verified Administrator", "info");
                     }}
                     role="menuitem"
-                    className="w-full text-left px-3 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+                    className="w-full text-left px-3 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-800 rounded-lg hover:bg-ivory transition-colors cursor-pointer"
                   >
                     Session Active (Demo Mode)
                   </button>
@@ -241,21 +241,21 @@ export default function Navbar({ onSearch }: NavbarProps) {
             )}
           </div>
 
-          {/* Log In (hidden on mobile/tablet because it is inside the hamburger menu) */}
+          {/* Sign In (hidden on mobile/tablet because it is inside the hamburger menu) */}
           <button
             type="button"
             onClick={() => showToast("Authentication is pre-configured for this demo", "info")}
-            className="hidden lg:inline-flex items-center justify-center h-10 sm:h-11 px-4 text-xs sm:text-sm font-bold text-gray-700 hover:text-gray-950 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors cursor-pointer whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none"
+            className="hidden lg:inline-flex items-center justify-center h-10 sm:h-11 px-4 text-xs sm:text-sm font-bold text-gray-700 hover:text-navy rounded-xl hover:bg-gray-50 border border-beige transition-colors cursor-pointer whitespace-nowrap focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
           >
-            Log In
+            Sign In
           </button>
 
-          {/* Desktop Only: Browse Now CTA */}
+          {/* Desktop Only: Sell on AccoMarket CTA */}
           <Link
             href="/#all-accounts"
-            className="hidden lg:inline-flex items-center justify-center h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-sm font-bold text-white bg-[#FF4500] hover:bg-[#E03D00] rounded-xl shadow-xs transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none"
+            className="hidden lg:inline-flex items-center justify-center h-10 sm:h-11 px-4 sm:px-5 text-xs sm:text-sm font-bold text-white bg-brand-500 hover:bg-brand-600 rounded-xl shadow-xs transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
           >
-            Browse Now
+            Sell on AccoMarket
           </Link>
 
           {/* Mobile Only: Hamburger Menu Toggle */}
@@ -265,7 +265,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
             aria-expanded={isMobileMenuOpen}
             aria-controls="navbar-menu"
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden h-10 w-10 sm:h-11 sm:w-11 rounded-xl text-gray-700 hover:text-[#FF4500] hover:bg-orange-50/80 border border-gray-200 hover:border-orange-200 transition-colors flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none"
+            className="lg:hidden h-10 w-10 sm:h-11 sm:w-11 rounded-xl text-gray-700 hover:text-brand-500 hover:bg-brand-50/80 border border-gray-200 hover:border-brand-200 transition-colors flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
           >
             {isMobileMenuOpen ? (
               <CloseIcon className="!text-[22px]" />
@@ -281,19 +281,19 @@ export default function Navbar({ onSearch }: NavbarProps) {
         <div
           id="navbar-menu"
           ref={menuContainerRef}
-          className="lg:hidden bg-white border-b border-gray-200/90 px-4 sm:px-6 py-4 sm:py-5 shadow-xl animate-in slide-in-from-top-2 duration-150"
+          className="lg:hidden bg-white border-b border-beige px-4 sm:px-6 py-4 sm:py-5 shadow-xl animate-in slide-in-from-top-2 duration-150"
         >
           <div className="max-w-[1240px] mx-auto space-y-3.5">
             {/* Mobile Admin Profile Banner (accessible inside hamburger menu) */}
-            <div className="lg:hidden p-3 rounded-2xl bg-orange-50/70 border border-orange-100 flex items-center justify-between gap-3">
+            <div className="lg:hidden p-3 rounded-2xl bg-brand-50/70 border border-brand-100 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-gray-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold shrink-0">
                   AD
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
                     <span>Administrator</span>
-                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-orange-100 text-[#FF4500]">
+                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-100 text-brand-500">
                       SuperAdmin
                     </span>
                   </div>
@@ -303,7 +303,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
               <Link
                 href="/admin"
                 onClick={closeMobileMenu}
-                className="shrink-0 text-xs font-bold text-[#FF4500] hover:underline"
+                className="shrink-0 text-xs font-bold text-brand-500 hover:underline"
               >
                 Panel →
               </Link>
@@ -323,7 +323,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
                 onChange={handleSearchChange}
                 placeholder="Search accounts..."
                 autoComplete="off"
-                className="w-full h-11 pl-9 pr-3 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#FF4500] text-gray-900"
+                className="w-full h-11 pl-9 pr-3 text-sm bg-ivory border border-beige rounded-xl focus:outline-none focus:border-brand-500 text-gray-900"
               />
             </div>
 
@@ -334,7 +334,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
                   key={href}
                   href={href}
                   onClick={closeMobileMenu}
-                  className="px-3.5 py-2.5 rounded-xl hover:bg-orange-50/70 hover:text-[#FF4500] transition-colors flex items-center justify-between border border-transparent hover:border-orange-100"
+                  className="px-3.5 py-2.5 rounded-xl hover:bg-brand-50/70 hover:text-brand-500 transition-colors flex items-center justify-between border border-transparent hover:border-brand-100"
                 >
                   <span>{label}</span>
                   <span className="text-gray-300 text-xs">→</span>
@@ -344,13 +344,13 @@ export default function Navbar({ onSearch }: NavbarProps) {
               <Link
                 href="/admin"
                 onClick={closeMobileMenu}
-                className="px-3.5 py-2.5 rounded-xl bg-orange-50/80 text-[#FF4500] border border-orange-200/80 flex items-center justify-between hover:bg-orange-100/70 transition-colors"
+                className="px-3.5 py-2.5 rounded-xl bg-brand-50/80 text-brand-500 border border-brand-200/80 flex items-center justify-between hover:bg-brand-100/70 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <AdminPanelSettingsOutlinedIcon className="!text-[18px]" />
                   <span>Admin</span>
                 </div>
-                <span className="text-[10px] font-extrabold uppercase bg-[#FF4500] text-white px-1.5 py-0.5 rounded-md">
+                <span className="text-[10px] font-extrabold uppercase bg-brand-500 text-white px-1.5 py-0.5 rounded-md">
                   Panel
                 </span>
               </Link>
@@ -358,7 +358,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
               <Link
                 href="/vault"
                 onClick={closeMobileMenu}
-                className="px-3.5 py-2.5 rounded-xl hover:bg-gray-50 text-gray-700 flex items-center justify-between border border-transparent hover:border-gray-200 transition-colors"
+                className="px-3.5 py-2.5 rounded-xl hover:bg-ivory text-gray-700 flex items-center justify-between border border-transparent hover:border-beige transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <LockOutlinedIcon className="!text-[18px] text-gray-400" />
@@ -369,7 +369,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
             </div>
 
             {/* Bottom Row */}
-            <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="pt-3 border-t border-beige flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-xs text-gray-500 text-center sm:text-left">
                 AccoMarket • Verified Reddit Accounts • Automated Instant Delivery
               </div>
@@ -380,14 +380,14 @@ export default function Navbar({ onSearch }: NavbarProps) {
                     closeMobileMenu();
                     showToast("Authentication is pre-configured for this demo", "info");
                   }}
-                  className="flex-1 sm:flex-initial h-10 px-4 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50 cursor-pointer transition-colors"
+                  className="flex-1 sm:flex-initial h-10 px-4 rounded-xl border border-beige text-xs font-bold text-gray-700 hover:bg-ivory cursor-pointer transition-colors"
                 >
-                  Log In
+                  Sign In
                 </button>
                 <Link
                   href="/#all-accounts"
                   onClick={closeMobileMenu}
-                  className="flex-1 sm:flex-initial h-10 px-5 rounded-xl bg-[#FF4500] hover:bg-[#E03D00] text-white text-xs font-bold flex items-center justify-center shadow-xs transition-colors"
+                  className="flex-1 sm:flex-initial h-10 px-5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold flex items-center justify-center shadow-xs transition-colors"
                 >
                   All Accounts
                 </Link>
