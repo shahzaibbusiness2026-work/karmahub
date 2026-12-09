@@ -371,7 +371,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
             {/* Bottom Row */}
             <div className="pt-3 border-t border-beige flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-xs text-gray-500 text-center sm:text-left">
-                AccoMarket • Verified Reddit Accounts • Automated Instant Delivery
+                AccoMarket • Verified Digital Assets • Automated Instant Delivery
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button

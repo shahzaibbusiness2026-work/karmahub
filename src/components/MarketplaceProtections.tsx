@@ -30,7 +30,7 @@ const PROTECTIONS: Protection[] = [
     iconBg: "bg-brand-50",
     iconBorder: "border-brand-100",
     title: "Audited History & Clean Email",
-    description: "0 shadowbans, genuine karma history, and original email handover.",
+    description: "0 shadowbans, genuine activity history, and original email handover.",
   },
   {
     Icon: HistoryToggleOffOutlinedIcon,

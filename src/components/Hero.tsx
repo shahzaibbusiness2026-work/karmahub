@@ -62,7 +62,7 @@ export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
             <p className="text-gray-600 text-base sm:text-lg max-w-xl leading-relaxed">
               Find high-quality,{" "}
               <span className="font-semibold text-navy">verified</span> digital
-              accounts across Reddit, Instagram, Facebook and more. Fast, secure
+              accounts across Reddit, Instagram, Facebook, X, TikTok and more. Fast, secure
               and easy — every purchase protected by escrow.
             </p>
 

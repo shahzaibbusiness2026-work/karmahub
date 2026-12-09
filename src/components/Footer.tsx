@@ -15,10 +15,10 @@ const FOOTER_LINKS = [
   {
     heading: "Platforms",
     links: [
-      { label: "Reddit Accounts (1,200+)", href: "/" },
-      { label: "Instagram Profiles (800+)", href: "/" },
-      { label: "X / Twitter Handles (600+)", href: "/" },
-      { label: "TikTok Channels (450+)", href: "/" },
+      { label: "Reddit Accounts", href: "/category/reddit" },
+      { label: "Instagram Profiles", href: "/category/instagram" },
+      { label: "X / Twitter Handles", href: "/category/x" },
+      { label: "TikTok Channels", href: "/category/tiktok" },
     ],
   },
   {
@@ -67,7 +67,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs text-[#B8C4D0] leading-relaxed max-w-[240px]">
-              The trusted digital marketplace for verified high-authority social media assets and Reddit profiles.
+              The trusted digital marketplace for verified digital assets across Reddit, Instagram, Facebook, X, TikTok, YouTube, Discord, Game Pass and PlayStation.
               Protected by automated escrow.
             </p>
 
@@ -106,7 +106,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8A9BA8] gap-3">
           <div className="text-center sm:text-left">
-            © 2026 AccoMarket. All rights reserved. Fast, secure, verified account transfers.
+            © 2026 AccoMarket. All rights reserved. Fast, secure, verified digital asset transfers.
           </div>
         </div>
       </div>

@@ -502,7 +502,7 @@ export default function CheckoutPage() {
       </Suspense>
 
       <footer className="bg-ivory border-t border-gray-200/80 py-8 text-center text-xs text-gray-400 mt-16">
-        © 2026 AccoMarket. Verified Reddit Accounts & Institutional Escrow Clearing.
+        © 2026 AccoMarket. Verified Digital Assets & Institutional Escrow Clearing.
       </footer>
     </div>
   );

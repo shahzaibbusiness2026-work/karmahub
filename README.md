@@ -6,9 +6,9 @@ Modern, full-stack digital asset exchange built with **Next.js 15 (App Router)**
 
 ## 🚀 Features
 
-- **Peach Gradient Brand Hero**: Custom typography, Reddit Snoo mascot graphic, and floating benefit badges.
-- **6-Platform Category Selector**: Reddit, Instagram, X (Twitter), TikTok, YouTube, and Other.
-- **Featured & Dynamic Inventory**: Detailed account metrics (Age, Total Karma, Post/Comment Karma, SKU, Verification Status).
+- **Ivory & Orange Brand Hero**: Inter typography, "Discover digital assets. Find the right offer.", and floating benefit badges.
+- **9-Platform Category Selector**: Reddit, Instagram, Facebook, X (Twitter), TikTok, YouTube, Discord, Game Pass, and PlayStation.
+- **Featured & Dynamic Inventory**: Detailed account metrics (Age, Total Karma for Reddit accounts only, Followers for social accounts, SKU, Verification Status).
 - **Listing Deep Analytics**: Annual karma growth bar charts, subreddit karma distribution percentages, and shadowban audits.
 - **Escrow Checkout**: 3-step checkout with Credit/Debit Card and Multi-Chain Crypto (USDT, USDC, BTC, ETH) payment support.
 - **Decrypted Delivery Vault**: Instant post-purchase credential reveal, show/hide password toggles, 48-hour inspection countdown timer, 4-step security checklist, and downloadable cryptographic audit certificate.

@@ -198,7 +198,7 @@ export default function SignInPage() {
       </main>
 
       <footer className="bg-navy py-6 text-center text-xs text-white/60">
-        © 2026 AccoMarket. Verified Reddit Accounts & Institutional Escrow Clearing.
+        © 2026 AccoMarket. Verified Digital Assets & Institutional Escrow Clearing.
       </footer>
     </div>
   );

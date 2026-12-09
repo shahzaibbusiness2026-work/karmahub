@@ -19,13 +19,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "AccoMarket — Buy & Sell Reddit Accounts | Trusted Account Marketplace",
+  title: "AccoMarket — Discover Digital Assets | Trusted Account Marketplace",
   description:
-    "Find high-quality, verified Reddit accounts with real activity. Secured by automated escrow — fast, transparent and easy.",
+    "Find high-quality, verified digital accounts across Reddit, Instagram, Facebook, X, TikTok, YouTube, Discord, Game Pass and PlayStation. Secured by automated escrow — fast, transparent and easy.",
   robots: "index, follow",
   openGraph: {
-    title: "AccoMarket — Trusted Reddit Account Marketplace",
-    description: "Verified Reddit accounts with escrow protection. Browse 1,200+ listings.",
+    title: "AccoMarket — Trusted Digital Asset Marketplace",
+    description: "Verified digital accounts with escrow protection. Browse listings across nine platforms.",
     type: "website",
   },
 };

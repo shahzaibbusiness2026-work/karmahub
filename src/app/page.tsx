@@ -373,7 +373,7 @@ export default function HomePage() {
                   <p className="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
                     We&apos;re onboarding verified{" "}
                     {selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} sellers.
-                    Check back soon or browse our Reddit catalog in the meantime.
+                    Check back soon or browse all accounts in the meantime.
                   </p>
                   <button
                     onClick={() => {
@@ -382,7 +382,7 @@ export default function HomePage() {
                     }}
                     className="mt-6 min-h-[44px] px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-sm font-bold transition-colors cursor-pointer shadow-xs"
                   >
-                    Browse Reddit Accounts
+                    Browse All Accounts
                   </button>
                 </div>
               ) : filteredAccounts.length === 0 ? (
