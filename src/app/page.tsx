@@ -130,7 +130,8 @@ export default function HomePage() {
           case "1+ Year":
             return acc.ageYears >= 1.0;
           case "10K+ Karma":
-            return acc.totalKarma >= 10_000;
+            // Karma is Reddit-only: the tag only filters the Reddit catalog.
+            return selectedPlatform === "reddit" ? acc.totalKarma >= 10_000 : true;
           case "Verified Email":
             return (
               acc.emailStatus.includes("Transferable") ||
@@ -195,6 +196,22 @@ export default function HomePage() {
 
   const handlePlatformSelect = (id: string) => {
     setSelectedPlatform(id);
+    // Karma is a Reddit-only metric: clear any karma filters, the karma tag
+    // and any karma sort when leaving the Reddit catalog, so karma never
+    // filters or sorts another platform's listings.
+    if (id !== "reddit") {
+      setFilterState((prev) => ({
+        ...prev,
+        postKarma: "all",
+        commentKarma: "all",
+        totalKarma: "all",
+        karmaTier: "all",
+        tag: prev.tag === "10K+ Karma" ? null : prev.tag,
+        sortBy: ["karma-desc", "post-karma-desc", "comment-karma-desc"].includes(prev.sortBy)
+          ? "default"
+          : prev.sortBy,
+      }));
+    }
     // Scroll into the accounts section so the coming-soon state is visible
     if (!isPlatformActive(id)) {
       document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" });
@@ -259,6 +276,7 @@ export default function HomePage() {
               totalInventoryCount={accounts.length}
               viewMode={viewMode}
               onViewModeChange={setViewMode}
+              showKarmaFilters={selectedPlatform === "reddit"}
             />
           )}
 

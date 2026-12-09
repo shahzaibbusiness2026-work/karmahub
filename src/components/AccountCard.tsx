@@ -57,6 +57,11 @@ export default function AccountCard({ account, isListView = false }: AccountCard
   const isFollowersAccount = ["instagram", "facebook", "tiktok", "x"].includes(
     account.platform ?? "reddit"
   );
+  // Karma is a Reddit-only metric: never show it for other platforms.
+  const isReddit = (account.platform ?? "reddit") === "reddit";
+  const isSubscription = ["youtube", "discord", "gamepass", "playstation"].includes(
+    account.platform ?? "reddit"
+  );
 
   const isPremium = account.badgeType === "premium";
   const isVerified = account.badgeType === "verified";
@@ -111,12 +116,12 @@ export default function AccountCard({ account, isListView = false }: AccountCard
           {/* Stats row */}
           <div className="flex items-center gap-4 text-xs text-gray-500 shrink-0 flex-wrap">
             <span className="font-semibold text-gray-700">{ageDisplayStr}</span>
-            <span>
-              {isFollowersAccount
-                ? `${account.followersDisplay ?? karmaDisplayStr} followers`
-                : `${karmaDisplayStr} karma`}
-            </span>
-            <span>{postsDisplayStr} posts</span>
+            {isFollowersAccount ? (
+              <span>{`${account.followersDisplay ?? karmaDisplayStr} followers`}</span>
+            ) : isReddit ? (
+              <span>{`${karmaDisplayStr} karma`}</span>
+            ) : null}
+            {!isSubscription && <span>{postsDisplayStr} posts</span>}
           </div>
 
           {/* Price + actions */}
@@ -252,19 +257,29 @@ export default function AccountCard({ account, isListView = false }: AccountCard
           </div>
 
           {/* 4-stat pill grid */}
-          <div className="bg-gray-50/90 border border-gray-200/80 rounded-xl py-2 px-1 grid grid-cols-4 divide-x divide-gray-200/80 text-center">
-            {[
-              { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
-              {
-                icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />,
-                label: isFollowersAccount ? "Followers" : "Karma",
-                value: isFollowersAccount
-                  ? account.followersDisplay ?? karmaDisplayStr
-                  : karmaDisplayStr,
-              },
-              { icon: <InsertDriveFileOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Posts", value: postsDisplayStr },
-              { icon: <ChatBubbleOutlineRoundedIcon className="!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
-            ].map(({ icon, label, value }) => (
+          <div
+            className={`bg-gray-50/90 border border-gray-200/80 rounded-xl py-2 px-1 grid divide-x divide-gray-200/80 text-center ${
+              isSubscription ? "grid-cols-2" : "grid-cols-4"
+            }`}
+          >
+            {(isSubscription
+              ? [
+                  { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
+                  { icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />, label: "Stock", value: account.stock.toLocaleString() },
+                ]
+              : [
+                  { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
+                  {
+                    icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />,
+                    label: isFollowersAccount ? "Followers" : "Karma",
+                    value: isFollowersAccount
+                      ? account.followersDisplay ?? karmaDisplayStr
+                      : karmaDisplayStr,
+                  },
+                  { icon: <InsertDriveFileOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Posts", value: postsDisplayStr },
+                  { icon: <ChatBubbleOutlineRoundedIcon className="!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
+                ]
+            ).map(({ icon, label, value }) => (
               <div key={label} className="px-1">
                 <div className="flex items-center justify-center gap-1 text-[12px] font-semibold text-gray-500 mb-0.5">
                   {icon}
@@ -275,7 +290,8 @@ export default function AccountCard({ account, isListView = false }: AccountCard
             ))}
           </div>
 
-          {/* Post & Comment Karma breakdown pill */}
+          {/* Post & Comment Karma breakdown pill — Reddit only */}
+          {isReddit && (
           <div className="flex items-center justify-between text-[11px] font-medium text-gray-500 bg-orange-50/50 rounded-lg px-2.5 py-1.5 border border-orange-100/70">
             <span className="flex items-center gap-1.5 truncate">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF4500] shrink-0" aria-hidden="true" />
@@ -287,11 +303,14 @@ export default function AccountCard({ account, isListView = false }: AccountCard
               <span><strong className="text-gray-900 font-bold">{account.commentKarma.toLocaleString()}</strong> Comment Karma</span>
             </span>
           </div>
+          )}
 
           {/* Description */}
           <p className="text-sm text-gray-600 leading-relaxed line-clamp-2 min-h-[40px]">
             {account.description ??
-              "Well-established account with high karma and clean history. Perfect for marketing, promotion or business use."}
+              (isReddit
+                ? "Well-established account with high karma and clean history. Perfect for marketing, promotion or business use."
+                : "Verified account with a clean history. Perfect for marketing, promotion or business use.")}
           </p>
         </div>
 

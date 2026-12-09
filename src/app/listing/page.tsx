@@ -36,6 +36,25 @@ function ListingDetailContent() {
 
   const [qty, setQty] = useState(1);
 
+  // Karma is a Reddit-only metric: other platforms show their own metric.
+  const platformId = account.platform ?? "reddit";
+  const isReddit = platformId === "reddit";
+  const isFollowersAccount = ["instagram", "facebook", "tiktok", "x"].includes(platformId);
+  const platformLabel =
+    (
+      {
+        reddit: "Reddit",
+        instagram: "Instagram",
+        facebook: "Facebook",
+        tiktok: "TikTok",
+        x: "X",
+        youtube: "YouTube",
+        discord: "Discord",
+        gamepass: "Game Pass",
+        playstation: "PlayStation Plus",
+      } as Record<string, string>
+    )[platformId] ?? "Reddit";
+
   const handleShare = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
@@ -55,7 +74,7 @@ function ListingDetailContent() {
           </Link>
           <ChevronRightIcon className="!text-[14px]" />
           <Link href="/#all-accounts" className="hover:text-[#FF4500]">
-            Reddit Accounts
+            {platformLabel} Accounts
           </Link>
           <ChevronRightIcon className="!text-[14px]" />
           <span className="font-semibold text-gray-900">{account.id}</span>
@@ -122,43 +141,115 @@ function ListingDetailContent() {
         {/* Left Column (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
 
-          {/* 4 Key Metrics Cards */}
+          {/* 4 Key Metrics Cards — karma is Reddit-only */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
-              <span className="text-xs text-gray-400 block mb-1">Total Karma</span>
-              <span className="text-xl sm:text-2xl font-black text-gray-900">
-                {account.totalKarmaDisplay}
-              </span>
-              <span className="text-[11px] text-gray-400 block mt-1">Combined Activity</span>
-            </div>
+            {isReddit ? (
+              <>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Total Karma</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.totalKarmaDisplay}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Combined Activity</span>
+                </div>
 
-            <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
-              <span className="text-xs text-gray-400 block mb-1">Account Age</span>
-              <span className="text-xl sm:text-2xl font-black text-gray-900">
-                {account.ageDisplay}
-              </span>
-              <span className="text-[11px] text-gray-400 block mt-1">{account.registrationDate}</span>
-            </div>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Account Age</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.ageDisplay}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">{account.registrationDate}</span>
+                </div>
 
-            <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
-              <span className="text-xs text-gray-400 block mb-1">Submissions (Posts)</span>
-              <span className="text-xl sm:text-2xl font-black text-gray-900">
-                {account.postsCount.toLocaleString()}
-              </span>
-              <span className="text-[11px] text-gray-400 block mt-1">
-                {account.postKarma.toLocaleString()} Post Karma
-              </span>
-            </div>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Submissions (Posts)</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.postsCount.toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">
+                    {account.postKarma.toLocaleString()} Post Karma
+                  </span>
+                </div>
 
-            <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
-              <span className="text-xs text-gray-400 block mb-1">Comments</span>
-              <span className="text-xl sm:text-2xl font-black text-gray-900">
-                {account.commentsCount.toLocaleString()}
-              </span>
-              <span className="text-[11px] text-gray-400 block mt-1">
-                {account.commentKarma.toLocaleString()} Comment Karma
-              </span>
-            </div>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Comments</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.commentsCount.toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">
+                    {account.commentKarma.toLocaleString()} Comment Karma
+                  </span>
+                </div>
+              </>
+            ) : isFollowersAccount ? (
+              <>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Followers</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.followersDisplay ?? "—"}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Total followers</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Account Age</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.ageDisplay}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">{account.registrationDate}</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Posts</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.postsCount.toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Total posts</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Comments</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.commentsCount.toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Total comments</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Account Age</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.ageDisplay}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">{account.registrationDate}</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Stock</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.stock.toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Available now</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Delivery</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {account.deliveryTime ?? "Instant"}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Estimated delivery time</span>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-xs">
+                  <span className="text-xs text-gray-400 block mb-1">Sold</span>
+                  <span className="text-xl sm:text-2xl font-black text-gray-900">
+                    {(account.soldCount ?? 0).toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-gray-400 block mt-1">Completed orders</span>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Verification Checklist */}
@@ -172,7 +263,11 @@ function ListingDetailContent() {
                 <CheckCircleIcon className="text-green-600 !text-[18px]" />
                 <div>
                   <strong className="text-gray-900 block">Clean Shadowban Audit</strong>
-                  <span className="text-gray-500">0 Reddit algorithmic strikes or penalties.</span>
+                  <span className="text-gray-500">
+                    {isReddit
+                      ? "0 Reddit algorithmic strikes or penalties."
+                      : "No strikes or penalties on this account."}
+                  </span>
                 </div>
               </div>
               <div className="p-3 bg-gray-50 rounded-xl flex items-center gap-3">
@@ -182,6 +277,7 @@ function ListingDetailContent() {
                   <span className="text-gray-500">Original email included with clean handover.</span>
                 </div>
               </div>
+{isReddit && (
               <div className="p-3 bg-gray-50 rounded-xl flex items-center gap-3">
                 <CheckCircleIcon className="text-green-600 !text-[18px]" />
                 <div>
@@ -189,6 +285,7 @@ function ListingDetailContent() {
                   <span className="text-gray-500">High karma curve with genuine user discussions.</span>
                 </div>
               </div>
+              )}
               <div className="p-3 bg-gray-50 rounded-xl flex items-center gap-3">
                 <CheckCircleIcon className="text-green-600 !text-[18px]" />
                 <div>
@@ -199,6 +296,8 @@ function ListingDetailContent() {
             </div>
           </div>
 
+{isReddit && (
+            <>
           {/* Historical Karma Growth Trajectory Chart */}
           <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
@@ -224,7 +323,11 @@ function ListingDetailContent() {
               ))}
             </div>
           </div>
+            </>
+          )}
 
+{isReddit && (
+            <>
           {/* Subreddit Breakdown */}
           <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
             <h3 className="text-base font-bold text-gray-900">Karma Distribution by Subreddit</h3>
@@ -244,6 +347,8 @@ function ListingDetailContent() {
               ))}
             </div>
           </div>
+            </>
+          )}
 
         </div>
 

@@ -484,7 +484,7 @@ export default function AdminDashboardPage() {
                     <tr>
                       <th className="py-3.5 px-4">Account / Subreddit</th>
                       <th className="py-3.5 px-4">Age</th>
-                      <th className="py-3.5 px-4">Total Karma</th>
+                      <th className="py-3.5 px-4">Karma / Followers</th>
                       <th className="py-3.5 px-4">Activity & Engagement</th>
                       <th className="py-3.5 px-4">Banner Theme</th>
                       <th className="py-3.5 px-4">Price</th>
@@ -511,7 +511,11 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="py-4 px-4 font-medium text-gray-700">{acc.ageDisplay}</td>
                         <td className="py-4 px-4 font-extrabold text-gray-900">
-                          {acc.totalKarmaDisplay || acc.totalKarma.toLocaleString()}
+                          {(acc.platform ?? "reddit") === "reddit"
+                            ? acc.totalKarmaDisplay || acc.totalKarma.toLocaleString()
+                            : acc.followersDisplay
+                              ? `${acc.followersDisplay} followers`
+                              : "—"}
                         </td>
                         <td className="py-4 px-4">
                           <div className="font-semibold text-gray-800 text-xs">

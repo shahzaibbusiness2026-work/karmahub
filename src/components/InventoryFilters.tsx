@@ -49,6 +49,8 @@ interface InventoryFiltersProps {
   totalInventoryCount: number;
   viewMode?: "grid" | "list";
   onViewModeChange?: (mode: "grid" | "list") => void;
+  // Karma filters are Reddit-only; hide them for other platforms.
+  showKarmaFilters?: boolean;
 }
 
 export const AGE_OPTIONS: { id: AgeFilterValue; label: string; shortLabel: string; minYears: number }[] = [
@@ -119,8 +121,16 @@ export default function InventoryFilters({
   totalInventoryCount,
   viewMode = "grid",
   onViewModeChange,
+  showKarmaFilters = true,
 }: InventoryFiltersProps) {
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+
+  // Karma sort options only make sense for the Reddit catalog.
+  const visibleSortOptions = showKarmaFilters
+    ? SORT_OPTIONS
+    : SORT_OPTIONS.filter(
+        (o) => !["karma-desc", "post-karma-desc", "comment-karma-desc"].includes(o.id)
+      );
 
   // Prevent background scrolling when mobile filter drawer is open
   useEffect(() => {
@@ -137,10 +147,10 @@ export default function InventoryFilters({
   // Count how many filters are currently active (non-default)
   const activeFilterCount =
     (filters.age !== "all" ? 1 : 0) +
-    (filters.postKarma !== "all" ? 1 : 0) +
-    (filters.commentKarma !== "all" ? 1 : 0) +
-    (filters.totalKarma !== "all" ? 1 : 0) +
-    (filters.karmaTier !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.postKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.commentKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.totalKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.karmaTier !== "all" ? 1 : 0) +
     (filters.fullAccess !== "all" ? 1 : 0) +
     (filters.tag ? 1 : 0);
 
@@ -227,7 +237,7 @@ export default function InventoryFilters({
               aria-label="Sort accounts"
               className="appearance-none w-full sm:w-auto text-xs font-bold text-gray-800 bg-gray-50 hover:bg-gray-100/80 border border-gray-200 rounded-xl min-h-[44px] h-11 pl-3.5 pr-9 focus:outline-none focus:border-[#FF4500] focus-visible:ring-2 focus-visible:ring-[#FF4500] cursor-pointer transition-colors"
             >
-              {SORT_OPTIONS.map((opt) => (
+              {visibleSortOptions.map((opt) => (
                 <option key={opt.id} value={opt.id}>
                   {opt.label}
                 </option>
@@ -313,16 +323,17 @@ export default function InventoryFilters({
         </div>
       </div>
 
-      {/* Karma Tier quick chips (G2G style: 50 / 100 / 500 / 1k / 5k / 10k) */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-0.5">
-          <span className="flex items-center gap-1.5 text-gray-700">
-            <StarBorderRoundedIcon className="!text-[14px] text-amber-500" />
-            <span>Karma Tier:</span>
-          </span>
-          <span className="text-[11px] text-gray-400">Quick pick — matches G2G tiers</span>
-        </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
+      {/* Karma Tier quick chips — Reddit only (G2G style: 50 / 100 / 500 / 1k / 5k / 10k) */}
+      {showKarmaFilters && (
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-0.5">
+            <span className="flex items-center gap-1.5 text-gray-700">
+              <StarBorderRoundedIcon className="!text-[14px] text-amber-500" />
+              <span>Karma Tier:</span>
+            </span>
+            <span className="text-[11px] text-gray-400">Quick pick — matches G2G tiers</span>
+          </div>
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
           {KARMA_TIERS.map((opt) => {
             const isSelected = filters.karmaTier === opt.id;
             return (
@@ -341,6 +352,13 @@ export default function InventoryFilters({
               </button>
             );
           })}
+          </div>
+        </div>
+      )}
+
+      {/* Full Access quick filter (all platforms) */}
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
           <button
             type="button"
             onClick={() =>
@@ -359,8 +377,9 @@ export default function InventoryFilters({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* Desktop Filter Row: Post Karma, Comment Karma, Total Karma */}
+      {/* Desktop Filter Row: Post Karma, Comment Karma, Total Karma — Reddit only */}
       {/* ------------------------------------------------------------- */}
+      {showKarmaFilters && (
       <div className="hidden lg:grid grid-cols-3 xl:grid-cols-4 gap-3 pt-1">
         {/* Post Karma Dropdown */}
         <div className="relative">
@@ -470,6 +489,7 @@ export default function InventoryFilters({
           )}
         </div>
       </div>
+      )}
 
       {/* ------------------------------------------------------------- */}
       {/* Active Filter Chips Strip */}
@@ -490,7 +510,7 @@ export default function InventoryFilters({
             </button>
           )}
 
-          {filters.postKarma !== "all" && (
+          {showKarmaFilters && filters.postKarma !== "all" && (
             <button
               type="button"
               onClick={() => handlePostKarmaChange("all")}
@@ -502,7 +522,7 @@ export default function InventoryFilters({
             </button>
           )}
 
-          {filters.commentKarma !== "all" && (
+          {showKarmaFilters && filters.commentKarma !== "all" && (
             <button
               type="button"
               onClick={() => handleCommentKarmaChange("all")}
@@ -514,7 +534,7 @@ export default function InventoryFilters({
             </button>
           )}
 
-          {filters.totalKarma !== "all" && (
+          {showKarmaFilters && filters.totalKarma !== "all" && (
             <button
               type="button"
               onClick={() => handleTotalKarmaChange("all")}
@@ -613,7 +633,8 @@ export default function InventoryFilters({
                 </div>
               </div>
 
-              {/* Post Karma Section */}
+              {/* Post Karma Section — Reddit only */}
+              {showKarmaFilters && (
               <div className="space-y-2.5">
                 <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
                   <InsertDriveFileOutlinedIcon className="!text-[15px] text-[#FF4500]" />
@@ -640,8 +661,10 @@ export default function InventoryFilters({
                   })}
                 </div>
               </div>
+              )}
 
-              {/* Comment Karma Section */}
+              {/* Comment Karma Section — Reddit only */}
+              {showKarmaFilters && (
               <div className="space-y-2.5">
                 <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
                   <ChatBubbleOutlineRoundedIcon className="!text-[15px] text-blue-500" />
@@ -668,8 +691,10 @@ export default function InventoryFilters({
                   })}
                 </div>
               </div>
+              )}
 
-              {/* Total Karma Section */}
+              {/* Total Karma Section — Reddit only */}
+              {showKarmaFilters && (
               <div className="space-y-2.5">
                 <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
                   <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
@@ -696,6 +721,7 @@ export default function InventoryFilters({
                   })}
                 </div>
               </div>
+              )}
             </div>
 
             {/* Drawer Footer Actions */}

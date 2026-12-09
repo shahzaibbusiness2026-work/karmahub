@@ -30,6 +30,16 @@ function CheckoutContent() {
     return KARMA_ACCOUNTS.find((a) => a.id === directId) || KARMA_ACCOUNTS[0];
   }, [directId]);
 
+  // Karma is Reddit-only: other platforms show their own metric (followers)
+  // and subscriptions show no metric at all.
+  const metricDisplayFor = (acc: (typeof KARMA_ACCOUNTS)[number]) => {
+    const platform = acc.platform ?? "reddit";
+    if (platform === "reddit") return `${acc.totalKarmaDisplay} Karma`;
+    if (["instagram", "facebook", "tiktok", "x"].includes(platform))
+      return `${acc.followersDisplay ?? acc.totalKarmaDisplay} followers`;
+    return "";
+  };
+
   // If direct, use single account; if not direct and cart has items, use cart
   const checkoutItems = useMemo(() => {
     if (isDirect) {
@@ -41,7 +51,7 @@ function CheckoutContent() {
           quantity: directQty,
           sku: directAccount.sku,
           ageDisplay: directAccount.ageDisplay,
-          karmaDisplay: directAccount.totalKarmaDisplay,
+          metricDisplay: metricDisplayFor(directAccount),
         },
       ];
     } else if (cart.length > 0) {
@@ -54,7 +64,7 @@ function CheckoutContent() {
           quantity: item.quantity,
           sku: fullAcc.sku,
           ageDisplay: fullAcc.ageDisplay,
-          karmaDisplay: fullAcc.totalKarmaDisplay,
+          metricDisplay: metricDisplayFor(fullAcc),
         };
       });
     } else {
@@ -67,7 +77,7 @@ function CheckoutContent() {
           quantity: 1,
           sku: KARMA_ACCOUNTS[0].sku,
           ageDisplay: KARMA_ACCOUNTS[0].ageDisplay,
-          karmaDisplay: KARMA_ACCOUNTS[0].totalKarmaDisplay,
+          metricDisplay: metricDisplayFor(KARMA_ACCOUNTS[0]),
         },
       ];
     }
@@ -406,7 +416,8 @@ function CheckoutContent() {
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-gray-900 truncate">{item.title}</h4>
                     <p className="text-xs text-gray-500">
-                      {item.ageDisplay} • {item.karmaDisplay} Karma
+                      {item.ageDisplay}
+                      {item.metricDisplay ? ` • ${item.metricDisplay}` : ""}
                     </p>
                   </div>
                   <div className="text-right">
