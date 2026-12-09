@@ -10,6 +10,9 @@ import TrustRibbon from "@/components/TrustRibbon";
 import HowItWorks from "@/components/HowItWorks";
 import Footer from "@/components/Footer";
 import AccountCard from "@/components/AccountCard";
+import BecomeSeller from "@/components/BecomeSeller";
+import TopSellers from "@/components/TopSellers";
+import FaqAccordion from "@/components/FaqAccordion";
 import { useCart } from "@/context/CartContext";
 import SearchOffIcon from "@mui/icons-material/SearchOff";
 
@@ -43,7 +46,46 @@ function isPlatformActive(id: string): id is ActivePlatform {
 import InventoryFilters, {
   FilterState,
   AGE_OPTIONS,
+  InventorySidebar,
+  PlatformCount,
 } from "@/components/InventoryFilters";
+
+// Sidebar platform labels (counts are derived from live inventory below).
+const SIDEBAR_PLATFORMS: { id: string; label: string }[] = [
+  { id: "reddit", label: "Reddit" },
+  { id: "instagram", label: "Instagram" },
+  { id: "facebook", label: "Facebook" },
+  { id: "twitter", label: "X (Twitter)" },
+  { id: "tiktok", label: "TikTok" },
+  { id: "youtube", label: "YouTube" },
+  { id: "discord", label: "Discord" },
+  { id: "gamepass", label: "Game Pass" },
+  { id: "playstation", label: "PlayStation" },
+];
+
+// Escrow FAQ — the same questions and answers as before, now in an accordion.
+const ESCROW_FAQ = [
+  {
+    question: "Is my payment protected?",
+    answer:
+      "Yes. Your payment is held in escrow until you confirm receipt of the account. If you do not confirm within 3 days and there is no dispute, receipt auto-confirms. Every order includes 15-day insurance and a 48-hour inspection window.",
+  },
+  {
+    question: "How fast is delivery?",
+    answer:
+      "Most listings deliver instantly or within 15 minutes. Each listing shows its own delivery time — Instant, 15 mins, 1 hour or 8 hours — before you buy.",
+  },
+  {
+    question: "What does Full Access mean?",
+    answer:
+      "Full Access means you receive the login, the registered email access and the ability to change the password and recovery details. Listings also state 2FA status and whether account info can be changed.",
+  },
+  {
+    question: "What if the account does not match?",
+    answer:
+      "If the credentials do not match the audited metrics, open a dispute from your order page within the 48-hour inspection window and funds are refunded automatically.",
+  },
+];
 
 export default function HomePage() {
   const { accounts } = useCart();
@@ -61,6 +103,17 @@ export default function HomePage() {
     sortBy: "default",
     tag: null,
   });
+
+  // Sidebar platform counts, derived from live inventory.
+  const platformCounts = useMemo<PlatformCount[]>(() => {
+    return SIDEBAR_PLATFORMS.map(({ id, label }) => ({
+      id,
+      label,
+      count: accounts.filter(
+        (acc) => (acc.platform === "x" ? "twitter" : acc.platform ?? "reddit") === id
+      ).length,
+    }));
+  }, [accounts]);
 
   const filteredAccounts = useMemo(() => {
     let list = [...accounts];
@@ -220,8 +273,22 @@ export default function HomePage() {
 
   const showComingSoon = !isPlatformActive(selectedPlatform);
 
+  const resetFilters = () => {
+    setSearchQuery("");
+    setFilterState({
+      age: "all",
+      postKarma: "all",
+      commentKarma: "all",
+      totalKarma: "all",
+      karmaTier: "all",
+      fullAccess: "all",
+      sortBy: "default",
+      tag: null,
+    });
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-ivory">
       <Navbar onSearch={setSearchQuery} />
 
       <Hero
@@ -248,15 +315,15 @@ export default function HomePage() {
         <div id="featured-listings" className="scroll-mt-24" />
         <section id="all-accounts" className="space-y-6 scroll-mt-24" aria-labelledby="all-accounts-heading">
           <div>
-            <h2 id="all-accounts-heading" className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
+            <h2 id="all-accounts-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
               {showComingSoon
                 ? `${selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} Accounts`
-                : "Verified Accounts Catalog"}
+                : "Browse Marketplace"}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
               {showComingSoon
                 ? "This platform catalog is coming soon — sign up to get notified."
-                : "Browse complete verified stock with instant automated escrow handoff."}
+                : "Discover public accounts across multiple platforms."}
             </p>
             {!showComingSoon && CATEGORY_RATINGS[selectedPlatform] && (
               <p className="text-xs text-gray-500 mt-1">
@@ -267,7 +334,7 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Comprehensive Inventory Filters (Age: 1m, 3m, 6m, 1y, 2y, 3y; Karma: Post, Comment, Total; Sort By; View Mode) */}
+          {/* Top bar: result count, sort, Grid/List toggle, active filters */}
           {!showComingSoon && (
             <InventoryFilters
               filters={filterState}
@@ -280,123 +347,98 @@ export default function HomePage() {
             />
           )}
 
-          {/* Coming Soon State */}
-          {showComingSoon ? (
-            <div className="py-20 text-center bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
-              <div className="text-5xl mb-4">🚀</div>
-              <h3 className="font-bold text-gray-900 text-lg">Coming Soon</h3>
-              <p className="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
-                We&apos;re onboarding verified{" "}
-                {selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} sellers.
-                Check back soon or browse our Reddit catalog in the meantime.
-              </p>
-              <button
-                onClick={() => {
-                  setSelectedPlatform("reddit");
-                  setSearchQuery("");
-                  setFilterState({
-                    age: "all",
-                    postKarma: "all",
-                    commentKarma: "all",
-                    totalKarma: "all",
-                    karmaTier: "all",
-                    fullAccess: "all",
-                    sortBy: "default",
-                    tag: null,
-                  });
-                }}
-                className="mt-6 min-h-[44px] px-6 py-2.5 bg-[#FF4500] hover:bg-[#E03D00] text-white rounded-xl text-sm font-bold transition-colors cursor-pointer shadow-xs"
-              >
-                Browse Reddit Accounts
-              </button>
-            </div>
-          ) : filteredAccounts.length === 0 ? (
-            /* Empty search results */
-            <div className="col-span-full py-16 text-center text-gray-500 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
-              <SearchOffIcon className="!text-[48px] text-gray-300 mb-2" aria-hidden="true" />
-              <h3 className="font-bold text-gray-900 text-base">No matching accounts found</h3>
-              <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
-                Try clearing your search or resetting the filters.
-              </p>
-              <button
-                onClick={() => {
-                  setSearchQuery("");
-                  setFilterState({
-                    age: "all",
-                    postKarma: "all",
-                    commentKarma: "all",
-                    totalKarma: "all",
-                    karmaTier: "all",
-                    fullAccess: "all",
-                    sortBy: "default",
-                    tag: null,
-                  });
-                }}
-                className="mt-4 min-h-[44px] px-5 py-2.5 bg-[#FF4500] hover:bg-[#E03D00] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#FF4500]"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            /* Accounts grid / list */
-            <div
-              className={
-                viewMode === "grid"
-                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-                  : "flex flex-col gap-4"
-              }
-            >
-              {filteredAccounts.map((acc) => (
-                <AccountCard
-                  key={acc.id}
-                  account={acc}
-                  isListView={viewMode === "list"}
+          {/* Sidebar + results */}
+          <div className="lg:flex lg:items-start lg:gap-6">
+            {/* Filters sidebar (desktop) */}
+            {!showComingSoon && (
+              <div className="hidden lg:block w-[280px] shrink-0 lg:sticky lg:top-24">
+                <InventorySidebar
+                  filters={filterState}
+                  onFilterChange={setFilterState}
+                  showKarmaFilters={selectedPlatform === "reddit"}
+                  platformCounts={platformCounts}
+                  selectedPlatform={selectedPlatform}
+                  onSelectPlatform={handlePlatformSelect}
                 />
-              ))}
-            </div>
-          )}
-        </section>
+              </div>
+            )}
 
-        {/* Escrow FAQ */}
-        <section aria-labelledby="escrow-faq-heading" className="space-y-4">
-          <h2 id="escrow-faq-heading" className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
-            How buying works
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
-              <h3 className="text-sm font-bold text-gray-900">Is my payment protected?</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                Yes. Your payment is held in escrow until you confirm receipt of the
-                account. If you do not confirm within 3 days and there is no dispute,
-                receipt auto-confirms. Every order includes 15-day insurance and a
-                48-hour inspection window.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
-              <h3 className="text-sm font-bold text-gray-900">How fast is delivery?</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                Most listings deliver instantly or within 15 minutes. Each listing
-                shows its own delivery time — Instant, 15 mins, 1 hour or 8 hours —
-                before you buy.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
-              <h3 className="text-sm font-bold text-gray-900">What does Full Access mean?</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                Full Access means you receive the login, the registered email access
-                and the ability to change the password and recovery details. Listings
-                also state 2FA status and whether account info can be changed.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl border border-gray-200/80 p-5">
-              <h3 className="text-sm font-bold text-gray-900">What if the account does not match?</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                If the credentials do not match the audited metrics, open a dispute
-                from your order page within the 48-hour inspection window and funds
-                are refunded automatically.
-              </p>
+            {/* Results column */}
+            <div className="flex-1 min-w-0">
+              {/* Coming Soon State */}
+              {showComingSoon ? (
+                <div className="py-20 text-center bg-white rounded-2xl border border-dashed border-gray-200">
+                  <div className="text-5xl mb-4">🚀</div>
+                  <h3 className="font-bold text-navy text-lg">Coming Soon</h3>
+                  <p className="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
+                    We&apos;re onboarding verified{" "}
+                    {selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} sellers.
+                    Check back soon or browse our Reddit catalog in the meantime.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setSelectedPlatform("reddit");
+                      resetFilters();
+                    }}
+                    className="mt-6 min-h-[44px] px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-sm font-bold transition-colors cursor-pointer shadow-xs"
+                  >
+                    Browse Reddit Accounts
+                  </button>
+                </div>
+              ) : filteredAccounts.length === 0 ? (
+                /* Empty search results */
+                <div className="col-span-full py-16 text-center text-gray-500 bg-white rounded-2xl border border-dashed border-gray-200">
+                  <SearchOffIcon className="!text-[48px] text-gray-300 mb-2" aria-hidden="true" />
+                  <h3 className="font-bold text-navy text-base">No matching accounts found</h3>
+                  <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
+                    Try clearing your search or resetting the filters.
+                  </p>
+                  <button
+                    onClick={resetFilters}
+                    className="mt-4 min-h-[44px] px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-xs font-bold transition-colors cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-brand-500"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                /* Accounts grid / list */
+                <div
+                  className={
+                    viewMode === "grid"
+                      ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                      : "flex flex-col gap-4"
+                  }
+                >
+                  {filteredAccounts.map((acc) => (
+                    <AccountCard
+                      key={acc.id}
+                      account={acc}
+                      isListView={viewMode === "list"}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
+        </section>
+
+        {/* Become a Seller */}
+        <BecomeSeller />
+
+        {/* Top Sellers */}
+        <TopSellers accounts={accounts} />
+
+        {/* Frequently Asked Questions */}
+        <section aria-labelledby="faq-heading" className="space-y-4">
+          <div>
+            <h2 id="faq-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+              How buying works — answers to common questions.
+            </p>
+          </div>
+          <FaqAccordion items={ESCROW_FAQ} />
         </section>
 
         {/* Trust & Security Features */}

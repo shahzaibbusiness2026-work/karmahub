@@ -53,6 +53,22 @@ interface InventoryFiltersProps {
   showKarmaFilters?: boolean;
 }
 
+export interface PlatformCount {
+  id: string;
+  label: string;
+  count: number;
+}
+
+interface InventorySidebarProps {
+  filters: FilterState;
+  onFilterChange: (filters: FilterState) => void;
+  showKarmaFilters?: boolean;
+  /** Platforms with live inventory and their listing counts. */
+  platformCounts?: PlatformCount[];
+  selectedPlatform?: string;
+  onSelectPlatform?: (id: string) => void;
+}
+
 export const AGE_OPTIONS: { id: AgeFilterValue; label: string; shortLabel: string; minYears: number }[] = [
   { id: "all", label: "All Ages", shortLabel: "All", minYears: 0 },
   { id: "1m", label: "1 Month+", shortLabel: "1m+", minYears: 0.08 },
@@ -114,6 +130,275 @@ export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
   { id: "sold-desc", label: "Most Sold First" },
 ];
 
+// Count how many filters are currently active (non-default)
+function countActiveFilters(filters: FilterState, showKarmaFilters: boolean): number {
+  return (
+    (filters.age !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.postKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.commentKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.totalKarma !== "all" ? 1 : 0) +
+    (showKarmaFilters && filters.karmaTier !== "all" ? 1 : 0) +
+    (filters.fullAccess !== "all" ? 1 : 0) +
+    (filters.tag ? 1 : 0)
+  );
+}
+
+const EMPTY_FILTERS: FilterState = {
+  age: "all",
+  postKarma: "all",
+  commentKarma: "all",
+  totalKarma: "all",
+  karmaTier: "all",
+  fullAccess: "all",
+  sortBy: "default",
+  tag: null,
+};
+
+// ---------------------------------------------------------------------------
+// Desktop filters sidebar — white rounded card holding Platform, Account Age,
+// Karma (Reddit only) and Full Access. Rendered beside the results on lg+
+// screens; on smaller screens the same controls live in the slide-over
+// drawer below.
+// ---------------------------------------------------------------------------
+export function InventorySidebar({
+  filters,
+  onFilterChange,
+  showKarmaFilters = true,
+  platformCounts,
+  selectedPlatform,
+  onSelectPlatform,
+}: InventorySidebarProps) {
+  const activeFilterCount = countActiveFilters(filters, showKarmaFilters);
+
+  const handleResetAll = () => {
+    onFilterChange({ ...EMPTY_FILTERS });
+  };
+
+  return (
+    <aside className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-5 space-y-6">
+      {/* Platform */}
+      {platformCounts && platformCounts.length > 0 && onSelectPlatform && (
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider">Platform</h3>
+          <ul className="space-y-1">
+            {platformCounts.map((platform) => {
+              const isSelected = selectedPlatform === platform.id;
+              return (
+                <li key={platform.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectPlatform(platform.id)}
+                    aria-pressed={isSelected}
+                    className={`w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-colors cursor-pointer ${
+                      isSelected
+                        ? "bg-beige text-brand-500"
+                        : "text-gray-700 hover:bg-ivory hover:text-brand-500"
+                    }`}
+                  >
+                    <span>{platform.label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                        isSelected ? "bg-white text-brand-500" : "bg-gray-100 text-gray-500"
+                      }`}
+                    >
+                      {platform.count}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {/* Account Age */}
+      <div className="space-y-2.5">
+        <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
+          <CalendarTodayOutlinedIcon className="!text-[15px] text-brand-500" />
+          <span>Account Age</span>
+        </h3>
+        <div className="space-y-1">
+          {AGE_OPTIONS.map((opt) => {
+            const isSelected = filters.age === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onFilterChange({ ...filters, age: opt.id })}
+                aria-pressed={isSelected}
+                className={`w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-brand-50 border-brand-500 text-brand-500"
+                    : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
+                }`}
+              >
+                <span>{opt.label}</span>
+                {isSelected && <CheckIcon className="!text-[16px] text-brand-500" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Karma — Reddit only */}
+      {showKarmaFilters && (
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
+              <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
+              <span>Karma (Reddit)</span>
+            </h3>
+            {/* Karma Tier quick chips */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {KARMA_TIERS.map((opt) => {
+                const isSelected = filters.karmaTier === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onFilterChange({ ...filters, karmaTier: opt.id })}
+                    aria-pressed={isSelected}
+                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                      isSelected
+                        ? "bg-brand-500 text-white border-brand-500 shadow-xs"
+                        : "bg-white text-gray-700 border-gray-200 hover:border-brand-500 hover:text-brand-500"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Post Karma Dropdown */}
+          <div className="relative">
+            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
+              <InsertDriveFileOutlinedIcon className="!text-[13px] text-brand-500" />
+              <span>Post Karma</span>
+            </label>
+            <div className="relative">
+              <select
+                value={filters.postKarma}
+                onChange={(e) => onFilterChange({ ...filters, postKarma: e.target.value as PostKarmaFilterValue })}
+                aria-label="Filter by Post Karma"
+                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
+                  filters.postKarma !== "all"
+                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
+                    : "border-gray-200 text-gray-800 hover:border-gray-300"
+                }`}
+              >
+                {POST_KARMA_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <KeyboardArrowDownIcon
+                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
+          {/* Comment Karma Dropdown */}
+          <div className="relative">
+            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
+              <ChatBubbleOutlineRoundedIcon className="!text-[13px] text-blue-500" />
+              <span>Comment Karma</span>
+            </label>
+            <div className="relative">
+              <select
+                value={filters.commentKarma}
+                onChange={(e) => onFilterChange({ ...filters, commentKarma: e.target.value as CommentKarmaFilterValue })}
+                aria-label="Filter by Comment Karma"
+                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
+                  filters.commentKarma !== "all"
+                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
+                    : "border-gray-200 text-gray-800 hover:border-gray-300"
+                }`}
+              >
+                {COMMENT_KARMA_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <KeyboardArrowDownIcon
+                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
+          {/* Total Karma Dropdown */}
+          <div className="relative">
+            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
+              <StarBorderRoundedIcon className="!text-[13px] text-amber-500" />
+              <span>Total Karma</span>
+            </label>
+            <div className="relative">
+              <select
+                value={filters.totalKarma}
+                onChange={(e) => onFilterChange({ ...filters, totalKarma: e.target.value as TotalKarmaFilterValue })}
+                aria-label="Filter by Total Karma"
+                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
+                  filters.totalKarma !== "all"
+                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
+                    : "border-gray-200 text-gray-800 hover:border-gray-300"
+                }`}
+              >
+                {TOTAL_KARMA_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <KeyboardArrowDownIcon
+                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full Access quick filter (all platforms) */}
+      <div className="space-y-2.5">
+        <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider">Access</h3>
+        <button
+          type="button"
+          onClick={() =>
+            onFilterChange({ ...filters, fullAccess: filters.fullAccess === "yes" ? "all" : "yes" })
+          }
+          aria-pressed={filters.fullAccess === "yes"}
+          className={`w-full min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+            filters.fullAccess === "yes"
+              ? "bg-green-600 text-white border-green-600 shadow-xs"
+              : "bg-white text-gray-700 border-gray-200 hover:border-green-600 hover:text-green-700"
+          }`}
+        >
+          ✓ Full Access only
+        </button>
+      </div>
+
+      {/* Reset */}
+      {activeFilterCount > 0 ? (
+        <button
+          type="button"
+          onClick={handleResetAll}
+          className="w-full h-10 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <RestartAltIcon className="!text-[16px]" />
+          <span>Reset Filters</span>
+        </button>
+      ) : (
+        <p className="text-xs text-gray-400 text-center">All accounts visible</p>
+      )}
+    </aside>
+  );
+}
+
 export default function InventoryFilters({
   filters,
   onFilterChange,
@@ -144,15 +429,7 @@ export default function InventoryFilters({
     };
   }, [isMobileDrawerOpen]);
 
-  // Count how many filters are currently active (non-default)
-  const activeFilterCount =
-    (filters.age !== "all" ? 1 : 0) +
-    (showKarmaFilters && filters.postKarma !== "all" ? 1 : 0) +
-    (showKarmaFilters && filters.commentKarma !== "all" ? 1 : 0) +
-    (showKarmaFilters && filters.totalKarma !== "all" ? 1 : 0) +
-    (showKarmaFilters && filters.karmaTier !== "all" ? 1 : 0) +
-    (filters.fullAccess !== "all" ? 1 : 0) +
-    (filters.tag ? 1 : 0);
+  const activeFilterCount = countActiveFilters(filters, showKarmaFilters);
 
   const handleAgeSelect = (age: AgeFilterValue) => {
     onFilterChange({ ...filters, age });
@@ -174,25 +451,8 @@ export default function InventoryFilters({
     onFilterChange({ ...filters, sortBy });
   };
 
-  const handleKarmaTierSelect = (karmaTier: KarmaTierValue) => {
-    onFilterChange({ ...filters, karmaTier });
-  };
-
-  const handleFullAccessSelect = (fullAccess: FullAccessValue) => {
-    onFilterChange({ ...filters, fullAccess });
-  };
-
   const handleResetAll = () => {
-    onFilterChange({
-      age: "all",
-      postKarma: "all",
-      commentKarma: "all",
-      totalKarma: "all",
-      karmaTier: "all",
-      fullAccess: "all",
-      sortBy: "default",
-      tag: null,
-    });
+    onFilterChange({ ...EMPTY_FILTERS });
   };
 
   return (
@@ -202,11 +462,11 @@ export default function InventoryFilters({
       {/* ------------------------------------------------------------- */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-bold text-gray-900">
-            Showing <span className="text-[#FF4500] font-black">{totalResults}</span> of {totalInventoryCount} accounts
+          <span className="text-sm font-bold text-navy">
+            Showing <span className="text-brand-500 font-black">{totalResults}</span> of {totalInventoryCount} accounts
           </span>
           {activeFilterCount > 0 && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-[#FF4500]">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-100 text-brand-600">
               {activeFilterCount} active filter{activeFilterCount > 1 ? "s" : ""}
             </span>
           )}
@@ -218,12 +478,12 @@ export default function InventoryFilters({
             type="button"
             onClick={() => setIsMobileDrawerOpen(true)}
             aria-label={`Open filter drawer (${activeFilterCount} active)`}
-            className="lg:hidden min-h-[44px] px-4 rounded-xl border border-gray-200 hover:border-[#FF4500] hover:bg-orange-50/60 bg-white text-gray-800 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
+            className="lg:hidden min-h-[44px] px-4 rounded-xl border border-gray-200 hover:border-brand-500 hover:bg-brand-50/60 bg-white text-gray-800 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
           >
-            <TuneIcon className="!text-[18px] text-[#FF4500]" />
+            <TuneIcon className="!text-[18px] text-brand-500" />
             <span>All Filters</span>
             {activeFilterCount > 0 && (
-              <span className="w-5 h-5 rounded-full bg-[#FF4500] text-white text-[11px] font-extrabold flex items-center justify-center">
+              <span className="w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-extrabold flex items-center justify-center">
                 {activeFilterCount}
               </span>
             )}
@@ -235,7 +495,7 @@ export default function InventoryFilters({
               value={filters.sortBy}
               onChange={(e) => handleSortChange(e.target.value as SortOptionValue)}
               aria-label="Sort accounts"
-              className="appearance-none w-full sm:w-auto text-xs font-bold text-gray-800 bg-gray-50 hover:bg-gray-100/80 border border-gray-200 rounded-xl min-h-[44px] h-11 pl-3.5 pr-9 focus:outline-none focus:border-[#FF4500] focus-visible:ring-2 focus-visible:ring-[#FF4500] cursor-pointer transition-colors"
+              className="appearance-none w-full sm:w-auto text-xs font-bold text-gray-800 bg-white hover:bg-gray-50 border border-gray-200 rounded-xl min-h-[44px] h-11 pl-3.5 pr-9 focus:outline-none focus:border-brand-500 focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer transition-colors"
             >
               {visibleSortOptions.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -249,12 +509,13 @@ export default function InventoryFilters({
             />
           </div>
 
-          {/* Optional View Mode Toggle (Grid / List) */}
+          {/* Grid / List View Mode Toggle — Grid is dark navy filled when
+              active, List is outlined when active. */}
           {onViewModeChange && (
             <div
               role="group"
               aria-label="View layout options"
-              className="hidden sm:flex items-center bg-gray-100 p-1 rounded-xl gap-1"
+              className="hidden sm:flex items-center bg-white border border-gray-200 p-1 rounded-xl gap-1"
             >
               <button
                 type="button"
@@ -262,10 +523,10 @@ export default function InventoryFilters({
                 aria-label="Grid layout view"
                 aria-pressed={viewMode === "grid"}
                 title="Grid View"
-                className={`min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none ${
+                className={`min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                   viewMode === "grid"
-                    ? "bg-[#FF4500] text-white shadow-xs"
-                    : "text-gray-500 hover:text-gray-900 bg-transparent"
+                    ? "bg-navy text-white shadow-xs"
+                    : "text-gray-500 hover:text-navy bg-transparent"
                 }`}
               >
                 <GridViewRoundedIcon className="!text-[18px]" />
@@ -276,10 +537,10 @@ export default function InventoryFilters({
                 aria-label="List layout view"
                 aria-pressed={viewMode === "list"}
                 title="List View"
-                className={`min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#FF4500] focus-visible:outline-none ${
+                className={`min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer border focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                   viewMode === "list"
-                    ? "bg-[#FF4500] text-white shadow-xs"
-                    : "text-gray-500 hover:text-gray-900 bg-transparent"
+                    ? "bg-white text-navy border-navy shadow-xs"
+                    : "text-gray-500 hover:text-navy bg-transparent border-transparent"
                 }`}
               >
                 <ViewListRoundedIcon className="!text-[18px]" />
@@ -288,208 +549,6 @@ export default function InventoryFilters({
           )}
         </div>
       </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* Account Age Horizontal Filter Strip (Touch-scrollable on mobile) */}
-      {/* ------------------------------------------------------------- */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-0.5">
-          <span className="flex items-center gap-1.5 text-gray-700">
-            <CalendarTodayOutlinedIcon className="!text-[14px] text-[#FF4500]" />
-            <span>Account Age:</span>
-          </span>
-          <span className="text-[11px] text-gray-400">Select age bracket</span>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
-          {AGE_OPTIONS.map((opt) => {
-            const isSelected = filters.age === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleAgeSelect(opt.id)}
-                aria-pressed={isSelected}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
-                  isSelected
-                    ? "bg-[#FF4500] text-white border-[#FF4500] shadow-xs"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-[#FF4500] hover:text-[#FF4500]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Karma Tier quick chips — Reddit only (G2G style: 50 / 100 / 500 / 1k / 5k / 10k) */}
-      {showKarmaFilters && (
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-gray-500 font-semibold px-0.5">
-            <span className="flex items-center gap-1.5 text-gray-700">
-              <StarBorderRoundedIcon className="!text-[14px] text-amber-500" />
-              <span>Karma Tier:</span>
-            </span>
-            <span className="text-[11px] text-gray-400">Quick pick — matches G2G tiers</span>
-          </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
-          {KARMA_TIERS.map((opt) => {
-            const isSelected = filters.karmaTier === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleKarmaTierSelect(opt.id)}
-                aria-pressed={isSelected}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
-                  isSelected
-                    ? "bg-[#FF4500] text-white border-[#FF4500] shadow-xs"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-[#FF4500] hover:text-[#FF4500]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-          </div>
-        </div>
-      )}
-
-      {/* Full Access quick filter (all platforms) */}
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-1 px-1">
-          <button
-            type="button"
-            onClick={() =>
-              handleFullAccessSelect(filters.fullAccess === "yes" ? "all" : "yes")
-            }
-            aria-pressed={filters.fullAccess === "yes"}
-            className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
-              filters.fullAccess === "yes"
-                ? "bg-green-600 text-white border-green-600 shadow-xs"
-                : "bg-white text-gray-700 border-gray-200 hover:border-green-600 hover:text-green-700"
-            }`}
-          >
-            ✓ Full Access only
-          </button>
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* Desktop Filter Row: Post Karma, Comment Karma, Total Karma — Reddit only */}
-      {/* ------------------------------------------------------------- */}
-      {showKarmaFilters && (
-      <div className="hidden lg:grid grid-cols-3 xl:grid-cols-4 gap-3 pt-1">
-        {/* Post Karma Dropdown */}
-        <div className="relative">
-          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-            <InsertDriveFileOutlinedIcon className="!text-[13px] text-[#FF4500]" />
-            <span>Post Karma</span>
-          </label>
-          <div className="relative">
-            <select
-              value={filters.postKarma}
-              onChange={(e) => handlePostKarmaChange(e.target.value as PostKarmaFilterValue)}
-              aria-label="Filter by Post Karma"
-              className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-[#FF4500] cursor-pointer transition-colors ${
-                filters.postKarma !== "all"
-                  ? "border-[#FF4500] text-[#FF4500] bg-orange-50/30"
-                  : "border-gray-200 text-gray-800 hover:border-gray-300"
-              }`}
-            >
-              {POST_KARMA_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <KeyboardArrowDownIcon
-              className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-
-        {/* Comment Karma Dropdown */}
-        <div className="relative">
-          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-            <ChatBubbleOutlineRoundedIcon className="!text-[13px] text-blue-500" />
-            <span>Comment Karma</span>
-          </label>
-          <div className="relative">
-            <select
-              value={filters.commentKarma}
-              onChange={(e) => handleCommentKarmaChange(e.target.value as CommentKarmaFilterValue)}
-              aria-label="Filter by Comment Karma"
-              className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-[#FF4500] cursor-pointer transition-colors ${
-                filters.commentKarma !== "all"
-                  ? "border-[#FF4500] text-[#FF4500] bg-orange-50/30"
-                  : "border-gray-200 text-gray-800 hover:border-gray-300"
-              }`}
-            >
-              {COMMENT_KARMA_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <KeyboardArrowDownIcon
-              className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-
-        {/* Total Karma Dropdown */}
-        <div className="relative">
-          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-            <StarBorderRoundedIcon className="!text-[13px] text-amber-500" />
-            <span>Total Karma</span>
-          </label>
-          <div className="relative">
-            <select
-              value={filters.totalKarma}
-              onChange={(e) => handleTotalKarmaChange(e.target.value as TotalKarmaFilterValue)}
-              aria-label="Filter by Total Karma"
-              className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-[#FF4500] cursor-pointer transition-colors ${
-                filters.totalKarma !== "all"
-                  ? "border-[#FF4500] text-[#FF4500] bg-orange-50/30"
-                  : "border-gray-200 text-gray-800 hover:border-gray-300"
-              }`}
-            >
-              {TOTAL_KARMA_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <KeyboardArrowDownIcon
-              className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-
-        {/* Quick Reset Button on Desktop */}
-        <div className="hidden xl:flex items-end">
-          {activeFilterCount > 0 ? (
-            <button
-              type="button"
-              onClick={handleResetAll}
-              className="w-full h-10 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <RestartAltIcon className="!text-[16px]" />
-              <span>Reset Filters</span>
-            </button>
-          ) : (
-            <div className="h-10 text-xs text-gray-400 flex items-center justify-center w-full">
-              All accounts visible
-            </div>
-          )}
-        </div>
-      </div>
-      )}
 
       {/* ------------------------------------------------------------- */}
       {/* Active Filter Chips Strip */}
@@ -503,7 +562,7 @@ export default function InventoryFilters({
               type="button"
               onClick={() => handleAgeSelect("all")}
               aria-label={`Remove Age filter: ${AGE_OPTIONS.find((a) => a.id === filters.age)?.label}`}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#FF4500] text-xs font-bold hover:bg-orange-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-500 text-xs font-bold hover:bg-brand-100 transition-colors cursor-pointer"
             >
               <span>Age: {AGE_OPTIONS.find((a) => a.id === filters.age)?.label}</span>
               <CloseIcon className="!text-[14px]" />
@@ -515,7 +574,7 @@ export default function InventoryFilters({
               type="button"
               onClick={() => handlePostKarmaChange("all")}
               aria-label={`Remove Post Karma filter: ${POST_KARMA_OPTIONS.find((p) => p.id === filters.postKarma)?.label}`}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#FF4500] text-xs font-bold hover:bg-orange-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-500 text-xs font-bold hover:bg-brand-100 transition-colors cursor-pointer"
             >
               <span>Post: {POST_KARMA_OPTIONS.find((p) => p.id === filters.postKarma)?.label}</span>
               <CloseIcon className="!text-[14px]" />
@@ -542,6 +601,30 @@ export default function InventoryFilters({
               className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer"
             >
               <span>Total: {TOTAL_KARMA_OPTIONS.find((t) => t.id === filters.totalKarma)?.label}</span>
+              <CloseIcon className="!text-[14px]" />
+            </button>
+          )}
+
+          {showKarmaFilters && filters.karmaTier !== "all" && (
+            <button
+              type="button"
+              onClick={() => onFilterChange({ ...filters, karmaTier: "all" })}
+              aria-label={`Remove Karma Tier filter: ${KARMA_TIERS.find((k) => k.id === filters.karmaTier)?.label}`}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer"
+            >
+              <span>Karma Tier: {KARMA_TIERS.find((k) => k.id === filters.karmaTier)?.label}</span>
+              <CloseIcon className="!text-[14px]" />
+            </button>
+          )}
+
+          {filters.fullAccess === "yes" && (
+            <button
+              type="button"
+              onClick={() => onFilterChange({ ...filters, fullAccess: "all" })}
+              aria-label="Remove Full Access filter"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-green-700 text-xs font-bold hover:bg-green-100 transition-colors cursor-pointer"
+            >
+              <span>Full Access only</span>
               <CloseIcon className="!text-[14px]" />
             </button>
           )}
@@ -585,10 +668,10 @@ export default function InventoryFilters({
             {/* Drawer Header */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <TuneIcon className="!text-[22px] text-[#FF4500]" />
-                <h3 className="text-base font-extrabold text-gray-900">Filter Inventory</h3>
+                <TuneIcon className="!text-[22px] text-brand-500" />
+                <h3 className="text-base font-extrabold text-navy">Filter Inventory</h3>
                 {activeFilterCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-orange-100 text-[#FF4500] text-xs font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-brand-100 text-brand-600 text-xs font-bold">
                     {activeFilterCount}
                   </span>
                 )}
@@ -607,8 +690,8 @@ export default function InventoryFilters({
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
               {/* Account Age Section */}
               <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <CalendarTodayOutlinedIcon className="!text-[15px] text-[#FF4500]" />
+                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
+                  <CalendarTodayOutlinedIcon className="!text-[15px] text-brand-500" />
                   <span>Account Age</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -621,12 +704,12 @@ export default function InventoryFilters({
                         onClick={() => handleAgeSelect(opt.id)}
                         className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors ${
                           isSelected
-                            ? "bg-orange-50 border-[#FF4500] text-[#FF4500]"
+                            ? "bg-brand-50 border-brand-500 text-brand-500"
                             : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
                         }`}
                       >
                         <span>{opt.label}</span>
-                        {isSelected && <CheckIcon className="!text-[16px] text-[#FF4500]" />}
+                        {isSelected && <CheckIcon className="!text-[16px] text-brand-500" />}
                       </button>
                     );
                   })}
@@ -636,8 +719,8 @@ export default function InventoryFilters({
               {/* Post Karma Section — Reddit only */}
               {showKarmaFilters && (
               <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <InsertDriveFileOutlinedIcon className="!text-[15px] text-[#FF4500]" />
+                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
+                  <InsertDriveFileOutlinedIcon className="!text-[15px] text-brand-500" />
                   <span>Post Karma</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -650,12 +733,12 @@ export default function InventoryFilters({
                         onClick={() => handlePostKarmaChange(opt.id)}
                         className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors ${
                           isSelected
-                            ? "bg-orange-50 border-[#FF4500] text-[#FF4500]"
+                            ? "bg-brand-50 border-brand-500 text-brand-500"
                             : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
                         }`}
                       >
                         <span>{opt.label}</span>
-                        {isSelected && <CheckIcon className="!text-[16px] text-[#FF4500]" />}
+                        {isSelected && <CheckIcon className="!text-[16px] text-brand-500" />}
                       </button>
                     );
                   })}
@@ -666,7 +749,7 @@ export default function InventoryFilters({
               {/* Comment Karma Section — Reddit only */}
               {showKarmaFilters && (
               <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
                   <ChatBubbleOutlineRoundedIcon className="!text-[15px] text-blue-500" />
                   <span>Comment Karma</span>
                 </label>
@@ -696,7 +779,7 @@ export default function InventoryFilters({
               {/* Total Karma Section — Reddit only */}
               {showKarmaFilters && (
               <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
                   <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
                   <span>Total Karma</span>
                 </label>
@@ -736,7 +819,7 @@ export default function InventoryFilters({
               <button
                 type="button"
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="flex-1 min-h-[48px] px-5 rounded-xl bg-[#FF4500] hover:bg-[#E03D00] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer flex items-center justify-center"
+                className="flex-1 min-h-[48px] px-5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer flex items-center justify-center"
               >
                 Show {totalResults} Accounts
               </button>

@@ -25,6 +25,9 @@ interface CardBannerProps {
   className?: string;
   /** Set to true only when this banner is the LCP element (e.g. first card above the fold) */
   isPriority?: boolean;
+  /** Sizing variant: "card" is the listing-card banner, "large" the detail-page
+      gallery banner, "thumb" a small gallery thumbnail. */
+  variant?: "card" | "large" | "thumb";
 }
 
 const THEME_BANNER_MAP: Record<string, { src: string; alt: string }> = {
@@ -91,18 +94,30 @@ const THEME_BANNER_MAP: Record<string, { src: string; alt: string }> = {
   },
 };
 
-export default function CardBanner({ theme = "volcano", className = "", isPriority = false }: CardBannerProps) {
+export default function CardBanner({ theme = "volcano", className = "", isPriority = false, variant = "card" }: CardBannerProps) {
   const banner = THEME_BANNER_MAP[theme] ?? THEME_BANNER_MAP.volcano;
+  const variantClasses =
+    variant === "large"
+      ? "h-56 sm:h-80 rounded-2xl"
+      : variant === "thumb"
+        ? "h-16 sm:h-20 rounded-xl"
+        : "h-32 sm:h-[125px] rounded-t-2xl";
+  const sizes =
+    variant === "large"
+      ? "(max-width: 1024px) 100vw, 800px"
+      : variant === "thumb"
+        ? "120px"
+        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw";
 
   return (
     <div
-      className={`relative w-full h-32 sm:h-[125px] overflow-hidden rounded-t-2xl select-none bg-gray-900 ${className}`}
+      className={`relative w-full overflow-hidden select-none bg-navy ${variantClasses} ${className}`}
     >
       <Image
         src={banner.src}
         alt={banner.alt}
         fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        sizes={sizes}
         // Only mark as priority if this is genuinely the LCP image.
         // Setting priority=true on every card hurts performance by pre-fetching
         // images that are far below the fold.
