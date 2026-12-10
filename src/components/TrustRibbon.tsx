@@ -1,3 +1,4 @@
+
 import React from "react";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
@@ -36,7 +37,7 @@ const TRUST_PILLARS: TrustPillar[] = [
 
 export default function TrustRibbon() {
   return (
-    <div className="bg-white rounded-2xl p-6 border border-beige shadow-xs">
+    <div className="bg-white rounded-2xl p-5 sm:p-6 border border-beige shadow-xs">
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none m-0 p-0">
         {TRUST_PILLARS.map(({ Icon, title, description }) => (
           <li key={title} className="flex items-center gap-4">
@@ -53,3 +54,4 @@ export default function TrustRibbon() {
     </div>
   );
 }
+

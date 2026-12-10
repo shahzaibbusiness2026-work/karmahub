@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,6 +11,14 @@
   html {
     /* Smooth scrolling for anchor navigation */
     scroll-behavior: smooth;
+    /* Page-level guard against horizontal scroll on phones (rotated
+       hero cards, absolute blobs). `clip` — unlike `hidden` — keeps
+       sticky positioning (navbar, sidebar) working. */
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   html,
@@ -149,3 +158,4 @@
   background: #FFE8DE;
   color: #0F1E2E;
 }
+

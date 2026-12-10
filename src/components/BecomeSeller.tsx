@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -27,7 +28,7 @@ export default function BecomeSeller() {
       </div>
       <Link
         href="/admin"
-        className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-full shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+        className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-full shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
       >
         <span>Start Selling</span>
         <ArrowForwardIcon className="!text-[18px]" />
@@ -35,3 +36,4 @@ export default function BecomeSeller() {
     </section>
   );
 }
+

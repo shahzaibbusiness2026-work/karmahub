@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -54,7 +55,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="font-sans bg-ivory text-navy antialiased min-h-screen flex flex-col pb-[68px] md:pb-0">
+      <body className="font-sans bg-ivory text-navy antialiased min-h-screen flex flex-col pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
         <CartProvider>
           {children}
           <CartDrawer />
@@ -66,3 +67,4 @@ export default function RootLayout({
     </html>
   );
 }
+

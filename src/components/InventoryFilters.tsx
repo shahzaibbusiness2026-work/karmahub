@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -657,6 +658,29 @@ export default function InventoryFilters({
                 </div>
               </div>
               )}
+              {/* Full Access — same filter as the desktop sidebar. It was
+                  missing from the drawer, so mobile users could not use it.
+                  NOTE: this block stays INSIDE the scrollable content div
+                  (before its closing tag below). */}
+              <div className="space-y-2.5">
+                <label className="text-xs font-extrabold text-navy uppercase tracking-wider">
+                  Access
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onFilterChange({ ...filters, fullAccess: filters.fullAccess === "yes" ? "all" : "yes" })
+                  }
+                  aria-pressed={filters.fullAccess === "yes"}
+                  className={`w-full min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                    filters.fullAccess === "yes"
+                      ? "bg-green-600 text-white border-green-600 shadow-xs"
+                      : "bg-white text-gray-700 border-gray-200 hover:border-green-600 hover:text-green-700"
+                  }`}
+                >
+                  ✓ Full Access only
+                </button>
+              </div>
             </div>
 
             {/* Drawer Footer Actions */}
@@ -682,3 +706,4 @@ export default function InventoryFilters({
     </div>
   );
 }
+
