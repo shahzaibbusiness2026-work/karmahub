@@ -157,6 +157,57 @@ function ListingDetailContent() {
     },
   ];
 
+  // "What's included" — built ONLY from this account's own fields
+  // (AccsZone pattern: each listing states exactly what you get).
+  // Marketplace-wide protections are labelled as policy, not per-listing data.
+  const includedItems: { title: string; text: string }[] = [
+    {
+      title: "Login Credentials",
+      text: "Username and password revealed in your encrypted Vault after payment.",
+    },
+    {
+      title: "Registered Email Access",
+      text: `Email status: ${account.emailStatus}.`,
+    },
+    ...(account.fullAccess !== false
+      ? [
+          {
+            title: "Full Access",
+            text: "Change the password and recovery details after handover.",
+          },
+        ]
+      : []),
+    ...(account.twoFA != null
+      ? [
+          {
+            title: "Two-Factor Authentication",
+            text: account.twoFA
+              ? "Enabled on this account."
+              : "Not enabled on this account.",
+          },
+        ]
+      : []),
+    ...(account.deliveryTime
+      ? [
+          {
+            title: "Delivery",
+            text:
+              account.deliveryTime === "Instant"
+                ? "Instant delivery after payment."
+                : `Delivered within ${account.deliveryTime} after payment.`,
+          },
+        ]
+      : []),
+    {
+      title: "48-Hour Inspection Window",
+      text: "Marketplace policy: verify the account before funds release.",
+    },
+    {
+      title: "15-Day Insurance",
+      text: "Marketplace policy: every order includes 15-day insurance.",
+    },
+  ];
+
   const detailRows: { label: string; value: string }[] = [
     { label: "Platform", value: platformLabel },
     { label: "Account Age", value: account.ageDisplay },
@@ -422,6 +473,28 @@ function ListingDetailContent() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* What's included — only what this listing's own data supports */}
+          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
+            <h3 className="text-base font-bold text-navy flex items-center gap-2">
+              <CheckCircleIcon className="text-green-600 !text-[20px]" />
+              What&apos;s Included
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs list-none m-0 p-0">
+              {includedItems.map((item) => (
+                <li
+                  key={item.title}
+                  className="p-3 bg-gray-50 rounded-xl flex items-center gap-3"
+                >
+                  <CheckCircleIcon className="text-green-600 !text-[18px]" />
+                  <div>
+                    <strong className="text-navy block">{item.title}</strong>
+                    <span className="text-gray-500">{item.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Detail tabs: Description / Details / Reviews / Seller Info */}

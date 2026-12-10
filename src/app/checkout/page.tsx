@@ -251,6 +251,13 @@ function CheckoutContent() {
               })}
             </div>
 
+            {/* Accepted payment methods — text labels only, matching the
+                three methods offered above (no trademark logos). */}
+            <p className="text-xs text-gray-500">
+              <span className="font-bold text-navy">We accept: </span>
+              Card · PayPal · Crypto
+            </p>
+
             {/* Card Form */}
             {paymentMode === "card" && (
               <div className="space-y-4">
