@@ -39,6 +39,10 @@ export default function AccountCard({ account, isListView = false }: AccountCard
   );
   // Karma is a Reddit-only metric: never show it for other platforms.
   const isReddit = (account.platform ?? "reddit") === "reddit";
+  // Public handle under the title: Reddit shows its u/ name; every other
+  // platform shows the account handle (vaultUsername) instead of repeating
+  // the platform name next to its own badge pill.
+  const displayHandle = account.subreddit ?? account.vaultUsername;
   const isSubscription = ["youtube", "discord", "gamepass", "playstation"].includes(
     account.platform ?? "reddit"
   );
@@ -84,7 +88,7 @@ export default function AccountCard({ account, isListView = false }: AccountCard
             </div>
             <h3 className="text-sm font-semibold text-navy leading-snug truncate">{account.title}</h3>
             <p className="text-xs text-gray-500 truncate mt-0.5">
-              {platformLabel} • {account.subreddit ?? platformLabel}
+              {platformLabel} • {displayHandle}
             </p>
           </div>
 
@@ -179,7 +183,7 @@ export default function AccountCard({ account, isListView = false }: AccountCard
                 d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
               />
             </svg>
-            <span className="truncate">{account.subreddit ?? platformLabel}</span>
+            <span className="truncate">{displayHandle}</span>
           </span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-navy shrink-0">
             <PlatformIcon platform={account.platform ?? "reddit"} size={12} />
