@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -198,24 +199,24 @@ export default function AccountCard({ account, isListView = false }: AccountCard
           >
             {(isSubscription
               ? [
-                  { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
-                  { icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />, label: "Stock", value: account.stock.toLocaleString() },
+                  { icon: <CalendarTodayOutlinedIcon className="!text-[11px] sm:!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
+                  { icon: <StarBorderRoundedIcon className="!text-[12px] sm:!text-[13px] text-gray-400" />, label: "Stock", value: account.stock.toLocaleString() },
                 ]
               : [
-                  { icon: <CalendarTodayOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
+                  { icon: <CalendarTodayOutlinedIcon className="!text-[11px] sm:!text-[12px] text-gray-400" />, label: "Age", value: ageDisplayStr },
                   {
-                    icon: <StarBorderRoundedIcon className="!text-[13px] text-gray-400" />,
+                    icon: <StarBorderRoundedIcon className="!text-[12px] sm:!text-[13px] text-gray-400" />,
                     label: isFollowersAccount ? "Followers" : "Karma",
                     value: isFollowersAccount
                       ? account.followersDisplay ?? karmaDisplayStr
                       : karmaDisplayStr,
                   },
-                  { icon: <InsertDriveFileOutlinedIcon className="!text-[12px] text-gray-400" />, label: "Posts", value: postsDisplayStr },
-                  { icon: <ChatBubbleOutlineRoundedIcon className="!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
+                  { icon: <InsertDriveFileOutlinedIcon className="!text-[11px] sm:!text-[12px] text-gray-400" />, label: "Posts", value: postsDisplayStr },
+                  { icon: <ChatBubbleOutlineRoundedIcon className="!text-[11px] sm:!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
                 ]
             ).map(({ icon, label, value }) => (
               <div key={label} className="px-0.5 min-w-0">
-                <div className="flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-500 mb-0.5">
+                <div className="flex items-center justify-center gap-1 text-[10px] sm:text-[11px] font-semibold text-gray-500 mb-0.5 whitespace-nowrap">
                   {icon}
                   <span>{label}</span>
                 </div>
@@ -245,3 +246,4 @@ export default function AccountCard({ account, isListView = false }: AccountCard
     </article>
   );
 }
+

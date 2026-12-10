@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -58,7 +59,7 @@ function HeroAccountCard({
     <Link
       href={`/listing?id=${account.id}`}
       aria-label={`View ${account.title} — $${account.price.toFixed(2)}`}
-      className={`block w-[158px] min-[420px]:w-[180px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
+      className={`block w-[148px] min-[400px]:w-[168px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
     >
       <div className="relative">
         <CardBanner theme={account.bannerTheme ?? "volcano"} />
@@ -216,11 +217,11 @@ export default function Hero({
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
             <div className="relative flex items-start justify-center py-4 lg:py-8">
               {featuredReddit && (
-                <HeroAccountCard account={featuredReddit} tilt="-rotate-3" />
+                <HeroAccountCard account={featuredReddit} tilt="sm:-rotate-3" />
               )}
               {featuredInstagram && (
-                <div className="relative z-10 -ml-3 min-[420px]:-ml-4 sm:-ml-6 mt-6 sm:mt-12">
-                  <HeroAccountCard account={featuredInstagram} tilt="rotate-3" />
+                <div className="relative z-10 -ml-2 min-[400px]:-ml-4 sm:-ml-6 mt-6 sm:mt-12">
+                  <HeroAccountCard account={featuredInstagram} tilt="sm:rotate-3" />
                 </div>
               )}
             </div>
@@ -230,3 +231,4 @@ export default function Hero({
     </section>
   );
 }
+

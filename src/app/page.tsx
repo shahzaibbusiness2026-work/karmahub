@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from "react";
@@ -366,8 +367,8 @@ export default function HomePage() {
             selectedPlatform as the marketplace below. */}
         {!showComingSoon && tabAccounts.length > 0 && (
           <section aria-labelledby="platform-tab-heading" className="space-y-4">
-            <div className="flex items-end justify-between gap-3">
-              <div>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="min-w-0">
                 <h2 id="platform-tab-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight flex items-center gap-2">
                   {selectedPlatform !== "all" && selectedPlatform !== "other" && (
                     <PlatformIcon platform={selectedPlatform} size={24} className="shrink-0" />
@@ -529,3 +530,4 @@ export default function HomePage() {
     </div>
   );
 }
+

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useMemo } from "react";
@@ -151,7 +152,7 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
                     ? `${label} — ${count} accounts`
                     : label
               }
-              className={`shrink-0 snap-start w-[82px] sm:w-[92px] rounded-2xl border px-2 py-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
+              className={`shrink-0 snap-start w-[86px] sm:w-[92px] rounded-2xl border px-1 sm:px-2 py-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                 isActive
                   ? "bg-brand-50 border-brand-500 text-brand-500 shadow-xs"
                   : "bg-white border-gray-200 text-gray-700 hover:border-brand-500 hover:text-brand-500"
@@ -159,7 +160,7 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
             >
               {/* Brand glyph keeps its own brand colour — never greyed out. */}
               <span className="flex items-center justify-center">{icon}</span>
-              <span className="text-xs font-bold leading-none">{label}</span>
+              <span className="text-[11px] sm:text-xs font-bold leading-tight text-center break-words">{label}</span>
               {hasCount && (
                 <span
                   className={`text-[10px] font-semibold leading-none ${
@@ -185,3 +186,4 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
     </div>
   );
 }
+
