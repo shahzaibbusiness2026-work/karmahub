@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { href: "/#featured-listings", label: "Marketplace" },
   { href: "/#categories", label: "Categories" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/#all-accounts", label: "All Inventory" },
+  { href: "/help", label: "Support" },
 ] as const;
 
 export default function Navbar({ onSearch }: NavbarProps) {
@@ -84,16 +84,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
             aria-label="AccoMarket — go to homepage"
           >
             <div className="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shrink-0 shadow-xs">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                <circle cx="12" cy="13.5" r="7.2" />
-                <circle cx="5.2" cy="12" r="2.2" />
-                <circle cx="18.8" cy="12" r="2.2" />
-                <path d="M12 6.3V3.6M12 3.6L14.6 4.6" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="14.6" cy="4.6" r="1.2" fill="white" />
-                <circle cx="9.6" cy="13" r="1.3" fill="#D83A2F" />
-                <circle cx="14.4" cy="13" r="1.3" fill="#D83A2F" />
-                <path d="M9.8 16.2C10.5 17.2 13.5 17.2 14.2 16.2" stroke="#D83A2F" strokeWidth="1.2" strokeLinecap="round" />
-              </svg>
+              <span className="text-white font-black text-[22px] leading-none" aria-hidden="true">A</span>
             </div>
             <div className="text-xl sm:text-[22px] font-black tracking-tight leading-none">
               <span className="text-navy">Acco</span>
@@ -154,8 +145,10 @@ export default function Navbar({ onSearch }: NavbarProps) {
             )}
           </button>
 
-          {/* Admin Profile Dropdown (hidden on mobile/tablet because it is inside the hamburger menu) */}
-          <div className="relative hidden lg:block" ref={profileMenuRef}>
+          {/* Admin Profile Dropdown — kept out of the main nav row (mockup
+              header has no Admin item); Admin stays reachable from the
+              hamburger menu on every screen size. */}
+          <div className="relative hidden" ref={profileMenuRef}>
             <button
               type="button"
               onClick={() => setIsProfileMenuOpen((prev) => !prev)}

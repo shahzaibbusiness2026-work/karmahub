@@ -1,21 +1,102 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import SearchIcon from "@mui/icons-material/Search";
-import BoltIcon from "@mui/icons-material/Bolt";
-import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
-import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import CardBanner from "./CardBanner";
+import type { Account } from "@/types";
 
 interface HeroProps {
   onSearch: (query: string) => void;
-  onTagSelect: (tag: string) => void;
-  activeTag: string | null;
+  onPopularSelect: (platformId: string) => void;
+  activePlatform?: string;
+  featuredReddit?: Account;
+  featuredInstagram?: Account;
 }
 
-const QUICK_TAGS = ["1+ Year", "10K+ Karma", "Verified Email", "Active", "Low Price"] as const;
-type QuickTag = (typeof QUICK_TAGS)[number];
+// Popular chips from the mockup — each one filters the marketplace to that platform.
+const POPULAR_CHIPS: { label: string; platformId: string }[] = [
+  { label: "Reddit Accounts", platformId: "reddit" },
+  { label: "Instagram Accounts", platformId: "instagram" },
+  { label: "Facebook Pages", platformId: "facebook" },
+  { label: "Game Pass", platformId: "gamepass" },
+];
 
-export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
+const PLATFORM_LABELS: Record<string, string> = {
+  reddit: "Reddit",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  tiktok: "TikTok",
+  x: "X",
+  youtube: "YouTube",
+  discord: "Discord",
+  gamepass: "Game Pass",
+  playstation: "PlayStation Plus",
+};
+
+// One floating account card, as in the mockup: banner image, Available pill,
+// title, platform, Karma (Reddit only) / Followers, Age, green price + arrow.
+function HeroAccountCard({
+  account,
+  tilt,
+}: {
+  account: Account;
+  tilt: string;
+}) {
+  const isReddit = (account.platform ?? "reddit") === "reddit";
+  const metric = isReddit
+    ? { label: "Karma", value: account.totalKarmaDisplay ?? account.totalKarma.toLocaleString() }
+    : {
+        label: "Followers",
+        value: account.followersDisplay ?? account.totalKarmaDisplay ?? "—",
+      };
+  const platformLabel = PLATFORM_LABELS[account.platform ?? "reddit"] ?? "Reddit";
+
+  return (
+    <Link
+      href={`/listing?id=${account.id}`}
+      aria-label={`View ${account.title} — $${account.price.toFixed(2)}`}
+      className={`block w-[218px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
+    >
+      <div className="relative">
+        <CardBanner theme={account.bannerTheme ?? "volcano"} />
+        <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-white text-[11px] font-bold shadow-xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+          Available
+        </span>
+      </div>
+      <div className="p-3.5">
+        <p className="text-sm font-bold text-navy leading-snug line-clamp-1">{account.title}</p>
+        <p className="text-xs text-gray-500 mt-0.5">{platformLabel} Account</p>
+        <div className="grid grid-cols-2 gap-2 mt-2.5 text-center">
+          <div>
+            <p className="text-[11px] text-gray-400 font-semibold">{metric.label}</p>
+            <p className="text-sm font-bold text-navy">{metric.value}</p>
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400 font-semibold">Age</p>
+            <p className="text-sm font-bold text-navy">{account.ageDisplay}</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-between mt-3">
+          <span className="text-lg font-bold text-success">${account.price.toFixed(2)}</span>
+          <span className="w-8 h-8 rounded-full border border-brand-500 text-brand-500 flex items-center justify-center shrink-0">
+            <ArrowForwardIcon className="!text-[16px]" aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export default function Hero({
+  onSearch,
+  onPopularSelect,
+  activePlatform,
+  featuredReddit,
+  featuredInstagram,
+}: HeroProps) {
   const [searchInput, setSearchInput] = useState("");
 
   // Live search — fires on every keystroke (not just on submit)
@@ -29,6 +110,11 @@ export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSearch(searchInput);
+    document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handlePopularClick = (platformId: string) => {
+    onPopularSelect(platformId);
     document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -78,7 +164,7 @@ export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
                   type="search"
                   value={searchInput}
                   onChange={handleSearchChange}
-                  placeholder="Search accounts..."
+                  placeholder="Search for Reddit, Instagram, Facebook and more..."
                   autoComplete="off"
                   className="w-full min-w-0 bg-transparent border-none text-gray-800 placeholder-gray-400 text-xs sm:text-base focus:outline-none"
                 />
@@ -91,16 +177,16 @@ export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
               </div>
             </form>
 
-            {/* Quick Filter Tags */}
+            {/* Popular chips — each filters the marketplace to that platform */}
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span className="text-gray-500 font-semibold mr-1">Popular:</span>
-              {QUICK_TAGS.map((tag) => {
-                const isActive = activeTag === tag;
+              {POPULAR_CHIPS.map((chip) => {
+                const isActive = activePlatform === chip.platformId;
                 return (
                   <button
-                    key={tag}
+                    key={chip.platformId}
                     type="button"
-                    onClick={() => onTagSelect(tag)}
+                    onClick={() => handlePopularClick(chip.platformId)}
                     aria-pressed={isActive}
                     className={`px-3 py-1 rounded-full font-medium transition-colors shadow-2xs cursor-pointer border focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                       isActive
@@ -108,104 +194,26 @@ export default function Hero({ onSearch, onTagSelect, activeTag }: HeroProps) {
                         : "bg-white border-gray-200 text-gray-600 hover:border-brand-500 hover:text-brand-500"
                     }`}
                   >
-                    {tag}
+                    {chip.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Column — Snoo Card + benefit badges */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center lg:justify-end">
-            
-            {/* Desktop floating wrapper / Mobile centered card wrapper */}
-            <div className="relative w-full max-w-md lg:max-w-[420px] xl:max-w-[460px] flex items-center justify-center py-4 lg:py-12 px-4 lg:px-8">
-
-              {/* Central white card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl border border-brand-100 flex flex-col items-center justify-center w-52 h-52 sm:w-60 sm:h-60 lg:w-64 lg:h-64 shrink-0 z-10">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 mb-3 rounded-3xl bg-brand-500 flex items-center justify-center shadow-md">
-                  <svg className="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                    <circle cx="12" cy="13.5" r="7.2" />
-                    <circle cx="5.2" cy="12" r="2.2" />
-                    <circle cx="18.8" cy="12" r="2.2" />
-                    <path d="M12 6.3V3.6M12 3.6L14.6 4.6" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="14.6" cy="4.6" r="1.2" fill="white" />
-                    <circle cx="9.6" cy="13" r="1.3" fill="#D83A2F" />
-                    <circle cx="14.4" cy="13" r="1.3" fill="#D83A2F" />
-                    <path d="M9.8 16.2C10.5 17.2 13.5 17.2 14.2 16.2" stroke="#D83A2F" strokeWidth="1.2" strokeLinecap="round" />
-                  </svg>
+          {/* Right Column — two tilted floating account cards, as in the mockup.
+              Real accounts from the catalog: top Reddit account by karma and
+              top Instagram account by followers. */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
+            <div className="relative flex items-start justify-center py-4 lg:py-8">
+              {featuredReddit && (
+                <HeroAccountCard account={featuredReddit} tilt="-rotate-3" />
+              )}
+              {featuredInstagram && (
+                <div className="relative z-10 -ml-4 sm:-ml-6 mt-8 sm:mt-12">
+                  <HeroAccountCard account={featuredInstagram} tilt="rotate-3" />
                 </div>
-                <div className="text-2xl font-black tracking-tight">
-                  <span className="text-navy">Acco</span>
-                  <span className="text-brand-500">Market</span>
-                </div>
-              </div>
-
-              {/* Desktop Only: Floating badge 1 — top right */}
-              <div className="hidden xl:flex absolute top-1 -right-6 xl:-right-10 z-20 bg-white rounded-2xl p-3.5 px-4 shadow-lg border border-gray-100 items-center gap-3 hover:-translate-y-1 transition-transform duration-200">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <BoltIcon className="!text-[22px]" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-gray-900">Verified Listings</div>
-                  <div className="text-[11px] text-gray-500">High quality accounts</div>
-                </div>
-              </div>
-
-              {/* Desktop Only: Floating badge 2 — middle left */}
-              <div className="hidden xl:flex absolute top-1/2 -translate-y-1/2 -left-8 xl:-left-12 z-20 bg-white rounded-2xl p-3.5 px-4 shadow-lg border border-gray-100 items-center gap-3 hover:-translate-y-1 transition-transform duration-200">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <ShieldOutlinedIcon className="!text-[22px]" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-gray-900">Secure Payments</div>
-                  <div className="text-[11px] text-gray-500">Escrow protected</div>
-                </div>
-              </div>
-
-              {/* Desktop Only: Floating badge 3 — bottom right */}
-              <div className="hidden xl:flex absolute bottom-1 -right-4 xl:-right-8 z-20 bg-white rounded-2xl p-3.5 px-4 shadow-lg border border-gray-100 items-center gap-3 hover:-translate-y-1 transition-transform duration-200">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <GroupsOutlinedIcon className="!text-[22px]" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-gray-900">Easy &amp; Fast</div>
-                  <div className="text-[11px] text-gray-500">Get your account quickly</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile, Tablet & Medium Screens: Clean non-overlapping grid underneath Snoo Card */}
-            <div className="w-full max-w-md sm:max-w-xl xl:hidden mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 px-1">
-              <div className="bg-white rounded-2xl p-3 sm:p-3.5 px-4 shadow-xs border border-brand-100/90 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <BoltIcon className="!text-[20px]" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-gray-900 truncate">Verified Listings</div>
-                  <div className="text-[11px] text-gray-500 truncate">High quality accounts</div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl p-3 sm:p-3.5 px-4 shadow-xs border border-brand-100/90 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <ShieldOutlinedIcon className="!text-[20px]" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-gray-900 truncate">Secure Payments</div>
-                  <div className="text-[11px] text-gray-500 truncate">Escrow protected</div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl p-3 sm:p-3.5 px-4 shadow-xs border border-brand-100/90 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-brand-50 flex items-center justify-center text-brand-500 shrink-0">
-                  <GroupsOutlinedIcon className="!text-[20px]" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-gray-900 truncate">Easy &amp; Fast</div>
-                  <div className="text-[11px] text-gray-500 truncate">Get your account quickly</div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
