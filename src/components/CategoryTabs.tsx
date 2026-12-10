@@ -122,7 +122,7 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
       {/* Platform icon-tile row, as in the mockup: one tile per platform,
           icon above the label, active tile in peach/orange. Scrolls
           horizontally on small screens. */}
-      <div className="flex gap-2 sm:gap-2.5 overflow-x-auto pb-1 -mx-1 px-1">
+      <div className="flex gap-2 sm:gap-2.5 overflow-x-auto pb-2 -mx-1 px-1 snap-x">
         {PLATFORMS.map(({ id, label, count, icon }) => {
           const isActive = selectedPlatform === id;
           const hasCount = count !== "0";
@@ -133,7 +133,7 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
               onClick={() => handleTabClick(id)}
               aria-pressed={isActive}
               aria-label={hasCount ? `${label} — ${count} accounts` : label}
-              className={`shrink-0 w-[82px] sm:w-[92px] rounded-2xl border px-2 py-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
+              className={`shrink-0 snap-start w-[82px] sm:w-[92px] rounded-2xl border px-2 py-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                 isActive
                   ? "bg-brand-50 border-brand-500 text-brand-500 shadow-xs"
                   : "bg-white border-gray-200 text-gray-700 hover:border-brand-500 hover:text-brand-500"

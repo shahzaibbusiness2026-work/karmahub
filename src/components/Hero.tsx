@@ -57,7 +57,7 @@ function HeroAccountCard({
     <Link
       href={`/listing?id=${account.id}`}
       aria-label={`View ${account.title} — $${account.price.toFixed(2)}`}
-      className={`block w-[218px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
+      className={`block w-[158px] min-[420px]:w-[180px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
     >
       <div className="relative">
         <CardBanner theme={account.bannerTheme ?? "volcano"} />
@@ -66,22 +66,22 @@ function HeroAccountCard({
           Available
         </span>
       </div>
-      <div className="p-3.5">
+      <div className="p-2.5 sm:p-3.5">
         <p className="text-sm font-bold text-navy leading-snug line-clamp-1">{account.title}</p>
         <p className="text-xs text-gray-500 mt-0.5">{platformLabel} Account</p>
         <div className="grid grid-cols-2 gap-2 mt-2.5 text-center">
           <div>
             <p className="text-[11px] text-gray-400 font-semibold">{metric.label}</p>
-            <p className="text-sm font-bold text-navy">{metric.value}</p>
+            <p className="text-[13px] sm:text-sm font-bold text-navy">{metric.value}</p>
           </div>
           <div>
             <p className="text-[11px] text-gray-400 font-semibold">Age</p>
-            <p className="text-sm font-bold text-navy">{account.ageDisplay}</p>
+            <p className="text-[13px] sm:text-sm font-bold text-navy">{account.ageDisplay}</p>
           </div>
         </div>
         <div className="flex items-center justify-between mt-3">
-          <span className="text-lg font-bold text-success">${account.price.toFixed(2)}</span>
-          <span className="w-8 h-8 rounded-full border border-brand-500 text-brand-500 flex items-center justify-center shrink-0">
+          <span className="text-base sm:text-lg font-bold text-success">${account.price.toFixed(2)}</span>
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-brand-500 text-brand-500 flex items-center justify-center shrink-0">
             <ArrowForwardIcon className="!text-[16px]" aria-hidden="true" />
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function Hero({
 
   return (
     <section
-      className="relative overflow-hidden border-b border-brand-100/60 pt-10 pb-16 lg:py-20"
+      className="relative overflow-hidden border-b border-brand-100/60 pt-8 pb-12 sm:pt-10 sm:pb-16 lg:py-20"
       style={{ background: "linear-gradient(115deg, #FFF8F2 0%, #FDF0E6 45%, #FBE9DB 100%)" }}
       aria-labelledby="hero-heading"
     >
@@ -132,7 +132,7 @@ export default function Hero({
       />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-6">
@@ -140,7 +140,7 @@ export default function Hero({
               — Digital Marketplace —
             </p>
 
-            <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-navy leading-[1.12] tracking-tight">
+            <h1 id="hero-heading" className="text-[32px] min-[400px]:text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-navy leading-[1.12] tracking-tight">
               <span className="block">Discover digital assets.</span>
               <span className="block text-brand-500">Find the right offer.</span>
             </h1>
@@ -210,7 +210,7 @@ export default function Hero({
                 <HeroAccountCard account={featuredReddit} tilt="-rotate-3" />
               )}
               {featuredInstagram && (
-                <div className="relative z-10 -ml-4 sm:-ml-6 mt-8 sm:mt-12">
+                <div className="relative z-10 -ml-3 min-[420px]:-ml-4 sm:-ml-6 mt-6 sm:mt-12">
                   <HeroAccountCard account={featuredInstagram} tilt="rotate-3" />
                 </div>
               )}

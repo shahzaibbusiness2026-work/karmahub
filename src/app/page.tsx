@@ -320,7 +320,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-ivory">
+    <div className="min-h-screen flex flex-col bg-ivory overflow-x-clip">
       <Navbar onSearch={setSearchQuery} />
 
       <Hero
