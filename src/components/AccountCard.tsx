@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Account } from "@/types";
 import { useCart } from "@/context/CartContext";
@@ -13,6 +13,7 @@ import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined
 import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+import BoltIcon from "@mui/icons-material/Bolt";
 
 interface AccountCardProps {
   account: Account;
@@ -32,7 +33,7 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 export default function AccountCard({ account, isListView = false }: AccountCardProps) {
-  const { addToCart } = useCart();
+  const { addToCart, accounts } = useCart();
   const [isLiked, setIsLiked] = useState(false);
   const platformLabel = PLATFORM_LABELS[account.platform ?? "reddit"] ?? "Reddit";
   const isFollowersAccount = ["instagram", "facebook", "tiktok", "x"].includes(
@@ -46,6 +47,31 @@ export default function AccountCard({ account, isListView = false }: AccountCard
 
   const isPremium = account.badgeType === "premium";
   const isVerified = account.badgeType === "verified";
+
+  // Seller trust signals (G2G / Z2U / PlayerAuctions pattern): this
+  // seller's average rating and total completed sales, aggregated from
+  // the live catalog — the same aggregation TopSellers uses. Listings
+  // without a sellerName show no seller row at all.
+  const sellerStats = useMemo(() => {
+    if (!account.sellerName) return null;
+    const listings = accounts.filter((a) => a.sellerName === account.sellerName);
+    if (listings.length === 0) return null;
+    const ratings = listings
+      .map((a) => a.sellerRating)
+      .filter((r): r is number => r != null);
+    return {
+      avgRating:
+        ratings.length > 0
+          ? ratings.reduce((sum, r) => sum + r, 0) / ratings.length
+          : null,
+      totalSold: listings.reduce((sum, a) => sum + (a.soldCount ?? 0), 0),
+    };
+  }, [accounts, account.sellerName]);
+
+  // Delivery badge (Eldorado "Instant Delivery" pattern): the listing's
+  // own deliveryTime — a lightning badge for Instant, the real time
+  // otherwise. Listings without a deliveryTime show no badge.
+  const isInstantDelivery = account.deliveryTime === "Instant";
 
   // Safely display age — prioritize human-readable ageDisplay (e.g. "1 month", "3 months")
   const ageDisplayStr =
@@ -107,6 +133,21 @@ export default function AccountCard({ account, isListView = false }: AccountCard
               <span>{`${karmaDisplayStr} karma`}</span>
             ) : null}
             {!isSubscription && <span>{postsDisplayStr} posts</span>}
+            {account.sellerName && (
+              <span className="font-semibold text-gray-700">{account.sellerName}</span>
+            )}
+            {sellerStats?.avgRating != null && (
+              <span className="text-amber-500 font-bold">
+                ★ {sellerStats.avgRating.toFixed(1)}
+              </span>
+            )}
+            {account.deliveryTime && (
+              <span>
+                {isInstantDelivery
+                  ? "Instant delivery"
+                  : `Delivery: ${account.deliveryTime}`}
+              </span>
+            )}
           </div>
 
           {/* Price + actions */}
@@ -220,8 +261,58 @@ export default function AccountCard({ account, isListView = false }: AccountCard
       {/* Card body */}
       <div className="px-5 pb-5 pt-3 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-3.5">
-          {/* 4-stat grid — labels small grey, values bold navy.
-              Delivery time, sold count and seller stay on the detail page. */}
+          {/* Seller row + delivery badge (G2G / Z2U / Eldorado pattern):
+              seller initial avatar, seller name, average rating across
+              that seller's listings and total sold — all from live data.
+              Delivery shows the listing's own deliveryTime. Either bit
+              is omitted when the listing has no data for it. */}
+          {(account.sellerName || account.deliveryTime) && (
+            <div className="flex items-center justify-between gap-2 text-xs">
+              {account.sellerName ? (
+                <span className="flex items-center gap-1.5 min-w-0 text-gray-600">
+                  <span
+                    className="w-5 h-5 rounded-full bg-navy text-white flex items-center justify-center text-[10px] font-extrabold shrink-0"
+                    aria-hidden="true"
+                  >
+                    {account.sellerName.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="font-semibold text-navy truncate">
+                    {account.sellerName}
+                  </span>
+                  {sellerStats?.avgRating != null && (
+                    <span className="text-amber-500 font-bold shrink-0">
+                      ★ {sellerStats.avgRating.toFixed(1)}
+                    </span>
+                  )}
+                  {sellerStats && (
+                    <span className="text-gray-400 shrink-0">
+                      · {sellerStats.totalSold.toLocaleString()} sold
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span />
+              )}
+              {account.deliveryTime && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
+                    isInstantDelivery
+                      ? "bg-amber-50 border border-amber-300 text-amber-700"
+                      : "bg-white border border-gray-200 text-gray-600"
+                  }`}
+                >
+                  {isInstantDelivery && (
+                    <BoltIcon className="!text-[13px]" aria-hidden="true" />
+                  )}
+                  {isInstantDelivery
+                    ? "Instant delivery"
+                    : `Delivery: ${account.deliveryTime}`}
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* 4-stat grid — labels small grey, values bold navy. */}
           <div
             className={`bg-gray-50/90 border border-gray-200/80 rounded-xl py-2 px-1 grid divide-x divide-gray-200/80 text-center ${
               isSubscription ? "grid-cols-2" : "grid-cols-4"

@@ -3,6 +3,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import KeyIcon from "@mui/icons-material/Key";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 const STEPS = [
   {
@@ -16,17 +17,25 @@ const STEPS = [
   {
     step: "02",
     icon: <LockOutlinedIcon className="!text-[28px]" />,
-    title: "Make a Payment",
+    title: "Pay into Escrow",
     description:
-      "Pay via card or crypto. Your funds are held in automated escrow — never released until you approve the transfer.",
+      "Pay via card, PayPal or crypto. Your funds are held in automated escrow — never released until you approve the transfer.",
     color: "bg-brand-50 text-brand-600 border-brand-100",
   },
   {
     step: "03",
     icon: <KeyIcon className="!text-[28px]" />,
-    title: "Get Access",
+    title: "Receive & Inspect",
     description:
       "Log in and verify the account within the 48-hour inspection window. Once you approve, full credentials appear in your encrypted Vault.",
+    color: "bg-brand-50 text-brand-600 border-brand-100",
+  },
+  {
+    step: "04",
+    icon: <CheckCircleIcon className="!text-[28px]" />,
+    title: "Confirm & Done",
+    description:
+      "Confirm receipt and the funds release to the seller. If you do not confirm within 3 days and there is no dispute, receipt auto-confirms.",
     color: "bg-brand-50 text-brand-600 border-brand-100",
   },
 ] as const;
@@ -42,11 +51,11 @@ export default function HowItWorks() {
           How It Works
         </h2>
         <p className="text-sm text-gray-500 mt-1.5 max-w-lg mx-auto">
-          From browsing to owning a verified account — three simple steps, fully protected by escrow.
+          From browsing to owning a verified account — four simple steps, fully protected by escrow.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] gap-5 lg:gap-2 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-5 lg:gap-2 items-stretch">
         {STEPS.map(({ step, icon, title, description, color }, i) => (
           <React.Fragment key={step}>
             <div className="bg-white rounded-2xl p-5 border border-beige shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col gap-4">

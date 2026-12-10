@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import MusicNoteIcon from "@mui/icons-material/MusicNote";
@@ -20,80 +20,87 @@ interface CategoryTabsProps {
 // ---------------------------------------------------------------------------
 // Platform definitions — single source of truth for this component.
 // Icons are generic glyphs only: no trademarked platform logos.
-// Counts are the real live-inventory counts (42 accounts total).
+// Counts and starting prices are computed from the live catalog
+// (see platformStats below) — never hardcoded.
 // ---------------------------------------------------------------------------
 const PLATFORMS = [
   {
     id: "all",
     label: "All",
-    count: "42",
     icon: <GridViewIcon className="!text-[22px]" />,
   },
   {
     id: "reddit",
     label: "Reddit",
-    count: "16",
     icon: <SmartToyIcon className="!text-[22px]" />,
   },
   {
     id: "instagram",
     label: "Instagram",
-    count: "6",
     icon: <PhotoCameraIcon className="!text-[22px]" />,
   },
   {
     id: "facebook",
     label: "Facebook",
-    count: "5",
     icon: <PeopleIcon className="!text-[22px]" />,
   },
   {
     id: "twitter",
     label: "X",
-    count: "2",
     // Plain letter X as text — not the trademarked 𝕏 logo glyph.
     icon: <span className="text-lg font-black leading-none">X</span>,
   },
   {
     id: "tiktok",
     label: "TikTok",
-    count: "6",
     icon: <MusicNoteIcon className="!text-[22px]" />,
   },
   {
     id: "youtube",
     label: "YouTube",
-    count: "1",
     icon: <PlayArrowIcon className="!text-[22px]" />,
   },
   {
     id: "discord",
     label: "Discord",
-    count: "1",
     icon: <ForumIcon className="!text-[22px]" />,
   },
   {
     id: "gamepass",
     label: "Game Pass",
-    count: "4",
     icon: <SportsEsportsIcon className="!text-[22px]" />,
   },
   {
     id: "playstation",
     label: "PlayStation",
-    count: "1",
     icon: <VideogameAssetIcon className="!text-[22px]" />,
   },
   {
     id: "other",
     label: "More",
-    count: "0",
     icon: <GridViewIcon className="!text-[22px]" />,
   },
 ] as const;
 
 export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: CategoryTabsProps) {
-  const { showToast } = useCart();
+  const { showToast, accounts } = useCart();
+
+  // Per-platform counts and starting prices, computed from the live
+  // catalog. The "x" platform maps to the "twitter" tab, as on the
+  // homepage.
+  const platformStats = useMemo(() => {
+    const stats = new Map<string, { count: number; minPrice: number | null }>();
+    for (const acc of accounts) {
+      const tabId =
+        (acc.platform ?? "reddit") === "x" ? "twitter" : (acc.platform ?? "reddit");
+      const entry = stats.get(tabId) ?? { count: 0, minPrice: null };
+      entry.count += 1;
+      entry.minPrice =
+        entry.minPrice == null ? acc.price : Math.min(entry.minPrice, acc.price);
+      stats.set(tabId, entry);
+    }
+    return stats;
+  }, [accounts]);
 
   // Platforms with live inventory — "all" shows everything, only "other" is still coming soon.
   const ACTIVE_IDS = [
@@ -123,16 +130,33 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
           icon above the label, active tile in peach/orange. Scrolls
           horizontally on small screens. */}
       <div className="flex gap-2 sm:gap-2.5 overflow-x-auto pb-2 -mx-1 px-1 snap-x">
-        {PLATFORMS.map(({ id, label, count, icon }) => {
+        {PLATFORMS.map(({ id, label, icon }) => {
           const isActive = selectedPlatform === id;
-          const hasCount = count !== "0";
+          // Real count + starting price from the live catalog (e2epic
+          // "Starting From" pattern). "all" covers the whole catalog;
+          // "other" has no inventory yet.
+          const stats = platformStats.get(id);
+          const count = id === "all" ? accounts.length : (stats?.count ?? 0);
+          const minPrice =
+            id === "all"
+              ? accounts.length > 0
+                ? Math.min(...accounts.map((a) => a.price))
+                : null
+              : (stats?.minPrice ?? null);
+          const hasCount = count > 0;
           return (
             <button
               key={id}
               type="button"
               onClick={() => handleTabClick(id)}
               aria-pressed={isActive}
-              aria-label={hasCount ? `${label} — ${count} accounts` : label}
+              aria-label={
+                hasCount && minPrice != null
+                  ? `${label} — ${count} accounts, from $${minPrice.toFixed(2)}`
+                  : hasCount
+                    ? `${label} — ${count} accounts`
+                    : label
+              }
               className={`shrink-0 snap-start w-[82px] sm:w-[92px] rounded-2xl border px-2 py-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                 isActive
                   ? "bg-brand-50 border-brand-500 text-brand-500 shadow-xs"
@@ -148,6 +172,15 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
                   }`}
                 >
                   {count}
+                </span>
+              )}
+              {hasCount && minPrice != null && (
+                <span
+                  className={`text-[10px] font-semibold leading-none ${
+                    isActive ? "text-brand-500/70" : "text-gray-400"
+                  }`}
+                >
+                  from ${minPrice.toFixed(2)}
                 </span>
               )}
             </button>

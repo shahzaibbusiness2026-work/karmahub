@@ -39,6 +39,7 @@ import InventoryFilters, {
   AGE_OPTIONS,
   KARMA_TIERS,
   InventorySidebar,
+  deliveryTimeMinutes,
 } from "@/components/InventoryFilters";
 
 // Escrow FAQ — the same questions and answers as before, now in an accordion.
@@ -130,6 +131,17 @@ export default function HomePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [accounts, selectedPlatform]
   );
+
+  // Real starting price for the selected tab (e2epic "Starting From"
+  // pattern), computed from the live catalog.
+  const tabMinPrice = useMemo(() => {
+    const list =
+      selectedPlatform === "all"
+        ? accounts
+        : accounts.filter((acc) => tabId(acc) === selectedPlatform);
+    return list.length > 0 ? Math.min(...list.map((acc) => acc.price)) : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accounts, selectedPlatform]);
 
   // Hero featured accounts — top Reddit account by karma, top Instagram
   // account by followers (real catalog data, as in the mockup hero cards).
@@ -243,6 +255,9 @@ export default function HomePage() {
     switch (filterState.sortBy) {
       case "sold-desc":
         list.sort((a, b) => (b.soldCount ?? 0) - (a.soldCount ?? 0));
+        break;
+      case "delivery-desc":
+        list.sort((a, b) => deliveryTimeMinutes(a) - deliveryTimeMinutes(b));
         break;
       case "price-asc":
         list.sort((a, b) => a.price - b.price);
@@ -359,6 +374,7 @@ export default function HomePage() {
                   {selectedPlatform === "all"
                     ? "Top picks from across the marketplace."
                     : `${tabTotal} ${TAB_LABELS[selectedPlatform] ?? "accounts"} available — top picks first.`}
+                  {tabMinPrice != null ? ` From $${tabMinPrice.toFixed(2)}.` : ""}
                 </p>
               </div>
               <button

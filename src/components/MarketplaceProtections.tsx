@@ -4,6 +4,7 @@ import React from "react";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import HistoryToggleOffOutlinedIcon from "@mui/icons-material/HistoryToggleOffOutlined";
+import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import type { SvgIconComponent } from "@mui/icons-material";
 
 interface Protection {
@@ -40,6 +41,18 @@ const PROTECTIONS: Protection[] = [
     title: "48-Hour Inspection Window",
     description: "Full verification time with instant dispute resolution support.",
   },
+  {
+    // AccsZone "Replacement before login" pattern, worded to match the
+    // existing honest policy (FAQ): dispute in the 48-hour window and
+    // funds are refunded; every order includes 15-day insurance.
+    Icon: SwapHorizOutlinedIcon,
+    iconColor: "text-brand-600",
+    iconBg: "bg-brand-50",
+    iconBorder: "border-brand-100",
+    title: "Replacement Before Login",
+    description:
+      "If the credentials do not match the audited metrics, open a dispute in the 48-hour window and funds are refunded — covered by 15-day insurance.",
+  },
 ];
 
 export default function MarketplaceProtections() {
@@ -48,7 +61,7 @@ export default function MarketplaceProtections() {
       <h2 id="why-choose-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight px-1 pb-3">
         Why Choose AccoMarket
       </h2>
-      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E9DED0] list-none m-0 p-0">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 list-none m-0 p-0">
         {PROTECTIONS.map(({ Icon, iconColor, iconBg, iconBorder, title, description }, index) => (
           <li
             key={title}

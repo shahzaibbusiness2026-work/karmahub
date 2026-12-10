@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import type { Account } from "@/types";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import TuneIcon from "@mui/icons-material/Tune";
 import CloseIcon from "@mui/icons-material/Close";
@@ -26,7 +27,8 @@ export type SortOptionValue =
   | "comment-karma-desc"
   | "age-desc"
   | "age-asc"
-  | "sold-desc";
+  | "sold-desc"
+  | "delivery-desc";
 
 export type KarmaTierValue = "all" | "lt1k" | "1k-10k" | "10k-50k" | "gt50k";
 export type FullAccessValue = "all" | "yes" | "no";
@@ -117,6 +119,7 @@ export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
   { id: "default", label: "Sort by: Newest" },
   { id: "price-asc", label: "Price: Low to High" },
   { id: "price-desc", label: "Price: High to Low" },
+  { id: "delivery-desc", label: "Fastest Delivery First" },
   { id: "karma-desc", label: "Total Karma: Highest First" },
   { id: "post-karma-desc", label: "Post Karma: Highest First" },
   { id: "comment-karma-desc", label: "Comment Karma: Highest First" },
@@ -124,6 +127,21 @@ export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
   { id: "age-asc", label: "Account Age: Newest First" },
   { id: "sold-desc", label: "Most Sold First" },
 ];
+
+// Delivery speed in minutes, from the listing's own deliveryTime
+// ("Instant" / "15 mins" / "1 hour" / ...). Listings without a delivery
+// time sort last. Used by the "Fastest delivery" sort (e2epic pattern:
+// filter by delivery speed).
+export function deliveryTimeMinutes(account: Account): number {
+  const raw = account.deliveryTime;
+  if (raw == null) return Number.POSITIVE_INFINITY;
+  if (/instant/i.test(raw)) return 0;
+  const mins = raw.match(/(\d+)\s*min/i);
+  if (mins) return Number(mins[1]);
+  const hours = raw.match(/(\d+)\s*hour/i);
+  if (hours) return Number(hours[1]) * 60;
+  return Number.POSITIVE_INFINITY;
+}
 
 // Count how many filters are currently active (non-default)
 function countActiveFilters(filters: FilterState, showKarmaFilters: boolean): number {
