@@ -680,6 +680,8 @@ export default function InventoryFilters({
                 </div>
               </div>
               )}
+            </div>
+
             {/* Drawer Footer Actions */}
             <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50/60 flex items-center gap-3">
               <button
