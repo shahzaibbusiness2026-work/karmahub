@@ -370,7 +370,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
                 <h2 id="platform-tab-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight flex items-center gap-2">
-                  {selectedPlatform !== "all" && selectedPlatform !== "other" && (
+                  {selectedPlatform !== "all" && (
                     <PlatformIcon platform={selectedPlatform} size={24} className="shrink-0" />
                   )}
                   {TAB_LABELS[selectedPlatform] ?? "Featured Accounts"}
