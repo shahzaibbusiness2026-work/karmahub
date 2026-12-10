@@ -1,19 +1,17 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Account } from "@/types";
-import { useCart } from "@/context/CartContext";
 import CardBanner from "./CardBanner";
+import PlatformIcon from "./PlatformIcon";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
-import BoltIcon from "@mui/icons-material/Bolt";
 
 interface AccountCardProps {
   account: Account;
@@ -33,7 +31,6 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 export default function AccountCard({ account, isListView = false }: AccountCardProps) {
-  const { addToCart, accounts } = useCart();
   const [isLiked, setIsLiked] = useState(false);
   const platformLabel = PLATFORM_LABELS[account.platform ?? "reddit"] ?? "Reddit";
   const isFollowersAccount = ["instagram", "facebook", "tiktok", "x"].includes(
@@ -45,33 +42,9 @@ export default function AccountCard({ account, isListView = false }: AccountCard
     account.platform ?? "reddit"
   );
 
-  const isPremium = account.badgeType === "premium";
-  const isVerified = account.badgeType === "verified";
-
-  // Seller trust signals (G2G / Z2U / PlayerAuctions pattern): this
-  // seller's average rating and total completed sales, aggregated from
-  // the live catalog — the same aggregation TopSellers uses. Listings
-  // without a sellerName show no seller row at all.
-  const sellerStats = useMemo(() => {
-    if (!account.sellerName) return null;
-    const listings = accounts.filter((a) => a.sellerName === account.sellerName);
-    if (listings.length === 0) return null;
-    const ratings = listings
-      .map((a) => a.sellerRating)
-      .filter((r): r is number => r != null);
-    return {
-      avgRating:
-        ratings.length > 0
-          ? ratings.reduce((sum, r) => sum + r, 0) / ratings.length
-          : null,
-      totalSold: listings.reduce((sum, a) => sum + (a.soldCount ?? 0), 0),
-    };
-  }, [accounts, account.sellerName]);
-
-  // Delivery badge (Eldorado "Instant Delivery" pattern): the listing's
-  // own deliveryTime — a lightning badge for Instant, the real time
-  // otherwise. Listings without a deliveryTime show no badge.
-  const isInstantDelivery = account.deliveryTime === "Instant";
+  // Card face stays clean, as in the mockup: no seller row, no delivery
+  // badge, no basket button, no Premium/Verified corner badges. Seller
+  // and delivery live on the listing detail page only.
 
   // Safely display age — prioritize human-readable ageDisplay (e.g. "1 month", "3 months")
   const ageDisplayStr =
@@ -95,9 +68,9 @@ export default function AccountCard({ account, isListView = false }: AccountCard
         </div>
 
         <div className="flex flex-col sm:flex-row flex-1 items-start sm:items-center gap-4 p-4">
-          {/* Platform initial tile */}
-          <div className="w-10 h-10 rounded-xl bg-navy text-white border-2 border-white shadow-sm flex items-center justify-center shrink-0 -mt-7 sm:mt-0 text-sm font-black">
-            {platformLabel.charAt(0)}
+          {/* Platform brand icon tile */}
+          <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 shadow-sm flex items-center justify-center shrink-0 -mt-7 sm:mt-0">
+            <PlatformIcon platform={account.platform ?? "reddit"} size={20} />
           </div>
 
           {/* Title + subreddit */}
@@ -107,16 +80,6 @@ export default function AccountCard({ account, isListView = false }: AccountCard
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 Available
               </span>
-              {isPremium && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-700 text-[10px] font-bold">
-                  👑 Premium
-                </span>
-              )}
-              {isVerified && !isPremium && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-[10px] font-bold">
-                  ✓ Verified
-                </span>
-              )}
             </div>
             <h3 className="text-sm font-semibold text-navy leading-snug truncate">{account.title}</h3>
             <p className="text-xs text-gray-500 truncate mt-0.5">
@@ -133,35 +96,11 @@ export default function AccountCard({ account, isListView = false }: AccountCard
               <span>{`${karmaDisplayStr} karma`}</span>
             ) : null}
             {!isSubscription && <span>{postsDisplayStr} posts</span>}
-            {account.sellerName && (
-              <span className="font-semibold text-gray-700">{account.sellerName}</span>
-            )}
-            {sellerStats?.avgRating != null && (
-              <span className="text-amber-500 font-bold">
-                ★ {sellerStats.avgRating.toFixed(1)}
-              </span>
-            )}
-            {account.deliveryTime && (
-              <span>
-                {isInstantDelivery
-                  ? "Instant delivery"
-                  : `Delivery: ${account.deliveryTime}`}
-              </span>
-            )}
           </div>
 
           {/* Price + actions */}
           <div className="flex items-center gap-3 shrink-0">
             <span className="text-xl font-bold text-success">${account.price.toFixed(2)}</span>
-            <button
-              type="button"
-              onClick={() => addToCart(account.id)}
-              aria-label={`Add ${account.title} to shopping basket`}
-              title="Add to Basket"
-              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 flex items-center justify-center transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
-            >
-              <ShoppingCartOutlinedIcon className="!text-[19px]" />
-            </button>
             <Link
               href={`/listing?id=${account.id}`}
               className="min-h-[44px] px-4 border border-brand-500 text-brand-500 hover:bg-brand-50 text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
@@ -184,24 +123,13 @@ export default function AccountCard({ account, isListView = false }: AccountCard
       <div className="relative w-full">
         <CardBanner theme={account.bannerTheme ?? "volcano"} />
 
-        {/* Badge + Favourite button row */}
+        {/* Badge + Favourite button row — Available pill only, as in the mockup */}
         <div className="absolute top-2.5 left-3 right-3 flex items-start justify-between z-10">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-white text-xs font-bold shadow-xs select-none">
               <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
               <span>Available</span>
             </span>
-            {isPremium ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-amber-400/50 text-amber-300 text-xs font-bold shadow-xs select-none">
-                <span>👑</span>
-                <span>Premium</span>
-              </span>
-            ) : isVerified ? (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#05291b]/85 border border-emerald-400/50 text-emerald-300 text-xs font-bold shadow-xs select-none">
-                <span className="font-black">✓</span>
-                <span>Verified</span>
-              </span>
-            ) : null}
           </div>
 
           {/* Favourite toggle — 44px touch target */}
@@ -253,6 +181,7 @@ export default function AccountCard({ account, isListView = false }: AccountCard
             <span className="truncate">{account.subreddit ?? platformLabel}</span>
           </span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-gray-200 text-[11px] font-bold text-navy shrink-0">
+            <PlatformIcon platform={account.platform ?? "reddit"} size={12} />
             {platformLabel}
           </span>
         </div>
@@ -261,57 +190,6 @@ export default function AccountCard({ account, isListView = false }: AccountCard
       {/* Card body */}
       <div className="px-5 pb-5 pt-3 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-3.5">
-          {/* Seller row + delivery badge (G2G / Z2U / Eldorado pattern):
-              seller initial avatar, seller name, average rating across
-              that seller's listings and total sold — all from live data.
-              Delivery shows the listing's own deliveryTime. Either bit
-              is omitted when the listing has no data for it. */}
-          {(account.sellerName || account.deliveryTime) && (
-            <div className="flex items-center justify-between gap-2 text-xs">
-              {account.sellerName ? (
-                <span className="flex items-center gap-1.5 min-w-0 text-gray-600">
-                  <span
-                    className="w-5 h-5 rounded-full bg-navy text-white flex items-center justify-center text-[10px] font-extrabold shrink-0"
-                    aria-hidden="true"
-                  >
-                    {account.sellerName.charAt(0).toUpperCase()}
-                  </span>
-                  <span className="font-semibold text-navy truncate">
-                    {account.sellerName}
-                  </span>
-                  {sellerStats?.avgRating != null && (
-                    <span className="text-amber-500 font-bold shrink-0">
-                      ★ {sellerStats.avgRating.toFixed(1)}
-                    </span>
-                  )}
-                  {sellerStats && (
-                    <span className="text-gray-400 shrink-0">
-                      · {sellerStats.totalSold.toLocaleString()} sold
-                    </span>
-                  )}
-                </span>
-              ) : (
-                <span />
-              )}
-              {account.deliveryTime && (
-                <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
-                    isInstantDelivery
-                      ? "bg-amber-50 border border-amber-300 text-amber-700"
-                      : "bg-white border border-gray-200 text-gray-600"
-                  }`}
-                >
-                  {isInstantDelivery && (
-                    <BoltIcon className="!text-[13px]" aria-hidden="true" />
-                  )}
-                  {isInstantDelivery
-                    ? "Instant delivery"
-                    : `Delivery: ${account.deliveryTime}`}
-                </span>
-              )}
-            </div>
-          )}
-
           {/* 4-stat grid — labels small grey, values bold navy. */}
           <div
             className={`bg-gray-50/90 border border-gray-200/80 rounded-xl py-2 px-1 grid divide-x divide-gray-200/80 text-center ${
@@ -350,33 +228,18 @@ export default function AccountCard({ account, isListView = false }: AccountCard
 
         </div>
 
-        {/* Price + CTA row — green price left, View Details right, as in the mockup */}
-        <div className="pt-3.5 border-t border-gray-100 flex items-center justify-between gap-3">
+        {/* Price + CTA — green price, then a full-width View Details button, as in the mockup */}
+        <div className="pt-3.5 border-t border-gray-100 space-y-3">
           <span className="text-2xl font-bold text-success tracking-tight">
             ${account.price.toFixed(2)}
           </span>
-
-          <div className="flex items-center gap-2">
-            {/* Add to Cart */}
-            <button
-              type="button"
-              onClick={() => addToCart(account.id)}
-              aria-label={`Add ${account.title} to shopping basket`}
-              title="Add to Basket"
-              className="min-h-[44px] min-w-[44px] w-11 h-11 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 bg-white flex items-center justify-center transition-colors cursor-pointer shadow-2xs focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
-            >
-              <ShoppingCartOutlinedIcon className="!text-[19px]" />
-            </button>
-
-            {/* View Details */}
-            <Link
-              href={`/listing?id=${account.id}`}
-              className="min-h-[44px] px-4 sm:px-5 border border-brand-500 text-brand-500 hover:bg-brand-50 text-xs sm:text-sm font-bold rounded-full transition-colors flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
-            >
-              <span>View Details</span>
-              <ArrowForwardIcon className="!text-[15px]" />
-            </Link>
-          </div>
+          <Link
+            href={`/listing?id=${account.id}`}
+            className="min-h-[44px] w-full justify-center border border-brand-500 text-brand-500 hover:bg-brand-50 text-xs sm:text-sm font-bold rounded-full transition-colors flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+          >
+            <span>View Details</span>
+            <ArrowForwardIcon className="!text-[15px]" />
+          </Link>
         </div>
       </div>
     </article>
