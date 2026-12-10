@@ -113,7 +113,7 @@ function VaultContent() {
     <div className="min-h-screen bg-ivory pb-16 sm:pb-20 pt-6 sm:pt-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
           <Link
             href="/"
             className="inline-flex items-center text-sm font-semibold text-gray-600 hover:text-brand-500 transition"
@@ -307,14 +307,14 @@ function VaultContent() {
 
             {/* Backup Codes */}
             <div className="p-4 rounded-2xl bg-ivory border border-beige">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="text-xs font-semibold uppercase text-gray-500">
                   Reddit 2FA Emergency Backup Codes (6 Available)
                 </span>
                 <button
                   onClick={() => handleCopy(credentials.backupCodes.join(', '), 'Backup Codes')}
                   aria-label="Copy Backup Codes"
-                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-beige bg-white hover:bg-ivory transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-beige bg-white hover:bg-ivory transition flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
                 >
                   {copiedField === 'Backup Codes' ? (
                     <>

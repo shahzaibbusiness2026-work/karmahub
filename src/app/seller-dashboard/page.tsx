@@ -124,7 +124,7 @@ export default function SellerDashboardPage() {
           ].map((s) => (
             <div key={s.label} className="bg-white rounded-2xl border border-beige shadow-xs p-4 sm:p-5">
               <p className="text-xs font-semibold text-gray-500">{s.label}</p>
-              <p className="text-2xl font-extrabold text-navy mt-1">{s.value}</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-navy mt-1 break-words">{s.value}</p>
               <p className="text-[11px] text-gray-400 mt-0.5">{s.sub}</p>
             </div>
           ))}

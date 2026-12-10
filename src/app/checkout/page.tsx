@@ -497,7 +497,7 @@ export default function CheckoutPage() {
           </Link>
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-green-700 bg-green-50 px-2.5 sm:px-3 py-1.5 rounded-full border border-green-200">
             <LockIcon className="!text-[15px] sm:!text-[16px] shrink-0" />
-            <span className="hidden xs:inline sm:inline">256-Bit Escrow</span>
+            <span className="hidden sm:inline">256-Bit Escrow</span>
             <span className="inline sm:hidden">Secure</span>
             <span className="hidden sm:inline">Encrypted Checkout</span>
           </div>

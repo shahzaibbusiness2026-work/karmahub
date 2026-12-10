@@ -170,14 +170,14 @@ export default function SignInPage() {
               <button
                 type="button"
                 onClick={demoSignIn}
-                className="py-3 px-4 rounded-xl border border-beige bg-white text-sm font-bold text-navy hover:bg-ivory transition-colors cursor-pointer"
+                className="py-3 px-3 sm:px-4 rounded-xl border border-beige bg-white text-[13px] sm:text-sm font-bold text-navy hover:bg-ivory transition-colors cursor-pointer"
               >
                 Continue with Google
               </button>
               <button
                 type="button"
                 onClick={demoSignIn}
-                className="py-3 px-4 rounded-xl border border-beige bg-white text-sm font-bold text-navy hover:bg-ivory transition-colors cursor-pointer"
+                className="py-3 px-3 sm:px-4 rounded-xl border border-beige bg-white text-[13px] sm:text-sm font-bold text-navy hover:bg-ivory transition-colors cursor-pointer"
               >
                 Continue with Discord
               </button>

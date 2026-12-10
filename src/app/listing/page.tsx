@@ -249,7 +249,7 @@ function ListingDetailContent() {
             <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
             Escrow Audited Profile
           </span>
-          <span className="font-mono text-gray-400">{account.hash}</span>
+          <span className="font-mono text-gray-400 truncate max-w-[110px] sm:max-w-none">{account.hash}</span>
         </div>
       </div>
 
@@ -774,7 +774,7 @@ function ListingPageSkeleton() {
         <div className="bg-white rounded-2xl p-6 border border-gray-100 h-28" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-8 space-y-4">
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((n) => (
                 <div key={n} className="bg-gray-100 rounded-xl h-24" />
               ))}
