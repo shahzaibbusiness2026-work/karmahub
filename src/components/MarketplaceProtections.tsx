@@ -44,7 +44,10 @@ const PROTECTIONS: Protection[] = [
 
 export default function MarketplaceProtections() {
   return (
-    <section aria-label="Marketplace Buyer Protections" className="bg-beige/70 border border-[#E9DED0] rounded-2xl p-3.5 sm:p-4 shadow-xs">
+    <section aria-labelledby="why-choose-heading" className="bg-beige/70 border border-[#E9DED0] rounded-2xl p-3.5 sm:p-4 shadow-xs">
+      <h2 id="why-choose-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight px-1 pb-3">
+        Why Choose AccoMarket
+      </h2>
       <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E9DED0] list-none m-0 p-0">
         {PROTECTIONS.map(({ Icon, iconColor, iconBg, iconBorder, title, description }, index) => (
           <li

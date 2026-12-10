@@ -63,10 +63,6 @@ interface InventorySidebarProps {
   filters: FilterState;
   onFilterChange: (filters: FilterState) => void;
   showKarmaFilters?: boolean;
-  /** Platforms with live inventory and their listing counts. */
-  platformCounts?: PlatformCount[];
-  selectedPlatform?: string;
-  onSelectPlatform?: (id: string) => void;
 }
 
 export const AGE_OPTIONS: { id: AgeFilterValue; label: string; shortLabel: string; minYears: number }[] = [
@@ -154,18 +150,16 @@ const EMPTY_FILTERS: FilterState = {
 };
 
 // ---------------------------------------------------------------------------
-// Desktop filters sidebar — white rounded card holding Platform, Account Age,
+// Desktop filters sidebar — white rounded card holding Account Age,
 // Karma (Reddit only) and Full Access. Rendered beside the results on lg+
 // screens; on smaller screens the same controls live in the slide-over
-// drawer below.
+// drawer below. Platform selection lives ONLY in the platform row below
+// the hero — it was removed from here so the two never duplicate.
 // ---------------------------------------------------------------------------
 export function InventorySidebar({
   filters,
   onFilterChange,
   showKarmaFilters = true,
-  platformCounts,
-  selectedPlatform,
-  onSelectPlatform,
 }: InventorySidebarProps) {
   const activeFilterCount = countActiveFilters(filters, showKarmaFilters);
 
@@ -175,41 +169,6 @@ export function InventorySidebar({
 
   return (
     <aside className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-5 space-y-6">
-      {/* Platform */}
-      {platformCounts && platformCounts.length > 0 && onSelectPlatform && (
-        <div className="space-y-2.5">
-          <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider">Platform</h3>
-          <ul className="space-y-1">
-            {platformCounts.map((platform) => {
-              const isSelected = selectedPlatform === platform.id;
-              return (
-                <li key={platform.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectPlatform(platform.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-colors cursor-pointer ${
-                      isSelected
-                        ? "bg-beige text-brand-500"
-                        : "text-gray-700 hover:bg-ivory hover:text-brand-500"
-                    }`}
-                  >
-                    <span>{platform.label}</span>
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                        isSelected ? "bg-white text-brand-500" : "bg-gray-100 text-gray-500"
-                      }`}
-                    >
-                      {platform.count}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
       {/* Account Age */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">

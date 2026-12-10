@@ -245,12 +245,14 @@ export default function AccountCard({ account, isListView = false }: AccountCard
                   { icon: <ChatBubbleOutlineRoundedIcon className="!text-[12px] text-gray-400" />, label: "Comments", value: commentsDisplayStr },
                 ]
             ).map(({ icon, label, value }) => (
-              <div key={label} className="px-1">
+              <div key={label} className="px-0.5 min-w-0">
                 <div className="flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-500 mb-0.5">
                   {icon}
                   <span>{label}</span>
                 </div>
-                <div className="text-[13px] sm:text-sm font-bold text-navy truncate">{value}</div>
+                {/* Smaller value text, no truncation — full values (e.g.
+                    "25,300", "3.2 years") must show at 1366px, not clip. */}
+                <div className="text-[11px] sm:text-xs font-bold text-navy leading-tight">{value}</div>
               </div>
             ))}
           </div>

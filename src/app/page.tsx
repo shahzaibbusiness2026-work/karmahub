@@ -39,21 +39,7 @@ import InventoryFilters, {
   AGE_OPTIONS,
   KARMA_TIERS,
   InventorySidebar,
-  PlatformCount,
 } from "@/components/InventoryFilters";
-
-// Sidebar platform labels (counts are derived from live inventory below).
-const SIDEBAR_PLATFORMS: { id: string; label: string }[] = [
-  { id: "reddit", label: "Reddit" },
-  { id: "instagram", label: "Instagram" },
-  { id: "facebook", label: "Facebook" },
-  { id: "twitter", label: "X (Twitter)" },
-  { id: "tiktok", label: "TikTok" },
-  { id: "youtube", label: "YouTube" },
-  { id: "discord", label: "Discord" },
-  { id: "gamepass", label: "Game Pass" },
-  { id: "playstation", label: "PlayStation" },
-];
 
 // Escrow FAQ — the same questions and answers as before, now in an accordion.
 const ESCROW_FAQ = [
@@ -96,16 +82,54 @@ export default function HomePage() {
     tag: null,
   });
 
-  // Sidebar platform counts, derived from live inventory.
-  const platformCounts = useMemo<PlatformCount[]>(() => {
-    return SIDEBAR_PLATFORMS.map(({ id, label }) => ({
-      id,
-      label,
-      count: accounts.filter(
-        (acc) => (acc.platform === "x" ? "twitter" : acc.platform ?? "reddit") === id
-      ).length,
-    }));
-  }, [accounts]);
+  // Platform id as shown by the tabs ("x" maps to the "twitter" tab).
+  const tabId = (acc: (typeof accounts)[number]) =>
+    acc.platform === "x" ? "twitter" : acc.platform ?? "reddit";
+
+  // Tab section heading labels (real platform names, no invented counts).
+  const TAB_LABELS: Record<string, string> = {
+    all: "Featured Accounts",
+    reddit: "Reddit Accounts",
+    instagram: "Instagram Accounts",
+    facebook: "Facebook Accounts",
+    twitter: "X Accounts",
+    tiktok: "TikTok Accounts",
+    youtube: "YouTube Premium",
+    discord: "Discord Nitro",
+    gamepass: "Game Pass",
+    playstation: "PlayStation Plus",
+    other: "More Accounts",
+  };
+
+  // Proper account cards for the selected platform tab — first 4 of that
+  // platform (top by karma for Reddit, by followers for social platforms,
+  // most sold for All). Same selectedPlatform as the marketplace below:
+  // one source of truth, no duplicate platform state.
+  const tabAccounts = useMemo(() => {
+    const list =
+      selectedPlatform === "all"
+        ? [...accounts]
+        : accounts.filter((acc) => tabId(acc) === selectedPlatform);
+    if (selectedPlatform === "all") {
+      list.sort((a, b) => (b.soldCount ?? 0) - (a.soldCount ?? 0));
+    } else if (selectedPlatform === "reddit") {
+      list.sort((a, b) => b.totalKarma - a.totalKarma);
+    } else if (["instagram", "facebook", "tiktok", "twitter"].includes(selectedPlatform)) {
+      list.sort((a, b) => (b.followers ?? 0) - (a.followers ?? 0));
+    }
+    return list.slice(0, 4);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accounts, selectedPlatform]);
+
+  // Real listing count for the selected tab (shown under its heading).
+  const tabTotal = useMemo(
+    () =>
+      selectedPlatform === "all"
+        ? accounts.length
+        : accounts.filter((acc) => tabId(acc) === selectedPlatform).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [accounts, selectedPlatform]
+  );
 
   // Hero featured accounts — top Reddit account by karma, top Instagram
   // account by followers (real catalog data, as in the mockup hero cards).
@@ -129,8 +153,6 @@ export default function HomePage() {
 
     // Filter by selected platform (Account.platform "x" maps to the "twitter" tab).
     // "all" shows the whole catalog with no platform filter.
-    const tabId = (acc: (typeof accounts)[number]) =>
-      acc.platform === "x" ? "twitter" : acc.platform ?? "reddit";
     if (selectedPlatform !== "all") {
       list = list.filter((acc) => tabId(acc) === selectedPlatform);
     }
@@ -323,6 +345,39 @@ export default function HomePage() {
           onSelectPlatform={handlePlatformSelect}
         />
 
+        {/* Platform account cards — proper cards for the selected tab,
+            directly below the platform row. Driven by the same
+            selectedPlatform as the marketplace below. */}
+        {!showComingSoon && tabAccounts.length > 0 && (
+          <section aria-labelledby="platform-tab-heading" className="space-y-4">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h2 id="platform-tab-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
+                  {TAB_LABELS[selectedPlatform] ?? "Featured Accounts"}
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                  {selectedPlatform === "all"
+                    ? "Top picks from across the marketplace."
+                    : `${tabTotal} ${TAB_LABELS[selectedPlatform] ?? "accounts"} available — top picks first.`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" })}
+                className="shrink-0 min-h-[44px] px-4 sm:px-5 border border-brand-500 text-brand-500 hover:bg-brand-50 text-xs sm:text-sm font-bold rounded-full transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
+              >
+                <span>View all</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+              {tabAccounts.map((acc) => (
+                <AccountCard key={acc.id} account={acc} />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Full Filterable Inventory — Placed Prominently Front & Center */}
         <div id="featured-listings" className="scroll-mt-24" />
         <section id="all-accounts" className="space-y-6 scroll-mt-24" aria-labelledby="all-accounts-heading">
@@ -361,9 +416,6 @@ export default function HomePage() {
                   filters={filterState}
                   onFilterChange={setFilterState}
                   showKarmaFilters={selectedPlatform === "reddit"}
-                  platformCounts={platformCounts}
-                  selectedPlatform={selectedPlatform}
-                  onSelectPlatform={handlePlatformSelect}
                 />
               </div>
             )}
