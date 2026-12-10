@@ -299,20 +299,20 @@ export default function AdminDashboardPage() {
     <div className="min-h-screen bg-ivory flex flex-col">
       {/* Admin Top Header */}
       <header className="bg-navy text-white border-b border-white/10 sticky top-0 z-40">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="text-xl sm:text-2xl font-black tracking-tight flex items-center">
                 <span className="text-white">Acco</span>
                 <span className="text-brand-500">Market</span>
               </div>
             </Link>
-            <span className="px-2.5 py-0.5 rounded-md bg-brand-500/20 text-brand-500 border border-brand-500/30 text-xs font-bold uppercase tracking-wider">
+            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-md bg-brand-500/20 text-brand-500 border border-brand-500/30 text-xs font-bold uppercase tracking-wider">
               Admin Portal
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-800/60">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               Escrow Multi-Sig Node: Online
@@ -329,10 +329,11 @@ export default function AdminDashboardPage() {
 
             <Link
               href="/"
-              className="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors flex items-center gap-1.5"
+              aria-label="Live Storefront"
+              className="px-3 sm:px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors flex items-center gap-1.5"
             >
               <StorefrontIcon className="!text-[16px]" />
-              <span>Live Storefront</span>
+              <span className="hidden sm:inline">Live Storefront</span>
             </Link>
 
             <button
@@ -1394,7 +1395,7 @@ export default function AdminDashboardPage() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 bg-ivory rounded-xl border border-beige grid grid-cols-3 gap-3"
+                        className="p-3 bg-ivory rounded-xl border border-beige grid grid-cols-1 sm:grid-cols-3 gap-3"
                       >
                         <div>
                           <label className="font-bold text-gray-700 block mb-1">
