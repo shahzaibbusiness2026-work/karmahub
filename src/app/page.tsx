@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CategoryTabs from "@/components/CategoryTabs";
-import StatsRibbon from "@/components/StatsRibbon";
 import MarketplaceProtections from "@/components/MarketplaceProtections";
 import TrustRibbon from "@/components/TrustRibbon";
 import HowItWorks from "@/components/HowItWorks";
@@ -29,14 +28,6 @@ const ACTIVE_PLATFORM_IDS = [
   "playstation",
 ] as const;
 
-// Category ratings shown as marketplace benchmarks (G2G / Z2U category
-// ratings, Dec 2026) — labelled as benchmarks, not AccoMarket's own sales.
-const CATEGORY_RATINGS: Record<string, { rating: string; orders: string }> = {
-  reddit: { rating: "4.7/5", orders: "9,484 orders" },
-  instagram: { rating: "4.8/5", orders: "10,592 orders" },
-  tiktok: { rating: "4.8/5", orders: "9,883 orders" },
-  facebook: { rating: "4.8/5", orders: "10,717 orders" },
-};
 type ActivePlatform = (typeof ACTIVE_PLATFORM_IDS)[number];
 
 function isPlatformActive(id: string): id is ActivePlatform {
@@ -46,6 +37,7 @@ function isPlatformActive(id: string): id is ActivePlatform {
 import InventoryFilters, {
   FilterState,
   AGE_OPTIONS,
+  KARMA_TIERS,
   InventorySidebar,
   PlatformCount,
 } from "@/components/InventoryFilters";
@@ -115,13 +107,33 @@ export default function HomePage() {
     }));
   }, [accounts]);
 
+  // Hero featured accounts — top Reddit account by karma, top Instagram
+  // account by followers (real catalog data, as in the mockup hero cards).
+  const heroReddit = useMemo(
+    () =>
+      [...accounts]
+        .filter((acc) => (acc.platform ?? "reddit") === "reddit")
+        .sort((a, b) => b.totalKarma - a.totalKarma)[0],
+    [accounts]
+  );
+  const heroInstagram = useMemo(
+    () =>
+      [...accounts]
+        .filter((acc) => (acc.platform ?? "reddit") === "instagram")
+        .sort((a, b) => (b.followers ?? 0) - (a.followers ?? 0))[0],
+    [accounts]
+  );
+
   const filteredAccounts = useMemo(() => {
     let list = [...accounts];
 
-    // Filter by selected platform (Account.platform "x" maps to the "twitter" tab)
+    // Filter by selected platform (Account.platform "x" maps to the "twitter" tab).
+    // "all" shows the whole catalog with no platform filter.
     const tabId = (acc: (typeof accounts)[number]) =>
       acc.platform === "x" ? "twitter" : acc.platform ?? "reddit";
-    list = list.filter((acc) => tabId(acc) === selectedPlatform);
+    if (selectedPlatform !== "all") {
+      list = list.filter((acc) => tabId(acc) === selectedPlatform);
+    }
 
     // Filter by search query
     if (searchQuery.trim()) {
@@ -163,10 +175,15 @@ export default function HomePage() {
       list = list.filter((acc) => acc.totalKarma >= minTotalKarma);
     }
 
-    // Filter by karma tier quick chip (50 / 100 / 500 / 1k / 5k / 10k)
+    // Filter by karma bucket (mockup ranges: Less than 1K / 1K–10K /
+    // 10K–50K / More than 50K) — applied to total karma, Reddit only.
     if (filterState.karmaTier !== "all") {
-      const minKarma = Number(filterState.karmaTier) || 0;
-      list = list.filter((acc) => acc.totalKarma >= minKarma);
+      const tier = KARMA_TIERS.find((t) => t.id === filterState.karmaTier);
+      if (tier) {
+        list = list.filter(
+          (acc) => acc.totalKarma >= tier.minKarma && acc.totalKarma <= tier.maxKarma
+        );
+      }
     }
 
     // Filter by Full Access (listings without the flag count as full access)
@@ -234,14 +251,6 @@ export default function HomePage() {
     return list;
   }, [accounts, searchQuery, filterState, selectedPlatform]);
 
-  const handleTagToggle = (tag: string) => {
-    setFilterState((prev) => ({
-      ...prev,
-      tag: prev.tag === tag ? null : tag,
-    }));
-    document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleHeroSearch = (query: string) => {
     setSearchQuery(query);
     document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" });
@@ -271,7 +280,8 @@ export default function HomePage() {
     }
   };
 
-  const showComingSoon = !isPlatformActive(selectedPlatform);
+  const showComingSoon =
+    selectedPlatform !== "all" && !isPlatformActive(selectedPlatform);
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -293,23 +303,25 @@ export default function HomePage() {
 
       <Hero
         onSearch={handleHeroSearch}
-        onTagSelect={handleTagToggle}
-        activeTag={filterState.tag}
+        onPopularSelect={handlePlatformSelect}
+        activePlatform={selectedPlatform}
+        featuredReddit={heroReddit}
+        featuredInstagram={heroInstagram}
       />
 
+      {/* Homepage section order, as in the mockup: Trust bar → Platform row →
+          Browse Marketplace → How It Works → Become a Seller → Top Sellers →
+          Why Choose → FAQ → Footer. */}
       <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 w-full space-y-10 flex-1">
 
-        {/* Platform Category Tabs */}
+        {/* Trust bar */}
+        <TrustRibbon />
+
+        {/* Platform icon-tile row */}
         <CategoryTabs
           selectedPlatform={selectedPlatform}
           onSelectPlatform={handlePlatformSelect}
         />
-
-        {/* Platform-wide Statistics */}
-        <StatsRibbon />
-
-        {/* Marketplace Buyer Protections strip */}
-        <MarketplaceProtections />
 
         {/* Full Filterable Inventory — Placed Prominently Front & Center */}
         <div id="featured-listings" className="scroll-mt-24" />
@@ -325,13 +337,6 @@ export default function HomePage() {
                 ? "This platform catalog is coming soon — sign up to get notified."
                 : "Discover public accounts across multiple platforms."}
             </p>
-            {!showComingSoon && CATEGORY_RATINGS[selectedPlatform] && (
-              <p className="text-xs text-gray-500 mt-1">
-                ★ {CATEGORY_RATINGS[selectedPlatform].rating} ·{" "}
-                {CATEGORY_RATINGS[selectedPlatform].orders} · marketplace benchmark
-                (G2G / Z2U category ratings, Dec 2026)
-              </p>
-            )}
           </div>
 
           {/* Top bar: result count, sort, Grid/List toggle, active filters */}
@@ -422,11 +427,17 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* How It Works */}
+        <HowItWorks />
+
         {/* Become a Seller */}
         <BecomeSeller />
 
         {/* Top Sellers */}
         <TopSellers accounts={accounts} />
+
+        {/* Why Choose AccoMarket? */}
+        <MarketplaceProtections />
 
         {/* Frequently Asked Questions */}
         <section aria-labelledby="faq-heading" className="space-y-4">
@@ -440,12 +451,6 @@ export default function HomePage() {
           </div>
           <FaqAccordion items={ESCROW_FAQ} />
         </section>
-
-        {/* Trust & Security Features */}
-        <TrustRibbon />
-
-        {/* How It Works */}
-        <HowItWorks />
       </main>
 
       <Footer />

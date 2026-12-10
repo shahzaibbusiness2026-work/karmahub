@@ -28,7 +28,7 @@ export type SortOptionValue =
   | "age-asc"
   | "sold-desc";
 
-export type KarmaTierValue = "all" | "50" | "100" | "500" | "1000" | "5000" | "10000";
+export type KarmaTierValue = "all" | "lt1k" | "1k-10k" | "10k-50k" | "gt50k";
 export type FullAccessValue = "all" | "yes" | "no";
 
 export interface FilterState {
@@ -108,18 +108,17 @@ export const TOTAL_KARMA_OPTIONS: { id: TotalKarmaFilterValue; label: string; mi
   { id: "50000", label: "50,000+ Total Karma", minKarma: 50000 },
 ];
 
-export const KARMA_TIERS: { id: KarmaTierValue; label: string; minKarma: number }[] = [
-  { id: "all", label: "All Karma", minKarma: 0 },
-  { id: "50", label: "50+", minKarma: 50 },
-  { id: "100", label: "100+", minKarma: 100 },
-  { id: "500", label: "500+", minKarma: 500 },
-  { id: "1000", label: "1,000+", minKarma: 1000 },
-  { id: "5000", label: "5,000+", minKarma: 5000 },
-  { id: "10000", label: "10,000+", minKarma: 10000 },
+// Karma buckets from the mockup — ranges on total karma (Reddit only).
+export const KARMA_TIERS: { id: KarmaTierValue; label: string; minKarma: number; maxKarma: number }[] = [
+  { id: "all", label: "All Karma", minKarma: 0, maxKarma: Number.POSITIVE_INFINITY },
+  { id: "lt1k", label: "Less than 1K", minKarma: 0, maxKarma: 999 },
+  { id: "1k-10k", label: "1K – 10K", minKarma: 1000, maxKarma: 9999 },
+  { id: "10k-50k", label: "10K – 50K", minKarma: 10000, maxKarma: 50000 },
+  { id: "gt50k", label: "More than 50K", minKarma: 50001, maxKarma: Number.POSITIVE_INFINITY },
 ];
 
 export const SORT_OPTIONS: { id: SortOptionValue; label: string }[] = [
-  { id: "default", label: "Sort by: Featured" },
+  { id: "default", label: "Sort by: Newest" },
   { id: "price-asc", label: "Price: Low to High" },
   { id: "price-desc", label: "Price: High to Low" },
   { id: "karma-desc", label: "Total Karma: Highest First" },
@@ -240,125 +239,46 @@ export function InventorySidebar({
         </div>
       </div>
 
-      {/* Karma — Reddit only */}
+      {/* Karma (Reddit) — mockup buckets as checkboxes. Karma is
+          Reddit-only; this whole section is hidden on other platforms. */}
       {showKarmaFilters && (
-        <div className="space-y-4">
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
-              <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
-              <span>Karma (Reddit)</span>
-            </h3>
-            {/* Karma Tier quick chips */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {KARMA_TIERS.map((opt) => {
-                const isSelected = filters.karmaTier === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onFilterChange({ ...filters, karmaTier: opt.id })}
-                    aria-pressed={isSelected}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                      isSelected
-                        ? "bg-brand-500 text-white border-brand-500 shadow-xs"
-                        : "bg-white text-gray-700 border-gray-200 hover:border-brand-500 hover:text-brand-500"
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
+            <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
+            <span>Karma (Reddit)</span>
+          </h3>
+          <div className="space-y-1">
+            {KARMA_TIERS.filter((opt) => opt.id !== "all").map((opt) => {
+              const isSelected = filters.karmaTier === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() =>
+                    onFilterChange({
+                      ...filters,
+                      karmaTier: isSelected ? "all" : opt.id,
+                    })
+                  }
+                  aria-pressed={isSelected}
+                  className={`w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center gap-2.5 border transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-brand-50 border-brand-500 text-brand-500"
+                      : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
+                  }`}
+                >
+                  <span
+                    className={`w-[18px] h-[18px] rounded-[5px] border flex items-center justify-center shrink-0 ${
+                      isSelected ? "bg-brand-500 border-brand-500 text-white" : "border-gray-300 bg-white"
                     }`}
+                    aria-hidden="true"
                   >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Post Karma Dropdown */}
-          <div className="relative">
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-              <InsertDriveFileOutlinedIcon className="!text-[13px] text-brand-500" />
-              <span>Post Karma</span>
-            </label>
-            <div className="relative">
-              <select
-                value={filters.postKarma}
-                onChange={(e) => onFilterChange({ ...filters, postKarma: e.target.value as PostKarmaFilterValue })}
-                aria-label="Filter by Post Karma"
-                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
-                  filters.postKarma !== "all"
-                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
-                    : "border-gray-200 text-gray-800 hover:border-gray-300"
-                }`}
-              >
-                {POST_KARMA_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              <KeyboardArrowDownIcon
-                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Comment Karma Dropdown */}
-          <div className="relative">
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-              <ChatBubbleOutlineRoundedIcon className="!text-[13px] text-blue-500" />
-              <span>Comment Karma</span>
-            </label>
-            <div className="relative">
-              <select
-                value={filters.commentKarma}
-                onChange={(e) => onFilterChange({ ...filters, commentKarma: e.target.value as CommentKarmaFilterValue })}
-                aria-label="Filter by Comment Karma"
-                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
-                  filters.commentKarma !== "all"
-                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
-                    : "border-gray-200 text-gray-800 hover:border-gray-300"
-                }`}
-              >
-                {COMMENT_KARMA_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              <KeyboardArrowDownIcon
-                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Total Karma Dropdown */}
-          <div className="relative">
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1 flex items-center gap-1">
-              <StarBorderRoundedIcon className="!text-[13px] text-amber-500" />
-              <span>Total Karma</span>
-            </label>
-            <div className="relative">
-              <select
-                value={filters.totalKarma}
-                onChange={(e) => onFilterChange({ ...filters, totalKarma: e.target.value as TotalKarmaFilterValue })}
-                aria-label="Filter by Total Karma"
-                className={`w-full appearance-none text-xs font-bold bg-white border rounded-xl h-10 pl-3 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer transition-colors ${
-                  filters.totalKarma !== "all"
-                    ? "border-brand-500 text-brand-500 bg-brand-50/30"
-                    : "border-gray-200 text-gray-800 hover:border-gray-300"
-                }`}
-              >
-                {TOTAL_KARMA_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              <KeyboardArrowDownIcon
-                className="!text-[16px] text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
+                    {isSelected && <CheckIcon className="!text-[14px]" />}
+                  </span>
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -381,6 +301,16 @@ export function InventorySidebar({
           ✓ Full Access only
         </button>
       </div>
+
+      {/* Apply Filters — filters already apply live; this jumps to the
+          filtered results, as in the mockup sidebar. */}
+      <button
+        type="button"
+        onClick={() => document.getElementById("all-accounts")?.scrollIntoView({ behavior: "smooth" })}
+        className="w-full min-h-[44px] px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+      >
+        Apply Filters
+      </button>
 
       {/* Reset */}
       {activeFilterCount > 0 ? (
@@ -509,8 +439,8 @@ export default function InventoryFilters({
             />
           </div>
 
-          {/* Grid / List View Mode Toggle — Grid is dark navy filled when
-              active, List is outlined when active. */}
+          {/* Grid / List View Mode Toggle — Grid is orange filled when
+              active, List is outlined when active (as in the mockup). */}
           {onViewModeChange && (
             <div
               role="group"
@@ -525,7 +455,7 @@ export default function InventoryFilters({
                 title="Grid View"
                 className={`min-h-[40px] min-w-[40px] w-10 h-10 rounded-lg flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
                   viewMode === "grid"
-                    ? "bg-navy text-white shadow-xs"
+                    ? "bg-brand-500 text-white shadow-xs"
                     : "text-gray-500 hover:text-navy bg-transparent"
                 }`}
               >
@@ -716,21 +646,26 @@ export default function InventoryFilters({
                 </div>
               </div>
 
-              {/* Post Karma Section — Reddit only */}
+              {/* Karma (Reddit) — mockup buckets. Karma is Reddit-only. */}
               {showKarmaFilters && (
               <div className="space-y-2.5">
                 <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
-                  <InsertDriveFileOutlinedIcon className="!text-[15px] text-brand-500" />
-                  <span>Post Karma</span>
+                  <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
+                  <span>Karma (Reddit)</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
-                  {POST_KARMA_OPTIONS.map((opt) => {
-                    const isSelected = filters.postKarma === opt.id;
+                  {KARMA_TIERS.filter((opt) => opt.id !== "all").map((opt) => {
+                    const isSelected = filters.karmaTier === opt.id;
                     return (
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => handlePostKarmaChange(opt.id)}
+                        onClick={() =>
+                          onFilterChange({
+                            ...filters,
+                            karmaTier: isSelected ? "all" : opt.id,
+                          })
+                        }
                         className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors ${
                           isSelected
                             ? "bg-brand-50 border-brand-500 text-brand-500"
@@ -745,68 +680,6 @@ export default function InventoryFilters({
                 </div>
               </div>
               )}
-
-              {/* Comment Karma Section — Reddit only */}
-              {showKarmaFilters && (
-              <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
-                  <ChatBubbleOutlineRoundedIcon className="!text-[15px] text-blue-500" />
-                  <span>Comment Karma</span>
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {COMMENT_KARMA_OPTIONS.map((opt) => {
-                    const isSelected = filters.commentKarma === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => handleCommentKarmaChange(opt.id)}
-                        className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors ${
-                          isSelected
-                            ? "bg-blue-50 border-blue-500 text-blue-600"
-                            : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
-                        }`}
-                      >
-                        <span>{opt.label}</span>
-                        {isSelected && <CheckIcon className="!text-[16px] text-blue-600" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-
-              {/* Total Karma Section — Reddit only */}
-              {showKarmaFilters && (
-              <div className="space-y-2.5">
-                <label className="text-xs font-extrabold text-navy uppercase tracking-wider flex items-center gap-1.5">
-                  <StarBorderRoundedIcon className="!text-[15px] text-amber-500" />
-                  <span>Total Karma</span>
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {TOTAL_KARMA_OPTIONS.map((opt) => {
-                    const isSelected = filters.totalKarma === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => handleTotalKarmaChange(opt.id)}
-                        className={`min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold text-left flex items-center justify-between border transition-colors ${
-                          isSelected
-                            ? "bg-amber-50 border-amber-500 text-amber-700"
-                            : "bg-white border-gray-200 text-gray-700 hover:border-gray-300"
-                        }`}
-                      >
-                        <span>{opt.label}</span>
-                        {isSelected && <CheckIcon className="!text-[16px] text-amber-600" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-            </div>
-
             {/* Drawer Footer Actions */}
             <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50/60 flex items-center gap-3">
               <button
