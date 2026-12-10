@@ -5,6 +5,7 @@ import Link from "next/link";
 import SearchIcon from "@mui/icons-material/Search";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CardBanner from "./CardBanner";
+import PlatformIcon from "./PlatformIcon";
 import type { Account } from "@/types";
 
 interface HeroProps {
@@ -68,7 +69,10 @@ function HeroAccountCard({
       </div>
       <div className="p-2.5 sm:p-3.5">
         <p className="text-sm font-bold text-navy leading-snug line-clamp-1">{account.title}</p>
-        <p className="text-xs text-gray-500 mt-0.5">{platformLabel} Account</p>
+        <p className="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
+          <PlatformIcon platform={account.platform ?? "reddit"} size={13} />
+          {platformLabel} Account
+        </p>
         <div className="grid grid-cols-2 gap-2 mt-2.5 text-center">
           <div>
             <p className="text-[11px] text-gray-400 font-semibold">{metric.label}</p>
@@ -188,12 +192,17 @@ export default function Hero({
                     type="button"
                     onClick={() => handlePopularClick(chip.platformId)}
                     aria-pressed={isActive}
-                    className={`px-3 py-1 rounded-full font-medium transition-colors shadow-2xs cursor-pointer border focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${
+                    className={`px-3 py-1 rounded-full font-medium transition-colors shadow-2xs cursor-pointer border focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none inline-flex items-center gap-1.5 ${
                       isActive
                         ? "bg-brand-500 text-white border-brand-500"
                         : "bg-white border-gray-200 text-gray-600 hover:border-brand-500 hover:text-brand-500"
                     }`}
                   >
+                    <PlatformIcon
+                      platform={chip.platformId}
+                      size={13}
+                      color={isActive ? "#ffffff" : undefined}
+                    />
                     {chip.label}
                   </button>
                 );

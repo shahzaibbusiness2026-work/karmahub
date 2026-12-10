@@ -1,15 +1,8 @@
 "use client";
 
 import React, { useMemo } from "react";
-import SmartToyIcon from "@mui/icons-material/SmartToy";
-import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
-import MusicNoteIcon from "@mui/icons-material/MusicNote";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import GridViewIcon from "@mui/icons-material/GridView";
-import PeopleIcon from "@mui/icons-material/People";
-import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
-import ForumIcon from "@mui/icons-material/Forum";
-import VideogameAssetIcon from "@mui/icons-material/VideogameAsset";
+import PlatformIcon from "./PlatformIcon";
 import { useCart } from "@/context/CartContext";
 
 interface CategoryTabsProps {
@@ -19,7 +12,9 @@ interface CategoryTabsProps {
 
 // ---------------------------------------------------------------------------
 // Platform definitions — single source of truth for this component.
-// Icons are generic glyphs only: no trademarked platform logos.
+// Icons are the platforms' own recognisable brand glyphs (react-icons,
+// see PlatformIcon.tsx) in brand colours — a camera no longer stands in
+// for Instagram, a robot for Reddit, or a music note for TikTok.
 // Counts and starting prices are computed from the live catalog
 // (see platformStats below) — never hardcoded.
 // ---------------------------------------------------------------------------
@@ -27,58 +22,57 @@ const PLATFORMS = [
   {
     id: "all",
     label: "All",
-    icon: <GridViewIcon className="!text-[22px]" />,
+    icon: <GridViewIcon className="!text-[22px] text-gray-500" />,
   },
   {
     id: "reddit",
     label: "Reddit",
-    icon: <SmartToyIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="reddit" size={22} />,
   },
   {
     id: "instagram",
     label: "Instagram",
-    icon: <PhotoCameraIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="instagram" size={22} />,
   },
   {
     id: "facebook",
     label: "Facebook",
-    icon: <PeopleIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="facebook" size={22} />,
   },
   {
     id: "twitter",
     label: "X",
-    // Plain letter X as text — not the trademarked 𝕏 logo glyph.
-    icon: <span className="text-lg font-black leading-none">X</span>,
+    icon: <PlatformIcon platform="twitter" size={20} />,
   },
   {
     id: "tiktok",
     label: "TikTok",
-    icon: <MusicNoteIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="tiktok" size={22} />,
   },
   {
     id: "youtube",
     label: "YouTube",
-    icon: <PlayArrowIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="youtube" size={22} />,
   },
   {
     id: "discord",
     label: "Discord",
-    icon: <ForumIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="discord" size={22} />,
   },
   {
     id: "gamepass",
     label: "Game Pass",
-    icon: <SportsEsportsIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="gamepass" size={22} />,
   },
   {
     id: "playstation",
     label: "PlayStation",
-    icon: <VideogameAssetIcon className="!text-[22px]" />,
+    icon: <PlatformIcon platform="playstation" size={22} />,
   },
   {
     id: "other",
     label: "More",
-    icon: <GridViewIcon className="!text-[22px]" />,
+    icon: <GridViewIcon className="!text-[22px] text-gray-500" />,
   },
 ] as const;
 
@@ -163,7 +157,8 @@ export default function CategoryTabs({ selectedPlatform, onSelectPlatform }: Cat
                   : "bg-white border-gray-200 text-gray-700 hover:border-brand-500 hover:text-brand-500"
               }`}
             >
-              <span className={isActive ? "text-brand-500" : "text-gray-500"}>{icon}</span>
+              {/* Brand glyph keeps its own brand colour — never greyed out. */}
+              <span className="flex items-center justify-center">{icon}</span>
               <span className="text-xs font-bold leading-none">{label}</span>
               {hasCount && (
                 <span

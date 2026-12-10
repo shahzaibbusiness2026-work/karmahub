@@ -9,6 +9,7 @@ import TrustRibbon from "@/components/TrustRibbon";
 import HowItWorks from "@/components/HowItWorks";
 import Footer from "@/components/Footer";
 import AccountCard from "@/components/AccountCard";
+import PlatformIcon from "@/components/PlatformIcon";
 import BecomeSeller from "@/components/BecomeSeller";
 import TopSellers from "@/components/TopSellers";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -367,7 +368,10 @@ export default function HomePage() {
           <section aria-labelledby="platform-tab-heading" className="space-y-4">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <h2 id="platform-tab-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">
+                <h2 id="platform-tab-heading" className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight flex items-center gap-2">
+                  {selectedPlatform !== "all" && selectedPlatform !== "other" && (
+                    <PlatformIcon platform={selectedPlatform} size={24} className="shrink-0" />
+                  )}
                   {TAB_LABELS[selectedPlatform] ?? "Featured Accounts"}
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
