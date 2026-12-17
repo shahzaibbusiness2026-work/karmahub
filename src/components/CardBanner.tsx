@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import PlatformIcon from "./PlatformIcon";
 
 type BannerTheme =
   | "volcano"
@@ -28,6 +29,21 @@ interface CardBannerProps {
   /** Sizing variant: "card" is the listing-card banner, "large" the detail-page
       gallery banner, "thumb" a small gallery thumbnail. */
   variant?: "card" | "large" | "thumb";
+  /** Listing id — makes each card's banner visually distinct (hue shift +
+      brand mark placement) instead of one identical image repeated on
+      every card of a platform. */
+  seed?: string;
+}
+
+const PLATFORM_THEMES = new Set([
+  "reddit", "instagram", "facebook", "tiktok", "x",
+  "youtube", "discord", "gamepass", "playstation",
+]);
+
+function seedHash(seed: string): number {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return h;
 }
 
 const THEME_BANNER_MAP: Record<string, { src: string; alt: string }> = {
@@ -94,8 +110,11 @@ const THEME_BANNER_MAP: Record<string, { src: string; alt: string }> = {
   },
 };
 
-export default function CardBanner({ theme = "volcano", className = "", isPriority = false, variant = "card" }: CardBannerProps) {
+export default function CardBanner({ theme = "volcano", className = "", isPriority = false, variant = "card", seed }: CardBannerProps) {
   const banner = THEME_BANNER_MAP[theme] ?? THEME_BANNER_MAP.volcano;
+  const hash = seedHash(seed ?? theme);
+  const hueShift = (hash % 37) - 18; // -18deg .. +18deg per listing
+  const isPlatform = PLATFORM_THEMES.has(theme);
   const variantClasses =
     variant === "large"
       ? "h-56 sm:h-80 rounded-2xl"
@@ -123,7 +142,16 @@ export default function CardBanner({ theme = "volcano", className = "", isPriori
         // images that are far below the fold.
         priority={isPriority}
         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+        style={{ filter: `hue-rotate(${hueShift}deg) saturate(${1 + (hash % 5) * 0.06})` }}
       />
+      {isPlatform && (
+        <div
+          className="absolute bottom-2.5 right-2.5 z-10 flex items-center justify-center rounded-full bg-black/30 p-2 backdrop-blur-[2px]"
+          aria-hidden="true"
+        >
+          <PlatformIcon platform={theme} size={variant === "large" ? 34 : 22} color="#FFFFFF" />
+        </div>
+      )}
       {/* Subtle vignette for text contrast */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/10 pointer-events-none" aria-hidden="true" />
     </div>

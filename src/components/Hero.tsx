@@ -62,7 +62,7 @@ function HeroAccountCard({
       className={`block w-[148px] min-[400px]:w-[168px] sm:w-[250px] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden shrink-0 transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none ${tilt}`}
     >
       <div className="relative">
-        <CardBanner theme={account.bannerTheme ?? "volcano"} />
+        <CardBanner theme={account.bannerTheme ?? "volcano"} seed={account.id} />
         <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success text-white text-[11px] font-bold shadow-xs">
           <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
           Available

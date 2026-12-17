@@ -69,7 +69,7 @@ export default function AccountCard({ account, isListView = false }: AccountCard
       <article className="bg-white rounded-2xl border border-gray-200/80 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col sm:flex-row items-stretch overflow-hidden group">
         {/* Thumbnail banner — narrow strip on the left in list view */}
         <div className="w-full sm:w-32 shrink-0">
-          <CardBanner theme={account.bannerTheme ?? "volcano"} className="h-32 sm:h-full rounded-t-2xl sm:rounded-l-2xl sm:rounded-tr-none" />
+          <CardBanner theme={account.bannerTheme ?? "volcano"} seed={account.id} className="h-32 sm:h-full rounded-t-2xl sm:rounded-l-2xl sm:rounded-tr-none" />
         </div>
 
         <div className="flex flex-col sm:flex-row flex-1 items-start sm:items-center gap-4 p-4">
@@ -126,7 +126,7 @@ export default function AccountCard({ account, isListView = false }: AccountCard
     <article className="bg-white rounded-2xl border border-gray-200/80 shadow-xs hover:shadow-md transition-[box-shadow,transform] duration-200 flex flex-col justify-between overflow-hidden group h-full will-change-transform">
       {/* Top Banner with overlay badges */}
       <div className="relative w-full">
-        <CardBanner theme={account.bannerTheme ?? "volcano"} />
+        <CardBanner theme={account.bannerTheme ?? "volcano"} seed={account.id} />
 
         {/* Badge + Favourite button row — Available pill only, as in the mockup */}
         <div className="absolute top-2.5 left-3 right-3 flex items-start justify-between z-10">
