@@ -68,15 +68,18 @@ interface InventorySidebarProps {
   showKarmaFilters?: boolean;
 }
 
-export const AGE_OPTIONS: { id: AgeFilterValue; label: string; shortLabel: string; minYears: number }[] = [
-  { id: "all", label: "All Ages", shortLabel: "All", minYears: 0 },
-  { id: "1m", label: "1 Month+", shortLabel: "1m+", minYears: 0.08 },
-  { id: "3m", label: "3 Months+", shortLabel: "3m+", minYears: 0.25 },
-  { id: "6m", label: "6 Months+", shortLabel: "6m+", minYears: 0.5 },
-  { id: "1y", label: "1 Year+", shortLabel: "1y+", minYears: 1.0 },
-  { id: "2y", label: "2 Years+", shortLabel: "2y+", minYears: 2.0 },
-  { id: "3y", label: "3 Years+", shortLabel: "3y+", minYears: 3.0 },
-  { id: "5y", label: "5+ Years", shortLabel: "5y+", minYears: 5.0 },
+// Age buckets are exact ranges [minYears, maxYears), NOT minimums:
+// checking "1–2 Months" must show only accounts that young, not every
+// account older than a month (which was the whole catalog).
+export const AGE_OPTIONS: { id: AgeFilterValue; label: string; shortLabel: string; minYears: number; maxYears: number }[] = [
+  { id: "all", label: "All Ages", shortLabel: "All", minYears: 0, maxYears: Number.POSITIVE_INFINITY },
+  { id: "1m", label: "1–2 Months", shortLabel: "1–2m", minYears: 0, maxYears: 0.25 },
+  { id: "3m", label: "3–5 Months", shortLabel: "3–5m", minYears: 0.25, maxYears: 0.5 },
+  { id: "6m", label: "6–11 Months", shortLabel: "6–11m", minYears: 0.5, maxYears: 1.0 },
+  { id: "1y", label: "1–2 Years", shortLabel: "1–2y", minYears: 1.0, maxYears: 2.0 },
+  { id: "2y", label: "2–3 Years", shortLabel: "2–3y", minYears: 2.0, maxYears: 3.0 },
+  { id: "3y", label: "3–5 Years", shortLabel: "3–5y", minYears: 3.0, maxYears: 5.0 },
+  { id: "5y", label: "5+ Years", shortLabel: "5y+", minYears: 5.0, maxYears: Number.POSITIVE_INFINITY },
 ];
 
 export const POST_KARMA_OPTIONS: { id: PostKarmaFilterValue; label: string; minKarma: number }[] = [

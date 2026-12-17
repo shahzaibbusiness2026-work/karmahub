@@ -185,11 +185,14 @@ export default function HomePage() {
       );
     }
 
-    // Filter by Account Age (1m, 3m, 6m, 1y, 2y, 3y, 5y)
+    // Filter by Account Age bucket (exact range, e.g. 1–2 Months shows
+    // only accounts in that age range, not everything older than 1 month)
     if (filterState.age !== "all") {
       const option = AGE_OPTIONS.find((a) => a.id === filterState.age);
       if (option) {
-        list = list.filter((acc) => acc.ageYears >= option.minYears);
+        list = list.filter(
+          (acc) => acc.ageYears >= option.minYears && acc.ageYears < option.maxYears
+        );
       }
     }
 
